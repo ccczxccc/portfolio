@@ -1,4 +1,5 @@
-const form = document.querySelector('#kit-form');
+const calculator = document.querySelector('#kit-form');
+const shiftsSelect = document.querySelector('#shifts');
 const quoteLines = document.querySelector('#quote-lines');
 const total = document.querySelector('#total');
 const jumpTotal = document.querySelector('#jump-total');
@@ -7,9 +8,9 @@ const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 const rubles = (value) => `${money.format(value)} ₽`;
 
 function getQuote() {
-  const kit = form.querySelector('input[name="kit"]:checked');
-  const extras = [...form.querySelectorAll('input[name="extra"]:checked')];
-  const shifts = Number(form.elements.shifts.value);
+  const kit = calculator.querySelector('input[name="kit"]:checked');
+  const extras = [...calculator.querySelectorAll('input[name="extra"]:checked')];
+  const shifts = Number(shiftsSelect.value);
   const items = [kit, ...extras].map((input) => ({
     name: input.dataset.title,
     price: Number(input.value) * shifts,
@@ -34,8 +35,7 @@ function renderQuote() {
   copyStatus.parentElement.querySelector('textarea')?.remove();
 }
 
-form.addEventListener('change', renderQuote);
-form.addEventListener('submit', (event) => event.preventDefault());
+calculator.addEventListener('change', renderQuote);
 document.querySelector('#copy-kit').addEventListener('click', async () => {
   const { items, shifts, fullPrice } = getQuote();
   const text = [
@@ -62,3 +62,6 @@ document.querySelector('#copy-kit').addEventListener('click', async () => {
 });
 
 renderQuote();
+calculator.disabled = false;
+document.querySelector('#kit-static-note').hidden = true;
+jumpTotal.closest('a').hidden = false;

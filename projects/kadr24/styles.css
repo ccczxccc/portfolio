@@ -68,7 +68,7 @@ fieldset{min-width:0;padding:0;margin:0;border:0}
 .total output{font-size:1.6rem;font-weight:700;letter-spacing:-.044em;white-space:nowrap}
 .quote .button{width:100%;font-size:.9rem}
 .feedback,.note{color:#ddd4bf;font-size:.8rem;margin-top:10px}
-.feedback:empty{display:none}
+.feedback:empty{margin:0}
 .quote textarea{display:block;width:100%;min-height:140px;margin-top:12px;background:var(--ground);color:var(--text);border:1px solid var(--line);padding:8px;font:inherit;font-size:.84rem}
 .rental{background:#28251d;padding-block:85px}
 .rental-inner dl{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
@@ -90,7 +90,10 @@ dd{margin:5px 0 0;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover,.button:active{transform:none}}
 
 .quote-jump{display:none}
+.quote-jump[hidden]{display:none}
 .noscript-note{margin-bottom:17px;color:var(--muted)}
+.kit-card:has(input:disabled),.extras label:has(input:disabled){cursor:default}
+.quote .button:disabled{background:var(--panel);color:var(--muted);cursor:default;transform:none}
 .kit-card:has(input:focus-visible){outline:2px solid #ffb9a4;outline-offset:2px}
 .kit-card img{transition:filter .16s}
 .kit-card:has(input:checked) img{filter:brightness(1.1)}

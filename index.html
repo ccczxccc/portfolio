@@ -19,16 +19,16 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Портфолио Льва с превью трёх демонстрационных сайтов">
-  <link rel="stylesheet" href="styles.css?v=20261128">
-  <script src="pricing.js?v=20261128" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261129">
+  <script src="pricing.js?v=20261129" defer></script>
   <script src="bot-demo.js?v=20261128" defer></script>
   <title>levvxff — сайты и Telegram-боты для малого бизнеса</title>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="#main">levvxff<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="#top">levvxff<span aria-hidden="true">.</span></a>
       <nav aria-label="Основная навигация">
         <a href="#works">Работы</a>
         <a href="#services">Услуги</a>
@@ -93,7 +93,7 @@
         </article>
         <article class="project">
           <a class="project-preview preview-ink" href="projects/atelier-ink/#work">
-            <img src="assets/project-one-desktop.webp" width="1200" height="780" loading="lazy" decoding="async" alt="Открыть галерею тату-студии «Тихий шум»">
+            <img src="assets/ink-detail.webp" width="840" height="342" loading="lazy" decoding="async" alt="Открыть галерею тату-студии «Тихий шум»">
           </a>
           <div class="project-copy">
             <p class="category">Тату-студия</p>
@@ -104,7 +104,7 @@
         </article>
         <article class="project">
           <a class="project-preview preview-care" href="projects/drive-care/#contact">
-            <img src="assets/project-two-desktop.webp" width="1200" height="780" loading="lazy" decoding="async" alt="Открыть подбор услуги детейлинга «Форма»">
+            <img src="assets/care-detail.webp" width="840" height="454" loading="lazy" decoding="async" alt="Открыть подбор услуги детейлинга «Форма»">
           </a>
           <div class="project-copy">
             <p class="category">Детейлинг</p>
@@ -115,12 +115,12 @@
         </article>
       </div>
       <div class="more-projects">
-        <a class="project-small" href="projects/studio-light/">
+        <a class="project-small" href="projects/studio-light/#scenes">
           <img src="assets/luch-detail.webp" alt="" width="455" height="490" loading="lazy" decoding="async">
           <span><strong>ЛУЧ</strong><small>Сравнение сценариев освещения</small></span>
           <span aria-hidden="true">↗</span>
         </a>
-        <a class="project-small" href="projects/poster-studio/">
+        <a class="project-small" href="projects/poster-studio/#works">
           <img src="assets/riso-detail.webp" alt="" width="840" height="454" loading="lazy" decoding="async">
           <span><strong>РИСО</strong><small>Каталог постеров с фильтрами</small></span>
           <span aria-hidden="true">↗</span>
@@ -152,7 +152,7 @@
           <div class="bot-description"><h3>Как бот собирает заявку</h3><p>За два шага можно собрать заявку на детейлинг.</p></div>
           <section class="chat" aria-labelledby="chat-title">
             <header class="chat-head"><div><strong id="chat-title">Форма · запись</strong><small>Демонстрация Telegram-бота</small></div><button type="button" id="bot-reset" hidden>Начать заново</button></header>
-            <div class="chat-log" id="bot-log" tabindex="-1" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="chat-log" id="bot-log" tabindex="0" role="log" aria-label="Переписка с ботом" aria-live="polite" aria-relevant="additions">
               <p class="bot-message">Здравствуйте! Подберём услугу и удобное время.</p>
             </div>
             <div class="chat-choices" id="bot-choices" hidden><button type="button">Подобрать время</button></div>
@@ -297,14 +297,17 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-inner">
         <div><h2 id="contact-title">Обсудим ваш проект</h2><p>Пришлите пару строк о задаче и ссылку на сайт, если он уже есть. Уточню детали и оценю работу.</p></div>
-        <a class="button primary" href="https://t.me/levvxff?text=Здравствуйте%2C%20Лев%21%20Хочу%20обсудить%20проект." target="_blank" rel="noopener noreferrer">Написать Льву <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="https://t.me/levvxff?text=Здравствуйте%2C%20Лев%21%20Хочу%20обсудить%20проект." target="_blank" rel="noopener noreferrer">Написать @levvxff <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="footer shell">
     <div><p><strong>© 2025–2026 levvxff. Все права защищены.</strong></p><p>Копирование и использование авторских материалов допускается с письменного разрешения.</p></div>
-    <a href="https://github.com/ccczxccc/portfolio/blob/main/LICENSE">Условия использования</a>
+    <div class="footer-links">
+      <a href="https://github.com/ccczxccc/portfolio/blob/main/LICENSE">Условия использования</a>
+      <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 </body>
 </html>

@@ -21,14 +21,14 @@
     }
   });
 
-  function openLinkedPrice() {
+  function openLinkedPrice(behavior) {
     const item = document.getElementById(location.hash.slice(1));
     if (item?.classList.contains('price-item')) {
       item.open = true;
-      item.scrollIntoView({ block: 'start' });
+      item.scrollIntoView({ block: 'start', behavior });
     }
   }
 
-  openLinkedPrice();
-  window.addEventListener('hashchange', openLinkedPrice);
+  openLinkedPrice('instant');
+  window.addEventListener('hashchange', () => openLinkedPrice('auto'));
 })();

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru" data-type="product">
 <head>
   <meta charset="utf-8">
@@ -9,8 +9,8 @@
   <meta name="site-kind" content="tech">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
-  <link rel="stylesheet" href="styles.css">
-  <script src="kit.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="kit.js?v=2" defer></script>
   <title>КАДР 24 — прокат кинотехники</title>
 </head>
 <body>
@@ -47,9 +47,10 @@
         <h2 id="kit-title">Комплекты</h2>
         <p>Укажите число смен, добавьте свет или звук и скопируйте расчёт для продюсера.</p>
       </header>
-      <a class="quote-jump" href="#quote">К расчёту <strong id="jump-total">4 200 ₽</strong><span aria-hidden="true">↓</span></a>
-      <noscript><p class="noscript-note">Для расчёта стоимости включите JavaScript.</p></noscript>
-      <form id="kit-form">
+      <a class="quote-jump" href="#quote" hidden>К расчёту <strong id="jump-total">4 200 ₽</strong><span aria-hidden="true">↓</span></a>
+      <p class="noscript-note" id="kit-static-note">Ниже пример расчёта за одну смену. Для пересчёта включите JavaScript.</p>
+      <fieldset id="kit-form" disabled>
+        <legend class="visually-hidden">Калькулятор аренды</legend>
         <div class="builder-layout">
           <div class="kit-inputs">
             <fieldset class="kits">
@@ -79,7 +80,7 @@
           </div>
           <aside class="quote" id="quote" tabindex="-1" aria-labelledby="quote-title">
             <h3 id="quote-title">Расчёт аренды</h3>
-            <label class="duration" for="shifts">Смены
+            <label class="duration">Смены
               <select id="shifts" name="shifts">
                 <option value="1">1 смена</option><option value="2">2 смены</option>
                 <option value="3">3 смены</option><option value="4">4 смены</option>
@@ -93,7 +94,7 @@
             <p class="note">Демонстрационные цены. Дополнения рассчитаны за смену.</p>
           </aside>
         </div>
-      </form>
+      </fieldset>
     </section>
 
     <section class="rental" id="rental" aria-labelledby="rental-title">
@@ -107,6 +108,6 @@
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>КАДР 24 · концепт Льва</span><a href="../../">Все проекты <span aria-hidden="true">↗</span></a></footer>
+  <footer class="wrap footer"><span>КАДР 24 · концепт Льва</span><a href="../../#works">Все проекты <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
