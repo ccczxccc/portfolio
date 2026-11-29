@@ -40,14 +40,18 @@
       .hero h1{font-size:clamp(54px,16.6vw,102px)}
       .hero-art{min-height:clamp(320px,105vw,460px);margin-top:32px}
     }
-  </style>
+    .demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,40px);text-align:right}
+  .demo-return{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+  .demo-return:hover{text-decoration-thickness:2px}
+  .demo-return:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+</style>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">К содержимому</a>
-  <aside class="concept" aria-label="О демонстрации">Авторский концепт. «РИСО» — вымышленная мастерская; заказы здесь не принимаются.</aside>
+  <aside class="concept demo-bar" aria-label="О демонстрации"><a class="demo-return" href="../../"><span aria-hidden="true">←</span> В портфолио</a><span>Авторский концепт</span></aside>
   <header class="head"><a href="#top" class="logo" aria-label="РИСО, наверх">РИСО</a><nav aria-label="Основная навигация"><a href="#works">Постеры</a><a href="#method">Процесс</a><a href="#about" class="head-cta">О проекте</a></nav></header>
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy"><div class="hero-kicker">Мастерская арт-печати</div><h1 id="hero-title">Цвет<br><span>в два</span>прохода.</h1><p>Тиражные постеры со смещением краски. Каждый лист немного отличается от соседнего.</p><a class="hero-link" href="#works">Смотреть постеры <span aria-hidden="true">+</span></a><span class="hero-aside">Проект исследует характер печати: плотные цвета, видимые слои и бумага как часть изображения.</span></div>
       <div class="hero-art" aria-hidden="true"><div class="hero-poster"><svg viewBox="0 0 500 650" role="none" preserveAspectRatio="xMidYMid slice"><rect width="500" height="650" fill="#e9e2ca"/><path d="M0 530C130 446 164 402 245 396c104-8 168 77 255 30V650H0Z" fill="#273c9c"/><circle cx="328" cy="268" r="179" fill="#e4563c" style="mix-blend-mode:multiply"/><circle cx="229" cy="249" r="178" fill="#2f4a9a" style="mix-blend-mode:multiply"/><path d="M-20 343c84-106 166-69 241 0s184 105 297-54" fill="none" stroke="#f3e8ca" stroke-width="25"/><path d="M-20 398c84-106 166-69 241 0s184 105 297-54" fill="none" stroke="#f3e8ca" stroke-width="13"/><text x="30" y="583" fill="#f3e8ca" font-family="Arial" font-size="80" font-weight="900" letter-spacing="-8">ЦВЕТ / 01</text><path d="M0 0h500v650H0z" fill="none" stroke="#e9e2ca" stroke-width="22"/></svg></div><div class="hero-sticker">два цвета<br>много нюансов</div></div>
     </section>
@@ -65,7 +69,7 @@
     <section class="method" id="method" aria-labelledby="method-title"><div class="method-heading"><h2 id="method-title">Как устроен<br>отпечаток</h2><p>От рисунка до оттиска. Каждый цвет проходит через машину отдельно.</p></div><div class="method-grid"><article class="method-card"><div class="symbol" aria-hidden="true">◌</div><h3>Разделить</h3><p>Рисунок раскладывают на цветовые слои. Каждый из них печатается отдельно.</p></article><article class="method-card"><div class="symbol" aria-hidden="true">◍</div><h3>Напечатать</h3><p>Бумага проходит через машину несколько раз. На пересечении цветов появляются новые оттенки.</p></article><article class="method-card"><div class="symbol" aria-hidden="true">✳</div><h3>Рассмотреть</h3><p>Смещение, плотность краски и фактура листа создают особенности каждого отпечатка.</p></article></div></section>
     <section class="break" aria-labelledby="break-title"><div><h2 id="break-title">Сдвиг в пару миллиметров. Целый новый рисунок.</h2><p>Красная краска немного уходит в сторону. На стыке с синей появляется тёмный край.</p></div><div class="ink-stack" aria-hidden="true"><span>Р</span><span>Р</span></div></section>
   </main>
-  <footer id="about"><h2>Бумага.<br>Краска.<br>След.</h2><p>«РИСО» — вымышленная мастерская. Все три постера нарисованы для этой галереи.</p><a class="hero-link" href="#works">Снова к постерам <span aria-hidden="true">+</span></a><div class="footer-line"><span>РИСО / демонстрационный концепт</span><span>Дизайн и разработка: levvxff</span><a href="../../">Портфолио levvxff</a></div></footer>
+  <footer id="about"><h2>Бумага.<br>Краска.<br>След.</h2><p>«РИСО» — вымышленная мастерская. Все три постера нарисованы для этой галереи.</p><a class="hero-link" href="#works">Снова к постерам <span aria-hidden="true">+</span></a><div class="footer-line"><span>РИСО / демонстрационный концепт</span><span>Дизайн и разработка: levvxff</span><a href="../../">В портфолио</a></div></footer>
   <dialog id="poster-dialog" aria-labelledby="dialog-title"><div class="dialog-body"><div class="dialog-art" id="dialog-art"></div><div class="dialog-copy"><button class="dialog-close" type="button" aria-label="Закрыть постер">×</button><h2 id="dialog-title">Постер</h2><p id="dialog-description"></p><div class="dialog-pagination" role="group" aria-label="Навигация по постерам"><span id="dialog-position" aria-live="polite"></span><button type="button" class="dialog-prev" aria-label="Предыдущий постер">←</button><button type="button" class="dialog-next" aria-label="Следующий постер">→</button></div></div></div></dialog>
   <script>
     (() => {

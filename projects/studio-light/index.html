@@ -18,7 +18,7 @@
     button,a{font:inherit} a{color:inherit} button{cursor:pointer} :focus-visible{outline:3px solid #da7855;outline-offset:4px} ::selection{background:#e9b96e;color:#17211d}
     .skip{position:absolute;top:-100px;left:12px;background:white;padding:12px;z-index:100}.skip:focus{top:12px}
     .concept{background:#111b18;color:#ddd7c5;text-align:center;padding:8px 16px;font-size:12px;letter-spacing:.02em}
-    .site-head{position:absolute;z-index:10;top:34px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px max(24px,calc((100vw - 1400px)/2));color:#f0ecde}
+    .site-head{position:absolute;z-index:10;top:44px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px max(24px,calc((100vw - 1400px)/2));color:#f0ecde}
     .brand{text-decoration:none;font-size:27px;font-weight:800;letter-spacing:-.12em;line-height:1}.brand span{color:var(--brass);font-size:.9em}
     .nav{display:flex;gap:32px;align-items:center;font-size:13px}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav .nav-cta{border:1px solid #918f78;padding:10px 16px;border-radius:100px}
     .hero{position:relative;min-height:760px;background:radial-gradient(ellipse at 75% 45%,#344139 0,#24302a 35%,#17211d 75%);overflow:hidden;color:#eee9db;display:grid;grid-template-columns:49% 51%;align-items:center;padding:138px max(24px,calc((100vw - 1400px)/2)) 80px}
@@ -46,19 +46,23 @@
       .hero h1{font-size:clamp(42px,12.6vw,75px)}
       .hero-art{top:210px}
     }
-  </style>
+    .demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,40px);text-align:right}
+  .demo-return{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+  .demo-return:hover{text-decoration-thickness:2px}
+  .demo-return:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+</style>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">К содержимому</a>
-  <aside class="concept" aria-label="О демонстрации">Демонстрационный концепт. «ЛУЧ» — вымышленная студия.</aside>
+  <aside class="concept demo-bar" aria-label="О демонстрации"><a class="demo-return" href="../../"><span aria-hidden="true">←</span> В портфолио</a><span>Авторский концепт</span></aside>
   <header class="site-head">
     <a class="brand" href="#top" aria-label="ЛУЧ, наверх">ЛУЧ<span>●</span></a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#approach">Подход</a><a href="#scenes">Сценарии</a><a href="#objects">Предметы</a><a class="nav-cta" href="#contact">Как работаем</a>
     </nav>
   </header>
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <span class="eyebrow">Предметный и архитектурный свет</span>
         <h1 id="hero-title">У света<br>есть <em>характер.</em></h1>
@@ -109,7 +113,7 @@
     </div></section>
     <section class="section process" aria-labelledby="process-title"><div><div class="section-tag">Последовательность</div><h2 id="process-title">От комнаты<br>к свету.</h2></div><div class="steps"><div class="step"><span>01</span><div><h3>Разбираем пространство</h3><p>План, размеры, материалы и занятия, для которых нужен свет.</p></div></div><div class="step"><span>02</span><div><h3>Собираем сценарии</h3><p>Определяем зоны, направление света и сочетание нескольких источников.</p></div></div><div class="step"><span>03</span><div><h3>Подбираем предметы</h3><p>Сверяем форму и расположение светильников с интерьером.</p></div></div></div></section>
   </main>
-  <footer class="bottom" id="contact"><h2>Хороший свет начинается с вопроса: что вы делаете дома?</h2><p>«ЛУЧ» — вымышленная студия. В этом проекте можно сравнить три сценария освещения одной комнаты.</p><a class="primary-link" href="#top">Вернуться к началу <span aria-hidden="true">+</span></a><div class="footer-line"><span>ЛУЧ / демонстрационный концепт</span><span>Дизайн и разработка: levvxff</span><a href="../../">Портфолио levvxff</a></div></footer>
+  <footer class="bottom" id="contact"><h2>Хороший свет начинается с вопроса: что вы делаете дома?</h2><p>«ЛУЧ» — вымышленная студия. В этом проекте можно сравнить три сценария освещения одной комнаты.</p><a class="primary-link" href="#top">Вернуться к началу <span aria-hidden="true">+</span></a><div class="footer-line"><span>ЛУЧ / демонстрационный концепт</span><span>Дизайн и разработка: levvxff</span><a href="../../">В портфолио</a></div></footer>
   <script>
     (()=>{const copy={reading:{text:'Лампа подсвечивает страницы. Остальная комната остаётся в мягком свете.',label:'Сценарий: читать'},dinner:{text:'Тёплый свет собирает людей вокруг стола. Стены остаются в полутени, чтобы внимание было на разговоре.',label:'Сценарий: ужин'},evening:{text:'Яркий свет выключен. Тёплая подсветка остаётся у стены.',label:'Сценарий: отдых'}};const tabs=[...document.querySelectorAll('[role="tab"][data-mode]')],visual=document.getElementById('scene-visual'),description=document.getElementById('scene-description'),label=document.getElementById('scene-label');function select(tab){tabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1});const mode=tab.dataset.mode;visual.dataset.mode=mode;visual.setAttribute('aria-labelledby',tab.id);description.textContent=copy[mode].text;label.textContent=copy[mode].label}tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const target=event.key==='Home'?0:event.key==='End'?tabs.length-1:event.key==='ArrowLeft'?(index+tabs.length-1)%tabs.length:(index+1)%tabs.length;select(tabs[target]);tabs[target].focus()})});
       visual.tabIndex = 0;
