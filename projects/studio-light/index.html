@@ -1,123 +1,480 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-type="service">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#18221f">
+  <meta name="theme-color" content="#f5f0e9">
+  <meta name="robots" content="noindex">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="description" content="Концепт студии «ЛУЧ». Сравните свет для чтения, ужина и отдыха в одной комнате.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Демонстрационный концепт сайта студии архитектурного освещения: светильники, сценарии и подход к проекту.">
-  <title>ЛУЧ — свет под характер комнаты · концепт</title>
+  <title>ЛУЧ · Свет в одной комнате</title>
   <style>
-    @font-face{font-family:'Golos Text';src:url('fonts/GolosText-cyrillic.woff2') format('woff2');font-style:normal;font-weight:400 900;font-display:swap;unicode-range:U+0400-052F,U+2116}
-    @font-face{font-family:'Golos Text';src:url('fonts/GolosText-latin.woff2') format('woff2');font-style:normal;font-weight:400 900;font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC}
-    @font-face{font-family:'Prata';src:url('fonts/Prata-cyrillic.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0400-052F,U+2116}
-    @font-face{font-family:'Prata';src:url('fonts/Prata-latin.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC}
-    :root{--ink:#18221f;--ink2:#2a342e;--cream:#e9e6d9;--paper:#f4f1e7;--brass:#b79c69;--muted:#73786d;--line:#b9bbad;--red:#a24e32;--glow:#ffd692;scroll-behavior:smooth}
-    *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;background:var(--cream);color:var(--ink);font-family:'Golos Text',Arial,Helvetica,sans-serif;line-height:1.5}
-    button,a{font:inherit} a{color:inherit} button{cursor:pointer} :focus-visible{outline:3px solid #da7855;outline-offset:4px} ::selection{background:#e9b96e;color:#17211d}
-    .skip{position:absolute;top:-100px;left:12px;background:white;padding:12px;z-index:100}.skip:focus{top:12px}
-    .concept{background:#111b18;color:#ddd7c5;text-align:center;padding:8px 16px;font-size:12px;letter-spacing:.02em}
-    .site-head{position:absolute;z-index:10;top:44px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px max(24px,calc((100vw - 1400px)/2));color:#f0ecde}
-    .brand{text-decoration:none;font-size:27px;font-weight:800;letter-spacing:-.12em;line-height:1}.brand span{color:var(--brass);font-size:.9em}
-    .nav{display:flex;gap:32px;align-items:center;font-size:13px}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav .nav-cta{border:1px solid #918f78;padding:10px 16px;border-radius:100px}
-    .hero{position:relative;min-height:760px;background:radial-gradient(ellipse at 75% 45%,#344139 0,#24302a 35%,#17211d 75%);overflow:hidden;color:#eee9db;display:grid;grid-template-columns:49% 51%;align-items:center;padding:138px max(24px,calc((100vw - 1400px)/2)) 80px}
-    .hero::after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,#101a17aa);pointer-events:none}
-    .hero-copy{position:relative;z-index:2;padding-right:20px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#bbbca9}.hero h1{font-family:'Prata',Georgia,'Times New Roman',serif;font-size:clamp(60px,6.3vw,105px);line-height:1.05;letter-spacing:-.065em;font-weight:400;margin:42px 0 30px;max-width:850px}.hero h1 em{font-weight:400;letter-spacing:-.065em;color:#d6bf92}.hero-copy>p{font-size:17px;max-width:375px;color:#d0d0c3;line-height:1.65}.primary-link{display:inline-flex;align-items:center;gap:22px;margin-top:30px;padding:15px 20px 15px 22px;border-radius:100px;background:#e8dbb6;color:#1b2721;text-decoration:none;font-size:14px;font-weight:700;transition:transform .2s,background .2s}.primary-link:hover{transform:translateY(-2px);background:#f5e8c9}.primary-link span{font-size:20px;font-weight:400}
-    .hero-caption{position:absolute;bottom:26px;left:max(24px,calc((100vw - 1400px)/2));z-index:3;font-size:12px;color:#acae9e;display:flex;gap:30px}.hero-caption b{color:#e6d9b7;font-weight:400}
-    .hero-art{position:relative;align-self:stretch;min-height:530px;display:flex;align-items:center;justify-content:center}.hero-art::after{content:"";position:absolute;bottom:38px;width:78%;height:13%;border-radius:50%;background:#090d0b;filter:blur(30px);opacity:.8}.hero-art svg{width:min(100%,700px);height:auto;position:relative;z-index:1;overflow:visible;filter:drop-shadow(0 50px 35px #070e0a9c)}
-    .section{max-width:1400px;margin:auto;padding:120px 28px}.section-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:54px}.section-head h2{font-family:'Prata',Georgia,serif;font-weight:400;letter-spacing:-.055em;font-size:clamp(42px,5.1vw,72px);line-height:1.12;max-width:620px;margin:0}.section-head p{max-width:390px;margin:0 0 5px auto;color:#4c554d;font-size:16px;line-height:1.7}.section-tag{margin-bottom:26px;color:#494f42;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-    .principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}.principle{padding:32px 38px 25px 0;border-right:1px solid var(--line);min-height:220px}.principle+.principle{padding-left:38px}.principle:last-child{border:0}.principle .num{font-family:'Prata',Georgia,serif;color:#784b2d;font-size:23px}.principle h3{font-size:20px;font-weight:500;margin:25px 0 8px}.principle p{color:#596157;max-width:300px;margin:0;font-size:14px;line-height:1.65}
-    .scene{background:#23312a;color:#eee9dc}.scene-inner{max-width:1400px;margin:auto;display:grid;grid-template-columns:45% 55%;min-height:710px}.scene-copy{padding:115px 50px 90px 28px}.scene h2{font:400 clamp(44px,4.7vw,69px)/1.15 'Prata',Georgia,serif;letter-spacing:-.055em;margin:30px 0}.scene-desc{font-size:16px;line-height:1.7;color:#c4cabd;max-width:350px;min-height:83px}.scene-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:52px 0 40px}.scene-tabs[hidden]{display:none}.scene-visual:focus-visible{outline:3px solid #e7dcba;outline-offset:-4px}.scene-tabs button{background:transparent;color:#c7c9bb;border:1px solid #6d7768;border-radius:100px;padding:11px 19px;font-size:14px;transition:background .25s,color .25s}.scene-tabs button:hover,.scene-tabs button[aria-selected="true"]{background:#e7dcba;color:#203027;border-color:#e7dcba}.scene-note{border-top:1px solid #637064;padding-top:20px;font-size:12px;color:#aaafa1;max-width:360px}.scene-visual{position:relative;overflow:hidden;background:#344237;--scene-glow:#ffd48d;--scene-opacity:.55}.scene-visual[data-mode="reading"]{--scene-glow:#ffe6af;--scene-opacity:.82}.scene-visual[data-mode="dinner"]{--scene-glow:#ffbf70;--scene-opacity:.62}.scene-visual[data-mode="evening"]{--scene-glow:#e2a66d;--scene-opacity:.32}.scene-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 57% 40%,var(--scene-glow),transparent 56%);opacity:var(--scene-opacity);mix-blend-mode:screen;transition:opacity .45s,background .45s}.scene-room{position:absolute;inset:0;background:linear-gradient(90deg,#26332838 0 8%,transparent 8% 100%)}.scene-room::before{content:"";position:absolute;left:5%;right:0;bottom:0;height:34%;background:linear-gradient(160deg,#312b22,#1c2924 67%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.room-frame{position:absolute;right:10%;top:13%;width:25%;height:34%;border:12px solid #1b2822;background:linear-gradient(160deg,#58695b,#263b31);box-shadow:inset 0 0 0 2px #89908755,0 4px 16px #10191455}.room-frame::after{content:"";position:absolute;top:0;bottom:0;left:48%;border-left:8px solid #1b2822}.room-table{position:absolute;left:13%;bottom:18%;width:72%;height:14px;background:#594a35;border-radius:50%;box-shadow:0 10px 0 #2f3027,0 65px 0 -4px #272c24}.room-table::before{content:"";position:absolute;left:12%;top:16px;width:22px;height:160px;background:#393a2e;transform:skewX(-8deg)}.room-table::after{content:"";position:absolute;right:12%;top:16px;width:22px;height:160px;background:#393a2e;transform:skewX(8deg)}.room-vase{position:absolute;bottom:37%;left:60%;width:40px;height:65px;background:linear-gradient(100deg,#b4a187,#6f7764);border-radius:10px 10px 18px 18px;box-shadow:inset -8px 0 10px #323a2d6b}.room-vase::before{content:"";position:absolute;bottom:52px;left:17px;width:3px;height:95px;background:#7e8962;transform:rotate(-19deg);box-shadow:18px -12px 0 #657858}.room-lamp{position:absolute;top:-4px;left:39%;width:36%;height:48%;filter:drop-shadow(0 18px 40px var(--scene-glow));transition:filter .4s}.room-lamp .wire{position:absolute;left:50%;top:0;height:52%;border-left:3px solid #141e1a}.room-lamp .shade{position:absolute;left:4%;right:4%;top:50%;height:27%;background:linear-gradient(130deg,#9a8052,#d4b984 48%,#725c37);border-radius:50% 50% 35% 35% / 45% 45% 42% 42%;box-shadow:inset 0 -11px 18px #503b21,0 14px 18px #efb87025}.room-lamp .shade::after{content:"";position:absolute;bottom:-5px;left:3%;right:3%;height:26px;border-radius:50%;background:radial-gradient(ellipse,#fff3cb,#e9bf7d 63%,#6e532f 75%)}.room-light{position:absolute;top:38%;left:23%;width:69%;height:52%;background:radial-gradient(ellipse at 50% 0,var(--scene-glow),transparent 70%);opacity:var(--scene-opacity);clip-path:polygon(33% 0,67% 0,100% 100%,0 100%);transition:opacity .4s}.scene-label{position:absolute;z-index:2;bottom:28px;right:32px;font-size:12px;color:#ddd4be}
-    .collection{background:var(--paper)}.collection .section{padding-bottom:145px}.objects{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.object{position:relative;min-height:530px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px;background:#dedacb}.object:nth-child(2){background:#ccd1c7}.object-name{z-index:2;font-family:'Prata',Georgia,serif;font-size:clamp(31px,3.5vw,51px);letter-spacing:-.05em}.object-type{z-index:2;font-size:13px;color:#4a554c}.object-art{position:absolute;inset:50px 0 60px;display:grid;place-items:center}.ring-lamp{width:240px;height:240px;border:30px solid #b39460;border-radius:50%;box-shadow:inset 8px 8px 25px #605333,inset -12px -12px 24px #f1ddb0,0 15px 30px #7c735754,0 0 75px #e9d79c;transform:rotateX(17deg)}.ring-lamp::after{content:"";position:absolute;top:-130px;left:50%;width:2px;height:100px;background:#776e59;box-shadow:7px 0 0 #776e59}.wall-lamp{width:135px;height:290px;border-radius:100px;background:linear-gradient(90deg,#82918b,#dce0d1 38%,#a2ada4 69%,#536b60);box-shadow:35px 0 80px #fcf4d9,0 18px 25px #586b6459;transform:rotate(-18deg)}.wall-lamp::after{content:"";position:absolute;top:9%;left:16%;width:68%;height:82%;border:2px solid #e4e1c9a8;border-radius:100px}.object-link{z-index:2;align-self:flex-start;text-decoration:none;border-bottom:1px solid;padding-bottom:3px;font-size:13px}
-    .compare{margin-top:26px;border-top:1px solid #aeb5a8;border-bottom:1px solid #aeb5a8;color:#26382e}.compare summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;padding:22px 0;font-size:15px;font-weight:600}.compare summary::-webkit-details-marker{display:none}.compare summary::after{content:'+';font-size:26px;font-weight:400}.compare[open] summary::after{content:'−'}.compare summary:focus-visible{outline:2px solid #384e3f;outline-offset:4px}.compare-intro{max-width:580px;color:#526054;font-size:14px}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:12px 0 30px}.compare-card{padding:24px;background:#e8e7dc}.compare-card:nth-child(2){background:#dce2d9}.compare-card h3{font-family:'Prata',Georgia,serif;font-weight:400;font-size:28px;margin:0 0 20px}.compare-card dl{margin:0}.compare-card dl div{border-top:1px solid #b5bdb0;padding:12px 0;display:grid;grid-template-columns:1fr 1.3fr;gap:12px;font-size:14px}.compare-card dt{color:#5b6b5e}.compare-card dd{margin:0}.compare-note{margin:0 0 24px;color:#526054;font-size:12px}@media(max-width:600px){.compare-grid{grid-template-columns:1fr;gap:12px}.compare-card{padding:20px}.compare-card dl div{grid-template-columns:1fr 1.3fr}.compare summary{font-size:14px}}
-    .process{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:60px}.process h2{font:400 clamp(42px,4.7vw,64px)/1.15 'Prata',Georgia,serif;letter-spacing:-.06em;margin:0}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:25px 0;border-bottom:1px solid var(--line)}.step span{font-family:'Prata',Georgia,serif;color:#784b2d;font-size:23px}.step h3{font-size:18px;margin:0 0 7px;font-weight:500}.step p{font-size:14px;color:#576057;max-width:500px;margin:0;line-height:1.6}
-    .bottom{background:#1b2721;color:#efe9d9;padding:105px max(28px,calc((100vw - 1344px)/2)) 35px}.bottom h2{font:400 clamp(56px,7vw,96px)/1.1 'Prata',Georgia,serif;letter-spacing:-.07em;max-width:1000px;margin:0 0 35px}.bottom p{color:#bec5b7;max-width:550px;line-height:1.7}.bottom .primary-link{margin:18px 0 110px}.footer-line{display:flex;justify-content:space-between;gap:30px;border-top:1px solid #637063;padding-top:28px;color:#aeb6a7;font-size:12px}.footer-line a{text-decoration:none}
-    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:150px;min-height:900px}.hero-copy{z-index:3}.hero-art{position:absolute;top:315px;left:35%;right:-35%;bottom:10px;opacity:.8}.hero-caption{left:24px}.section-head,.scene-inner,.process{grid-template-columns:1fr}.section-head p{margin:0}.scene-copy{padding:85px 28px 50px}.scene-visual{height:570px}.objects{grid-template-columns:1fr 1fr}.object{min-height:450px}.process{gap:35px}}
-    @media(max-width:600px){.site-head{padding:20px 21px;top:49px}.nav{gap:13px;font-size:12px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{padding:8px 13px}.hero{min-height:770px;padding:165px 22px 80px;display:block}.hero h1{font-size:clamp(50px,13vw,75px);margin:22px 0}.hero-copy>p{font-size:15px;max-width:240px}.hero-art{left:42%;right:-90%;top:300px;bottom:0;min-height:0;align-items:end;opacity:.72}.hero-art svg{min-width:460px}.hero-caption{left:22px;bottom:20px;gap:15px;font-size:10px}.section{padding:76px 22px}.section-head{gap:22px;margin-bottom:38px}.section-head h2{font-size:42px}.section-head p{font-size:14px}.principles{grid-template-columns:1fr}.principle,.principle+.principle{padding:22px 0;border-right:0;border-bottom:1px solid var(--line);min-height:0}.principle:last-child{border:0}.principle h3{margin:8px 0 6px}.scene-copy{padding:75px 22px 35px}.scene h2{font-size:49px}.scene-tabs{margin:32px 0 24px}.scene-visual{height:430px}.room-lamp{height:48%;width:45%;left:34%}.room-vase{bottom:36%}.scene-label{right:22px}.objects{grid-template-columns:1fr}.object{min-height:440px}.collection .section{padding-bottom:80px}.process{gap:30px}.bottom{padding:76px 22px 30px}.bottom h2{font-size:49px}.bottom .primary-link{margin-bottom:80px}.footer-line{flex-direction:column;gap:13px}}
-    @media(max-width:360px){.hero-art{left:60%;right:-110%}}
-    @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-      @media(max-width:600px) {
-      .site-head{position:relative;top:auto;display:grid;gap:10px;background:#18221f;padding-block:13px 6px}
-      .nav{width:100%;justify-content:space-between;gap:6px}
-      .nav a,.nav a:not(.nav-cta){display:inline-flex;align-items:center;min-height:44px}
-      .nav .nav-cta{padding-inline:9px}
-      .hero{padding-top:70px;min-height:650px}
-      .hero h1{font-size:clamp(42px,12.6vw,75px)}
-      .hero-art{top:210px}
+    @font-face {
+      font-family: "Golos Text";
+      src: url("fonts/GolosText-cyrillic.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+      unicode-range: U+0400-052F,U+2116;
     }
-    .demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,40px);text-align:right}
-  .demo-return{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.3em}
-  .demo-return:hover{text-decoration-thickness:2px}
-  .demo-return:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-</style>
+    @font-face {
+      font-family: "Golos Text";
+      src: url("fonts/GolosText-latin.woff2") format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+      unicode-range: U+0000-03FF,U+2000-206F,U+20AC;
+    }
+    @font-face {
+      font-family: Prata;
+      src: url("fonts/Prata-cyrillic.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+      unicode-range: U+0400-052F,U+2116;
+    }
+    @font-face {
+      font-family: Prata;
+      src: url("fonts/Prata-latin.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+      unicode-range: U+0000-03FF,U+2000-206F,U+20AC;
+    }
+
+    :root {
+      --paper: #f5f0e9;
+      --ink: #2b221d;
+      --muted: #63544a;
+      --accent: #704a35;
+      --line: #cbbdb1;
+      --side: clamp(16px, 5vw, 72px);
+      --frame: min(calc(100% - var(--side) * 2), 1280px);
+      scroll-behavior: smooth;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.55 "Golos Text", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #865f45; outline-offset: 4px; }
+    .skip {
+      position: absolute;
+      top: -100px;
+      left: 12px;
+      z-index: 3;
+      padding: 10px 14px;
+      background: white;
+    }
+    .skip:focus { top: 12px; }
+    .demo-bar, .site-head, .exhibit, .section, .footer-inner { width: var(--frame); margin-inline: auto; }
+    .demo-bar, .site-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .demo-bar {
+      min-height: 45px;
+      color: var(--muted);
+      font-size: .79rem;
+    }
+    .demo-return, .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      white-space: nowrap;
+    }
+    .demo-return {
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 650;
+      text-underline-offset: .25em;
+    }
+    .site-head { min-height: 62px; }
+    .brand {
+      font: 750 1.65rem/1 "Golos Text", Arial, sans-serif;
+      letter-spacing: -.06em;
+      text-decoration: none;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: clamp(8px, 2.4vw, 30px); }
+    .nav a {
+      font-size: .86rem;
+      text-underline-offset: .25em;
+      text-decoration-thickness: 1px;
+      text-decoration-color: transparent;
+      transition: text-decoration-color .2s ease;
+    }
+    .nav a:hover, .nav a:focus-visible { text-decoration-color: currentColor; }
+
+    .exhibit { padding: clamp(24px, 3.5vw, 50px) 0 clamp(58px, 7vw, 105px); }
+    .exhibit h1, .section h2, .footer-inner h2 {
+      margin: 0;
+      font: 400 clamp(2.15rem, 5.2vw, 4.65rem)/1.14 Prata, Georgia, serif;
+      letter-spacing: -.04em;
+    }
+    .exhibit h1 { text-wrap: balance; }
+    .intro, .scene-desc {
+      margin: 10px 0 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .scene-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px clamp(16px, 3.3vw, 46px);
+      margin: 22px 0 14px;
+    }
+    .scene-controls .scene-desc {
+      flex: 1;
+      min-height: 2lh;
+      margin: 0;
+      font-size: .91rem;
+      align-content: center;
+    }
+    .scene-tabs { display: flex; flex: 0 0 auto; border: 1px solid var(--line); }
+    .scene-tabs[hidden] { display: none; }
+    .scene-tabs button {
+      min-width: 6.7rem;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: .91rem;
+      font-weight: 650;
+      transition: background .18s ease, color .18s ease;
+    }
+    .scene-tabs button + button { border-left: 1px solid var(--line); }
+    .scene-tabs button:hover { background: #e9ded1; }
+    .scene-tabs button:focus-visible { position: relative; z-index: 1; outline-offset: -4px; }
+    .scene-tabs button[aria-selected="true"] { background: var(--accent); color: white; }
+    .scene-tabs button[aria-selected="true"]:focus-visible { outline-color: white; }
+
+    .scene-visual {
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 2.12;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #312820;
+      color: white;
+    }
+    .scene-visual:focus-visible { outline-color: #eacead; outline-offset: -5px; }
+    .room {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      transform: translate(-50%, -50%);
+    }
+    .room-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .room-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .46s cubic-bezier(.2, .65, .3, 1);
+    }
+    .reading-light {
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse 20% 5% at 51% 37.2%, #ffdba6a3 0%, transparent 85%),
+        radial-gradient(ellipse 23% 17% at 49% 79%, #ffe1a69b 0%, #c48e524a 55%, transparent 94%),
+        radial-gradient(ellipse 33% 48% at 50% 76%, #eac99462 0%, #bd8b492a 56%, transparent 93%);
+    }
+    .dinner-light {
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse 19% 5% at 51% 37.2%, #f9bc72bd 0%, transparent 87%),
+        radial-gradient(ellipse 56% 48% at 54% 76%, #f4a14692 0%, #f1a05933 57%, transparent 91%),
+        radial-gradient(ellipse 34% 42% at 77% 55%, #c07e473a, transparent 80%);
+    }
+    .evening-shadow { background: #1b1715a1; }
+    .evening-light {
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(ellipse 12% 2.8% at 78.1% 49.75%, #ffcf8ee8, transparent 91%),
+        radial-gradient(ellipse 26% 40% at 77% 57%, #ffc17aab, #b5783c5a 40%, transparent 87%);
+    }
+    .scene-visual[data-mode="reading"] .reading-light,
+    .scene-visual[data-mode="dinner"] .dinner-light,
+    .scene-visual[data-mode="evening"] :is(.evening-shadow, .evening-light) { opacity: var(--light-level, 1); }
+    .scene-visual.adjusting .room-light { transition: none; }
+    .scene-label {
+      position: absolute;
+      z-index: 5;
+      right: 12px;
+      bottom: 12px;
+      padding: 5px 9px;
+      background: #2b221b;
+      color: #fff3e4;
+      border-radius: 4px;
+      font-size: .75rem;
+    }
+    .scene-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .81rem;
+    }
+    .light-control { display: grid; grid-template-columns: minmax(0, 1fr) minmax(125px, 2fr) 4ch; align-items: center; gap: 12px; max-width: 570px; padding-block: 10px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .light-control[hidden] { display: none; }
+    .light-control label { font-size: .87rem; font-weight: 650; }
+    .light-control input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
+    .light-control output { font-size: .86rem; font-variant-numeric: tabular-nums; text-align: right; }
+
+    .section { padding: clamp(48px, 7vw, 94px) 0; border-top: 1px solid var(--line); }
+    .section h2, .footer-inner h2 { font-size: clamp(1.75rem, 3.5vw, 3.15rem); }
+    .section-lead { color: var(--muted); max-width: 55ch; margin: 12px 0 25px; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 28px; }
+    .principles article { border-top: 1px solid var(--line); padding-top: 12px; }
+    .principles h3 { margin: 0 0 5px; font-size: 1.06rem; }
+    .principles p { margin: 0; color: var(--muted); }
+    .compare { border-bottom: 1px solid var(--line); }
+    .compare summary {
+      min-height: 46px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      color: var(--accent);
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .object-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; padding: 0 0 20px; }
+    .object {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      align-items: center;
+      min-height: 152px;
+      background: #e9ded8;
+    }
+    .object:nth-child(2) { background: #e5dbe2; }
+    .object-art { display: grid; place-items: center; min-height: 146px; }
+    .ring-lamp {
+      width: min(60%, 108px);
+      aspect-ratio: 1;
+      border: 12px solid #96614f;
+      border-radius: 50%;
+      background: transparent;
+      transform: rotateX(27deg);
+    }
+    .wall-strip {
+      width: 26px;
+      height: 85px;
+      background: #704b60;
+      border-radius: 15px;
+      box-shadow: 8px 0 0 #c6a9b6;
+    }
+    .object-copy { padding: 10px 12px 10px 0; }
+    .object h3 { margin: 0 0 5px; font-size: 1.22rem; }
+    .object p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .bottom { background: #352a23; color: #fff3e9; }
+    .footer-inner { padding: clamp(35px, 5vw, 66px) 0 28px; }
+    .footer-inner :focus-visible { outline-color: #fff3e9; }
+    .footer-inner p { margin: 12px 0 22px; color: #eaddd0; }
+    .footer-inner a { text-underline-offset: .24em; }
+    .footer-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 22px;
+      padding-top: 15px;
+      border-top: 1px solid #8e7463;
+      font-size: .85rem;
+    }
+
+    @media (max-width: 700px) {
+      .scene-controls { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 14px; }
+      .scene-controls .scene-desc { min-height: 3lh; }
+      .scene-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .scene-tabs[hidden] { display: none; }
+      .scene-tabs button { min-width: 0; padding-inline: 5px; }
+      .scene-visual { aspect-ratio: 1.24; }
+      .room { width: 124%; top: 50%; }
+      .principles { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 470px) {
+      .site-head { align-items: start; flex-direction: column; gap: 0; padding-top: 12px; }
+      .nav { gap: 8px 15px; }
+      .nav a { font-size: .78rem; }
+      .object-grid { grid-template-columns: 1fr; }
+      .scene-controls .scene-desc { font-size: .85rem; }
+      .light-control { grid-template-columns: minmax(0, 1fr) 4ch; gap: 2px 9px; }
+      .light-control label { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-group(root) { animation-duration: .24s; }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
-  <aside class="concept demo-bar" aria-label="О демонстрации"><a class="demo-return" href="../../"><span aria-hidden="true">←</span> В портфолио</a><span>Авторский концепт</span></aside>
+  <aside class="demo-bar" aria-label="О демонстрации">
+    <a class="demo-return" href="../../"><span aria-hidden="true">←</span> В портфолио</a>
+    <span>Авторский концепт</span>
+  </aside>
   <header class="site-head">
-    <a class="brand" href="#top" aria-label="ЛУЧ, наверх">ЛУЧ<span>●</span></a>
+    <a class="brand" href="#top" aria-label="ЛУЧ, наверх">ЛУЧ</a>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="#approach">Подход</a><a href="#scenes">Сценарии</a><a href="#objects">Предметы</a><a class="nav-cta" href="#contact">Как работаем</a>
+      <a href="#scenes">Сценарии</a>
+      <a href="#objects">Светильники</a>
+      <a href="#approach">Подход</a>
+      <a href="#contact">О концепте</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <span class="eyebrow">Предметный и архитектурный свет</span>
-        <h1 id="hero-title">У света<br>есть <em>характер.</em></h1>
-        <p>Посмотрите, как меняется свет в одной комнате. Для чтения, ужина и вечера, когда яркая лампа уже не нужна.</p>
-        <a class="primary-link" href="#scenes">Посмотреть сценарии <span aria-hidden="true">+</span></a>
+    <section class="exhibit" id="scenes" aria-labelledby="scene-title">
+      <h1 id="scene-title">Свет в одной комнате</h1>
+      <p class="intro">Сравните, как свет меняется для чтения, ужина и отдыха.</p>
+      <div class="scene-controls">
+        <div class="scene-tabs" hidden role="tablist" aria-label="Сценарий освещения">
+          <button type="button" role="tab" aria-selected="true" aria-controls="scene-visual" id="scene-reading" data-mode="reading">Читать</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-dinner" data-mode="dinner" tabindex="-1">Ужин</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-evening" data-mode="evening" tabindex="-1">Отдых</button>
+        </div>
+        <p class="scene-desc" id="scene-description" aria-live="polite">Подвес подсвечивает страницы. Остальная комната остаётся в мягком свете.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 700 760" role="none">
-          <defs>
-            <radialGradient id="light" cx="50%" cy="20%" r="70%"><stop stop-color="#ffe3a1" stop-opacity=".8"/><stop offset=".3" stop-color="#d4aa5c" stop-opacity=".28"/><stop offset="1" stop-color="#d4aa5c" stop-opacity="0"/></radialGradient>
-            <linearGradient id="body" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#3e3e2d"/><stop offset=".2" stop-color="#ae9564"/><stop offset=".53" stop-color="#f5dfac"/><stop offset=".8" stop-color="#927647"/><stop offset="1" stop-color="#393d2d"/></linearGradient>
-            <radialGradient id="inside"><stop stop-color="#fff4d1"/><stop offset=".6" stop-color="#e7c384"/><stop offset="1" stop-color="#6c5330"/></radialGradient>
-            <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
-          </defs>
-          <ellipse cx="361" cy="470" rx="310" ry="280" fill="url(#light)" filter="url(#blur)"/>
-          <path d="M352 -20 V268" stroke="#1d211d" stroke-width="6"/><path d="M352 -20 V268" stroke="#8e8065" stroke-width="2"/>
-          <ellipse cx="355" cy="500" rx="200" ry="32" fill="#f9d38d" opacity=".28" filter="url(#blur)"/>
-          <path d="M335 230H369L387 289H316Z" fill="url(#body)"/>
-          <path d="M120 419C135 315 207 259 350 256c142 3 223 59 239 163-71 41-163 62-239 62-96 0-180-22-230-62Z" fill="url(#body)"/>
-          <path d="M120 419c72 35 153 52 230 52 83 0 160-18 239-52-9 41-120 79-239 79-120 0-222-38-230-79Z" fill="#59452a"/>
-          <ellipse cx="350" cy="464" rx="225" ry="34" fill="url(#inside)"/>
-          <ellipse cx="350" cy="464" rx="169" ry="18" fill="#fff4d0" opacity=".9"/>
-          <path d="M145 392c39-87 121-127 205-130" stroke="#fff3ca" stroke-width="7" stroke-linecap="round" opacity=".42" fill="none"/>
-        </svg>
+      <div class="scene-visual" id="scene-visual" data-mode="reading" aria-describedby="scene-description">
+        <div class="room">
+          <img class="room-photo" src="room.webp" alt="Комната с деревянным столом, открытой книгой и двумя светильниками" width="1536" height="1024" fetchpriority="high">
+          <span class="room-light reading-light" aria-hidden="true"></span>
+          <span class="room-light dinner-light" aria-hidden="true"></span>
+          <span class="room-light evening-shadow" aria-hidden="true"></span>
+          <span class="room-light evening-light" aria-hidden="true"></span>
+        </div>
+        <span class="scene-label" id="scene-label" aria-hidden="true">Чтение</span>
       </div>
-      <div class="hero-caption"><span><b>01</b> / исследование пространства</span><span><b>02</b> / подбор света</span></div>
+      <div class="light-control" id="light-control" hidden>
+        <label for="light-level">Интенсивность света</label>
+        <input id="light-level" type="range" min="0" max="100" step="5" value="100">
+        <output for="light-level" aria-hidden="true">100%</output>
+      </div>
+      <p class="scene-note">Визуализация. Для расчёта освещения нужны размеры и план комнаты.</p>
+      <p class="scene-note" id="scene-static-note">Показан свет для чтения. Для переключения включите JavaScript.</p>
     </section>
+
+    <section class="section" id="objects" aria-labelledby="objects-title">
+      <h2 id="objects-title">Светильники</h2>
+      <p class="section-lead">Для стола и стены нужны разные источники света.</p>
+      <details class="compare">
+        <summary>Сравнить светильники</summary>
+        <div class="object-grid">
+          <article class="object">
+            <div class="object-art" aria-hidden="true"><div class="ring-lamp"></div></div>
+            <div class="object-copy"><h3>Кольцо</h3><p>Подвес над столом освещает общую зону.</p></div>
+          </article>
+          <article class="object">
+            <div class="object-art" aria-hidden="true"><div class="wall-strip"></div></div>
+            <div class="object-copy"><h3>Линия</h3><p>Настенный светильник даёт мягкую подсветку вдоль стены.</p></div>
+          </article>
+        </div>
+      </details>
+    </section>
+
     <section class="section" id="approach" aria-labelledby="approach-title">
-      <div class="section-tag">Подход к пространству</div>
-      <div class="section-head"><h2 id="approach-title">Как меняется<br>свет в комнате</h2><p>Сначала разбираемся, что происходит в комнате в течение дня. Потом подбираем форму, направление и силу света под эти привычки.</p></div>
+      <h2 id="approach-title">Как подбираем свет</h2>
+      <p class="section-lead">Начинаем с плана комнаты и с того, как ей пользуются.</p>
       <div class="principles">
-        <article class="principle"><span class="num">Ⅰ</span><h3>Начинаем с жизни</h3><p>Где читают, принимают гостей, готовят или просто остаются в тишине.</p></article>
-        <article class="principle"><span class="num">Ⅱ</span><h3>Работаем с тенью</h3><p>Смотрим, куда падает свет и какие тени остаются на стенах.</p></article>
-        <article class="principle"><span class="num">Ⅲ</span><h3>Оставляем выбор</h3><p>Несколько источников позволяют менять настроение комнаты без перестановки мебели.</p></article>
+        <article><h3>Занятия</h3><p>Отмечаем, где читают, готовят и принимают гостей.</p></article>
+        <article><h3>Направление</h3><p>Проверяем, куда падает свет и где остаются тени.</p></article>
+        <article><h3>Источники</h3><p>Подбираем светильники, которыми можно пользоваться вместе или по отдельности.</p></article>
       </div>
     </section>
-    <section class="scene" id="scenes" aria-labelledby="scene-title"><div class="scene-inner">
-      <div class="scene-copy"><div class="eyebrow">Одна комната, три состояния</div><h2 id="scene-title">Свет под ваш вечер.</h2><p class="scene-desc" id="scene-description" aria-live="polite">Лампа подсвечивает страницы. Остальная комната остаётся в мягком свете.</p>
-        <div class="scene-tabs" hidden role="tablist" aria-label="Выберите сценарий света"><button type="button" role="tab" aria-selected="true" aria-controls="scene-visual" id="scene-reading" data-mode="reading">Читать</button><button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-dinner" data-mode="dinner" tabindex="-1">Ужин</button><button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-evening" data-mode="evening" tabindex="-1">Отдых</button></div>
-        <p class="scene-note">Иллюстрация показывает идею сценариев, а не расчёт света для конкретного помещения.</p>
-      </div>
-      <div class="scene-visual" id="scene-visual" data-mode="reading" role="tabpanel" aria-labelledby="scene-reading" aria-describedby="scene-description"><div class="scene-room"><div class="room-frame"></div><div class="room-light"></div><div class="room-lamp"><div class="wire"></div><div class="shade"></div></div><div class="room-table"></div><div class="room-vase"></div></div><div class="scene-label" id="scene-label">Сценарий: читать</div></div>
-    </div></section>
-    <section class="collection" id="objects" aria-labelledby="objects-title"><div class="section">
-      <div class="section-tag">Предметы в пространстве</div><div class="section-head"><h2 id="objects-title">Форма работает<br>и днём.</h2><p>Посмотрите, как светильник выглядит днём и сколько места занимает.</p></div>
-      <div class="objects"><article class="object"><span class="object-name">Кольцо</span><div class="object-art" aria-hidden="true"><div class="ring-lamp"></div></div><span class="object-type">Подвесной свет · над столом</span></article><article class="object"><span class="object-name">Линия</span><div class="object-art" aria-hidden="true"><div class="wall-lamp"></div></div><span class="object-type">Настенный свет · вдоль стены</span></article></div>
-      <details class="compare"><summary>Сравнить светильники</summary><p class="compare-intro">Кольцо освещает стол, линия даёт мягкий свет вдоль стены.</p><div class="compare-grid"><div class="compare-card"><h3>Кольцо</h3><dl><div><dt>Расположение</dt><dd>Над столом</dd></div><div><dt>Роль</dt><dd>Свет для общей зоны</dd></div><div><dt>В интерьере</dt><dd>Выразительный центр композиции</dd></div></dl></div><div class="compare-card"><h3>Линия</h3><dl><div><dt>Расположение</dt><dd>На стене</dd></div><div><dt>Роль</dt><dd>Мягкий дополнительный свет</dd></div><div><dt>В интерьере</dt><dd>Акцент вдоль стены</dd></div></dl></div></div><p class="compare-note">Предметы и варианты размещения показаны как часть демонстрационного концепта.</p></details>
-    </div></section>
-    <section class="section process" aria-labelledby="process-title"><div><div class="section-tag">Последовательность</div><h2 id="process-title">От комнаты<br>к свету.</h2></div><div class="steps"><div class="step"><span>01</span><div><h3>Разбираем пространство</h3><p>План, размеры, материалы и занятия, для которых нужен свет.</p></div></div><div class="step"><span>02</span><div><h3>Собираем сценарии</h3><p>Определяем зоны, направление света и сочетание нескольких источников.</p></div></div><div class="step"><span>03</span><div><h3>Подбираем предметы</h3><p>Сверяем форму и расположение светильников с интерьером.</p></div></div></div></section>
   </main>
-  <footer class="bottom" id="contact"><h2>Хороший свет начинается с вопроса: что вы делаете дома?</h2><p>«ЛУЧ» — вымышленная студия. В этом проекте можно сравнить три сценария освещения одной комнаты.</p><a class="primary-link" href="#top">Вернуться к началу <span aria-hidden="true">+</span></a><div class="footer-line"><span>ЛУЧ / демонстрационный концепт</span><span>Дизайн и разработка: levvxff</span><a href="../../">В портфолио</a></div></footer>
+  <footer class="bottom" id="contact">
+    <div class="footer-inner">
+      <h2>О концепте</h2>
+      <p>«ЛУЧ» — вымышленная студия освещения.</p>
+      <div class="footer-line">
+        <span>Дизайн и разработка · levvxff</span>
+        <a href="#top">В начало</a>
+        <a href="../../">В портфолио</a>
+      </div>
+    </div>
+  </footer>
   <script>
-    (()=>{const copy={reading:{text:'Лампа подсвечивает страницы. Остальная комната остаётся в мягком свете.',label:'Сценарий: читать'},dinner:{text:'Тёплый свет собирает людей вокруг стола. Стены остаются в полутени, чтобы внимание было на разговоре.',label:'Сценарий: ужин'},evening:{text:'Яркий свет выключен. Тёплая подсветка остаётся у стены.',label:'Сценарий: отдых'}};const tabs=[...document.querySelectorAll('[role="tab"][data-mode]')],visual=document.getElementById('scene-visual'),description=document.getElementById('scene-description'),label=document.getElementById('scene-label');function select(tab){tabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1});const mode=tab.dataset.mode;visual.dataset.mode=mode;visual.setAttribute('aria-labelledby',tab.id);description.textContent=copy[mode].text;label.textContent=copy[mode].label}tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const target=event.key==='Home'?0:event.key==='End'?tabs.length-1:event.key==='ArrowLeft'?(index+tabs.length-1)%tabs.length:(index+1)%tabs.length;select(tabs[target]);tabs[target].focus()})});
+    (() => {
+      const copy = {
+        reading: {
+          text: 'Подвес подсвечивает страницы. Остальная комната остаётся в мягком свете.',
+          label: 'Чтение'
+        },
+        dinner: {
+          text: 'Подвес даёт тёплый свет над столом. Стены остаются в полутени.',
+          label: 'Ужин'
+        },
+        evening: {
+          text: 'Подвес выключен. Остаётся мягкая подсветка вдоль стены.',
+          label: 'Отдых'
+        }
+      };
+      const tablist = document.querySelector('.scene-tabs');
+      const tabs = [...tablist.querySelectorAll('[data-mode]')];
+      const visual = document.getElementById('scene-visual');
+      const description = document.getElementById('scene-description');
+      const label = document.getElementById('scene-label');
+      const control = document.getElementById('light-control');
+      const range = document.getElementById('light-level');
+      const level = control.querySelector('output');
+
+      function updateLevel() {
+        const scene = copy[visual.dataset.mode];
+        const lightsOff = range.valueAsNumber === 0;
+        visual.style.setProperty('--light-level', range.valueAsNumber / 100);
+        level.value = `${range.value}%`;
+        label.textContent = lightsOff ? 'Свет выключен' : scene.label;
+        const text = lightsOff ? 'Оба светильника выключены. Видно только свет из окна.' : scene.text;
+        if (description.textContent !== text) description.textContent = text;
+      }
+
+      range.addEventListener('input', () => {
+        visual.classList.add('adjusting');
+        updateLevel();
+      });
+      range.addEventListener('change', () => visual.classList.remove('adjusting'));
+      range.addEventListener('blur', () => visual.classList.remove('adjusting'));
+
+      function select(tab) {
+        tabs.forEach(item => {
+          const active = item === tab;
+          item.setAttribute('aria-selected', String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        const mode = tab.dataset.mode;
+        visual.dataset.mode = mode;
+        visual.setAttribute('aria-labelledby', tab.id);
+        if (range.valueAsNumber === 0) range.value = '100';
+        updateLevel();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let target = index;
+          if (event.key === 'Home') target = 0;
+          if (event.key === 'End') target = tabs.length - 1;
+          if (event.key === 'ArrowLeft') target = (index + tabs.length - 1) % tabs.length;
+          if (event.key === 'ArrowRight') target = (index + 1) % tabs.length;
+          select(tabs[target]);
+          tabs[target].focus();
+        });
+      });
+      visual.setAttribute('role', 'tabpanel');
+      visual.setAttribute('aria-labelledby', tabs[0].id);
       visual.tabIndex = 0;
-      document.querySelector('.scene-tabs').hidden = false;
+      tablist.hidden = false;
+      control.hidden = false;
+      document.getElementById('scene-static-note').hidden = true;
     })();
   </script>
 </body>

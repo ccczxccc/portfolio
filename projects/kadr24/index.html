@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151613">
+  <meta name="theme-color" content="#f0f1f3">
   <meta name="description" content="Демонстрационный сайт проката кинотехники с подбором комплекта и расчётом аренды.">
   <meta name="page-type" content="product">
   <meta name="site-kind" content="tech">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="kit.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261202-milk">
+  <script src="kit.js?v=4" defer></script>
   <title>КАДР 24 — прокат кинотехники</title>
 </head>
 <body>
@@ -27,19 +27,14 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-picture">
-        <source media="(max-width: 680px)" srcset="hero-mobile.webp">
-        <img src="hero.webp" alt="Киносъёмочная камера с компендиумом и монитором на столе подготовки" width="1536" height="1024" fetchpriority="high">
-      </picture>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="label">Демонстрационный проект</p>
-          <h1 id="hero-title">Кинотехника<br>на смену<span>.</span></h1>
-          <p class="intro">Выберите комплект для интервью, съёмки в движении или работы с двух камер. Стоимость видна сразу.</p>
-          <a class="button primary" href="#kits">Собрать комплект <span aria-hidden="true">↘</span></a>
-        </div>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Прокат кинотехники</h1>
+        <p class="intro">Выберите камеру, свет и звук. Калькулятор посчитает аренду по сменам и подготовит смету.</p>
+        <p class="demo-note">Одна смена — 24 часа</p>
+        <a class="button primary" href="#kits">К комплектам</a>
       </div>
+      <img class="hero-photo" src="hero.webp" alt="Съёмочная камера с монитором на столе проката" width="1536" height="1024" fetchpriority="high">
     </section>
 
     <section class="builder wrap" id="kits" aria-labelledby="kit-title">
@@ -56,18 +51,18 @@
             <fieldset class="kits">
               <legend class="visually-hidden">Комплект камеры</legend>
               <label class="kit-card">
-                <img src="kit-compact.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
                 <input type="radio" name="kit" value="4200" data-title="Компакт" checked>
+                <img src="kit-compact.webp" width="512" height="640" alt="" loading="lazy" decoding="async">
                 <span class="kit-copy"><strong>Компакт</strong><small>Камера, зум и две батареи</small><span class="daily">4 200 ₽ / смена</span></span>
               </label>
               <label class="kit-card">
-                <img src="kit-studio.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
                 <input type="radio" name="kit" value="7200" data-title="Постановка">
+                <img src="kit-interview.webp" width="512" height="640" alt="" loading="lazy" decoding="async">
                 <span class="kit-copy"><strong>Постановка</strong><small>Камера, два фикса и монитор</small><span class="daily">7 200 ₽ / смена</span></span>
               </label>
               <label class="kit-card">
-                <img src="kit-interview.webp" alt="" width="512" height="640" loading="lazy" decoding="async">
                 <input type="radio" name="kit" value="9800" data-title="Две камеры">
+                <img src="kit-studio.webp" width="512" height="640" alt="" loading="lazy" decoding="async">
                 <span class="kit-copy"><strong>Две камеры</strong><small>Две камеры, объективы и штативы</small><span class="daily">9 800 ₽ / смена</span></span>
               </label>
             </fieldset>
@@ -102,12 +97,21 @@
         <h2 id="rental-title">Что входит в смену</h2>
         <dl>
           <div><dt>24 часа</dt><dd>Смена считается от выдачи до возврата комплекта.</dd></div>
-          <div><dt>Проверка перед выдачей</dt><dd>Сверяем комплект, заряд и состояние техники.</dd></div>
+          <div><dt>Состав комплекта</dt><dd>Посмотрите, какие позиции входят в каждый вариант и какие считаются отдельно.</dd></div>
           <div><dt>Состав в смете</dt><dd>Комплект, модули и число смен остаются в скопированном тексте.</dd></div>
         </dl>
+        <figure class="equipment-photo">
+          <img src="sony-fx3-soderlund.webp" alt="Камера Sony FX3 с объективом" width="960" height="656" loading="lazy" decoding="async">
+          <figcaption>Sony FX3 — пример камеры для компактного комплекта.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>КАДР 24 · концепт Льва</span><a href="../../">В портфолио <span aria-hidden="true">↗</span></a></footer>
+  <footer class="wrap footer">
+    <div><p>КАДР 24 · концепт Льва</p>
+      <p>Фото Sony FX3 — <a href="https://commons.wikimedia.org/wiki/File:Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_(51061907312,_cropped).jpg">Henry Söderlund (кадрирование Aristeas)</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Уменьшено и преобразовано в WebP.</p>
+    </div>
+    <a href="../../">В портфолио <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>

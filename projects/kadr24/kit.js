@@ -6,6 +6,9 @@ const jumpTotal = document.querySelector('#jump-total');
 const copyStatus = document.querySelector('#copy-status');
 const money = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 const rubles = (value) => `${money.format(value)} ₽`;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let totalAnimation;
+let copyVersion = 0;
 
 function getQuote() {
   const kit = calculator.querySelector('input[name="kit"]:checked');
@@ -19,6 +22,7 @@ function getQuote() {
 }
 
 function renderQuote() {
+  copyVersion += 1;
   const { items, fullPrice } = getQuote();
   quoteLines.replaceChildren(...items.map(({ name, price }) => {
     const line = document.createElement('li');
@@ -35,8 +39,18 @@ function renderQuote() {
   copyStatus.parentElement.querySelector('textarea')?.remove();
 }
 
-calculator.addEventListener('change', renderQuote);
+calculator.addEventListener('change', () => {
+  renderQuote();
+  if (!reduceMotion.matches) {
+    totalAnimation?.cancel();
+    totalAnimation = total.animate(
+      [{ transform: 'translateY(4px)', opacity: .56, color: '#294c84' }, { transform: 'none', opacity: 1 }],
+      { duration: 360, easing: 'cubic-bezier(.2,.65,.3,1)' },
+    );
+  }
+});
 document.querySelector('#copy-kit').addEventListener('click', async () => {
+  const version = ++copyVersion;
   const { items, shifts, fullPrice } = getQuote();
   const text = [
     'КАДР 24 · демонстрационная смета',
@@ -47,8 +61,9 @@ document.querySelector('#copy-kit').addEventListener('click', async () => {
 
   try {
     await navigator.clipboard.writeText(text);
-    copyStatus.textContent = 'Смета скопирована.';
+    if (version === copyVersion) copyStatus.textContent = 'Смета скопирована.';
   } catch {
+    if (version !== copyVersion) return;
     copyStatus.parentElement.querySelector('textarea')?.remove();
     const field = document.createElement('textarea');
     field.value = text;
