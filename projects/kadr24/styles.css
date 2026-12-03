@@ -50,7 +50,7 @@ fieldset{min-width:0;padding:0;margin:0;border:0}
 .kit-card img{display:block;width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;object-position:center 55%;border-radius:7px 7px 0 0;background:#40352e;filter:brightness(.9) saturate(.88);transition:filter .25s ease}
 .kit-card:has(input:checked) img,.kit-card:focus-within img{filter:none}
 @media(hover:hover){.kit-card:hover img{filter:none}}
-.kit-card input{position:absolute;top:10px;right:10px;margin:0;width:22px;height:22px;accent-color:var(--accent)}
+.kit-card input{position:absolute;z-index:1;top:10px;right:10px;margin:0;width:22px;height:22px;accent-color:var(--accent)}
 .kit-copy{display:grid;gap:5px;padding:14px}
 .kit-copy strong{font-size:1.1rem;line-height:1.2}
 .kit-copy small{color:var(--muted);font-size:.82rem}
@@ -129,4 +129,22 @@ dd{margin:5px 0 0;color:var(--muted)}
   .nav nav{grid-row:2;grid-column:1/-1;border-top:1px solid var(--line);padding-top:4px;gap:18px}
   .back{grid-row:1;grid-column:2}
   .mark{min-height:26px;display:inline-flex;align-items:center}
+}
+
+.footer { flex-wrap: wrap; }
+.print-brand, .print-shifts { display: none; }
+.print-kit { display: block; min-height: 44px; margin: 6px auto 0; border: 0; background: transparent; color: var(--accent); text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.print-kit[hidden] { display: none; }
+@media print {
+  @page { margin: 19mm; }
+  body { background: white; color: #222; font: 12pt/1.5 Golos, Arial, sans-serif; }
+  .top, .hero, .skip, .section-head, .quote-jump, .kit-inputs, .rental, .footer,
+  .duration, .quote button, .quote textarea, .feedback, .noscript-note { display: none; }
+  .builder, .builder-layout, .quote { display: block; width: 100%; margin: 0; }
+  .builder, .quote { padding: 0; }
+  .quote { position: static; border: 0; background: white; }
+  .print-brand, .print-shifts { display: block; }
+  .print-brand { padding-bottom: 12pt; margin-bottom: 24pt; border-bottom: 1pt solid #222; font-weight: 700; }
+  .quote-lines li { margin-block: 10pt; font-size: 12pt; }
+  .total { border-top: 1pt solid #222; }
 }

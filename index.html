@@ -19,9 +19,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="levvxff. Портфолио веб-разработчика Льва с превью проекта «Кадр 24».">
-  <link rel="stylesheet" href="styles.css?v=20261203">
+  <link rel="stylesheet" href="styles.css?v=20261203b">
+  <script src="showcase.js" defer></script>
   <script src="pricing.js?v=20261202" defer></script>
-  <script src="contact.js" defer></script>
+  <script src="contact.js?v=2" defer></script>
   <script src="bot-demo.js?v=20261128" defer></script>
   <title>levvxff — сайты и Telegram-боты для малого бизнеса</title>
 </head>
@@ -51,15 +52,21 @@
         </div>
       </div>
       <article class="hero-example" aria-labelledby="example-title">
-        <div class="example-copy">
-          <p>Концепт сайта проката</p>
-          <h2 id="example-title">Кадр 24</h2>
-          <p>Расчёт аренды кинотехники по сменам.</p>
-        </div>
-        <a class="example-preview" href="projects/kadr24/" aria-label="Открыть концепт Кадр 24">
+        <a class="example-preview" href="projects/kadr24/" aria-label="Открыть Кадр 24">
           <img src="projects/kadr24/hero.webp" width="1536" height="1024" alt="" fetchpriority="high">
           <span aria-hidden="true">↗</span>
         </a>
+        <div class="example-caption">
+          <div class="example-copy" aria-live="polite" aria-atomic="true">
+            <p>Прокат кинотехники</p>
+            <h2 id="example-title">Кадр 24</h2>
+          </div>
+          <div class="example-controls" role="group" aria-label="Листать работы" hidden>
+            <button type="button" aria-label="Предыдущая работа">←</button>
+            <span class="example-count" aria-hidden="true">1 / 5</span>
+            <button type="button" aria-label="Следующая работа">→</button>
+          </div>
+        </div>
       </article>
     </section>
 
@@ -73,10 +80,10 @@
           <div class="project-copy">
             <p class="category">Прокат кинотехники</p>
             <h3>Кадр 24</h3>
-            <p>Соберите комплект камеры, света и звука. Калькулятор пересчитает цену по сменам и подготовит смету, которую можно скопировать.</p>
+            <p>Выберите камеру, свет и звук на нужное число смен. Готовую смету можно скопировать или сохранить в PDF через печать.</p>
             <p class="project-cost">Сайт с расчётом <span>18–32 тыс. ₽</span></p>
           </div>
-          <a class="project-preview preview-kadr" href="projects/kadr24/">
+          <a class="project-preview preview-kadr" data-cover="projects/kadr24/hero.webp" href="projects/kadr24/">
             <img src="assets/kadr-detail.webp" width="1128" height="484" loading="lazy" decoding="async" alt="Комплекты оборудования и смета аренды на одном экране">
             <span class="preview-action">Открыть калькулятор <span aria-hidden="true">↗</span></span>
           </a>
@@ -85,10 +92,10 @@
           <div class="project-copy">
             <p class="category">Каталог постеров</p>
             <h3>РИСО</h3>
-            <p>В каталоге можно выбрать тип рисунка, рассмотреть оттиск и узнать его формат и цену.</p>
+            <p>Полистайте постеры, а затем попробуйте напечатать в два цвета. Сдвиньте красный слой и посмотрите, как меняется оттиск.</p>
             <p class="project-cost">Каталог с фильтрами <span>18–32 тыс. ₽</span></p>
           </div>
-          <a class="project-preview preview-riso" href="projects/poster-studio/">
+          <a class="project-preview preview-riso" data-cover="assets/riso-detail.webp" href="projects/poster-studio/">
             <img src="assets/riso-detail.webp" width="803" height="393" loading="lazy" decoding="async" alt="">
             <span class="preview-action">Открыть каталог <span aria-hidden="true">↗</span></span>
           </a>
@@ -100,7 +107,7 @@
             <p>Переключите свет для чтения, ужина и отдыха. Все три режима показаны в одной комнате, чтобы их было проще сравнить.</p>
             <p class="project-cost">Сайт с интерактивом <span>12–22 тыс. ₽</span></p>
           </div>
-          <a class="project-preview preview-light" href="projects/studio-light/">
+          <a class="project-preview preview-light" data-cover="projects/studio-light/room.webp" href="projects/studio-light/">
             <img src="assets/luch-detail.webp" width="840" height="397" loading="lazy" decoding="async" alt="">
             <span class="preview-action">Сравнить освещение <span aria-hidden="true">↗</span></span>
           </a>
@@ -112,7 +119,7 @@
             <p>Выберите работу в галерее. Её стиль подставится в описание, которое можно подготовить для мастера.</p>
             <p class="project-cost">Галерея и форма <span>12–22 тыс. ₽</span></p>
           </div>
-          <a class="project-preview preview-ink" href="projects/atelier-ink/">
+          <a class="project-preview preview-ink" data-cover="projects/atelier-ink/hero.webp" href="projects/atelier-ink/">
             <img src="assets/ink-detail.webp" width="840" height="313" loading="lazy" decoding="async" alt="">
             <span class="preview-action">Посмотреть галерею <span aria-hidden="true">↗</span></span>
           </a>
@@ -124,8 +131,8 @@
             <p>Отметьте, что хотите исправить. Сайт подберёт услугу и подскажет, какие фотографии пригодятся для оценки.</p>
             <p class="project-cost">Сайт с подбором услуги <span>12–22 тыс. ₽</span></p>
           </div>
-          <a class="project-preview preview-care" href="projects/drive-care/">
-            <img src="assets/care-detail.webp" width="478" height="260" loading="lazy" decoding="async" alt="">
+          <a class="project-preview preview-care" data-cover="projects/drive-care/hero.webp" href="projects/drive-care/">
+            <img src="assets/care-detail.webp" width="684" height="484" loading="lazy" decoding="async" alt="">
             <span class="preview-action">Подобрать услугу <span aria-hidden="true">↗</span></span>
           </a>
         </article>
@@ -305,8 +312,9 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-inner">
-        <div><h2 id="contact-title">Обсудим вашу задачу</h2><p>Расскажите, что нужно сделать. Если сайт уже есть, добавьте ссылку. Посмотрю задачу и предложу, с чего начать.</p></div>
+        <div><h2 id="contact-title">Обсудим вашу задачу</h2><p>Напишите, что хотите сделать. Если речь о доработке, приложите ссылку на страницу — я смогу посмотреть её до ответа.</p></div>
         <form class="contact-form" action="https://t.me/levvxff" method="get" target="_blank" rel="noopener noreferrer">
+          <p id="contact-project" hidden></p>
           <label for="contact-text">Пару строк о задаче</label>
           <textarea id="contact-text" name="text" rows="2" maxlength="400" placeholder="Например, нужна новая страница для записи" aria-describedby="contact-note"></textarea>
           <button class="button primary" type="submit">Перейти в Telegram <span aria-hidden="true">↗</span></button>

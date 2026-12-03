@@ -70,6 +70,19 @@
     .ink-red { background-color: #db715e; border-radius: 50%; translate: 25% 7%; }
     .ink-lab:has(#ink-blue:not(:checked)) .ink-blue { opacity: 0; translate: -40% -4%; }
     .ink-lab:has(#ink-red:not(:checked)) .ink-red { opacity: 0; translate: 44% 7%; }
+    .register-control { margin-top: 13px; padding-top: 10px; border-top: 1px solid var(--line); max-width: 20rem; }
+    .register-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .register-control label { min-height: 26px; font-size: .89rem; font-weight: 650; }
+    .register-control output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .register-control input { width: 100%; height: 42px; cursor: ew-resize; }
+    .register-control:has(:disabled) { color: var(--muted); }
+    .ink-red { transform: translateX(var(--offset, 0px)); }
+    .ink-sheet { background-image: url("grain.svg"), linear-gradient(145deg, #fff8e4, #f3e5c9); }
+    .ink-sheet::before, .ink-sheet::after {
+      content: "+"; position: absolute; color: #776d60; font: 20px/1 monospace;
+    }
+    .ink-sheet::before { top: 10px; left: 12px; }
+    .ink-sheet::after { right: 12px; bottom: 10px; }
     .method-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px, 3vw, 42px); }
     .method-grid article { border-top: 2px solid var(--rubric); padding-top: 12px; }
     .method-grid p { margin-top: 7px; color: var(--muted); }
@@ -79,6 +92,9 @@
     dialog[open] { animation: reveal-paper .23s ease-out; }
     @keyframes reveal-paper { from { opacity: 0; transform: translateY(6px); } }
     dialog::backdrop { background: #271d19b8; }
+    .dialog-art[data-tone="blue"] { background-color: #ccd1d9; }
+    .dialog-art[data-tone="red"] { background-color: #ead2c4; }
+    .dialog-art[data-tone="green"] { background-color: #cfd7ca; }
     .dialog-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .dialog-art { min-width: 0; background: var(--frame); display: grid; place-items: center; padding: 20px; }
     .dialog-art :is(svg,img) { display: block; width: 100%; max-height: 62vh; }
@@ -133,9 +149,9 @@
         <p class="gallery-count" id="gallery-count" aria-live="polite">Показаны все 3 постера</p>
       </div>
       <div class="poster-grid">
-        <article class="poster-card" data-category="shape" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Два наложенных цвета и линии, похожие на отражения в мокром городе."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h2>После дождя</h2><p>A3 · два цвета · 1 400 ₽</p></div></article>
-        <article class="poster-card" data-category="type" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Цветные слои букв напечатаны с небольшим смещением. По краям видны оба цвета."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h2>Здесь и сейчас</h2><p>A3 · два цвета · 1 600 ₽</p></div></article>
-        <article class="poster-card" data-category="shape" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два слоя с листьями перекрываются в центре. В месте наложения цвет темнее."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="44" y="507" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h2>Сад внутри</h2><p>A3 · два цвета · 1 800 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="blue" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Два наложенных цвета и линии, похожие на отражения в мокром городе."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h2>После дождя</h2><p>A3 · два цвета · 1 400 ₽</p></div></article>
+        <article class="poster-card" data-category="type" data-tone="red" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Цветные слои букв напечатаны с небольшим смещением. По краям видны оба цвета."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h2>Здесь и сейчас</h2><p>A3 · два цвета · 1 600 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два слоя с листьями перекрываются в центре. В месте наложения цвет темнее."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="44" y="507" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h2>Сад внутри</h2><p>A3 · два цвета · 1 800 ₽</p></div></article>
       </div>
     </section>
     <section class="method wrap" id="method" aria-labelledby="method-title">
@@ -146,6 +162,10 @@
           <p>Отключите одну краску, чтобы увидеть, какой рисунок печатает каждый слой.</p>
           <label><input id="ink-blue" type="checkbox" checked> Синяя краска</label>
           <label><input id="ink-red" type="checkbox" checked> Красная краска</label>
+          <div class="register-control" hidden>
+            <div class="register-label"><label for="register-offset">Сдвиг красного слоя</label><output for="register-offset" aria-hidden="true">0 мм</output></div>
+            <input id="register-offset" type="range" min="-4" max="4" value="0" step="1">
+          </div>
         </fieldset>
         <div class="ink-sheet" aria-hidden="true">
           <span class="ink-layer ink-blue"></span>
@@ -161,11 +181,28 @@
   </main>
   <footer class="wrap" id="about">
     <p>РИСО · авторский концепт. Постеры нарисованы для этой галереи. Цены демонстрационные.</p>
+    <a class="demo-enquiry" href="../../?work=poster-studio#contact">Обсудить похожий сайт ↗</a>
     <a href="../../">В портфолио</a>
   </footer>
   <dialog id="poster-dialog" aria-labelledby="dialog-title"><div class="dialog-body"><div class="dialog-art" id="dialog-art"></div><div class="dialog-copy"><button class="dialog-close" type="button" aria-label="Закрыть постер">×</button><h2 id="dialog-title">Постер</h2><p id="dialog-description"></p><p class="dialog-spec" id="dialog-spec"></p><div class="dialog-pagination" role="group" aria-label="Навигация по постерам"><span id="dialog-position" aria-live="polite"></span><button type="button" class="dialog-prev" aria-label="Предыдущий постер">←</button><button type="button" class="dialog-next" aria-label="Следующий постер">→</button></div></div></div></dialog>
   <script>
     (() => {
+      const register = document.querySelector('.register-control');
+      const offset = document.querySelector('#register-offset');
+      const red = document.querySelector('#ink-red');
+      function alignInk() {
+        const amount = offset.valueAsNumber;
+        document.querySelector('.ink-sheet').style.setProperty('--offset', amount * 5 + 'px');
+        const label = (amount > 0 ? '+' : '') + amount + ' мм';
+        register.querySelector('output').value = label;
+        offset.setAttribute('aria-valuetext', label);
+        offset.disabled = !red.checked;
+      }
+      offset.addEventListener('input', alignInk);
+      red.addEventListener('change', alignInk);
+      alignInk();
+      register.hidden = false;
+
       const filters = [...document.querySelectorAll('[data-filter]')];
       const cards = [...document.querySelectorAll('.poster-card')];
       const count = document.getElementById('gallery-count');
@@ -184,6 +221,7 @@
         const visible = visibleCards();
         active = (index + visible.length) % visible.length;
         const card = visible[active];
+        art.dataset.tone = card.dataset.tone;
         art.replaceChildren(card.querySelector('.poster-preview').firstElementChild.cloneNode(true));
         title.textContent = card.dataset.title;
         description.textContent = card.dataset.description;
@@ -195,7 +233,7 @@
         filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         cards.forEach(card => card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter);
         const n = visibleCards().length;
-        count.textContent = n === 1 ? 'Показан 1 постер' : `Показано ${n} постера`;
+        count.textContent = n === 1 ? 'Показан 1 постер' : `Показаны ${n} постера`;
       }));
       cards.forEach(card => {
         const button = card.querySelector('.poster-preview');

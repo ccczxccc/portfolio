@@ -135,6 +135,11 @@
       mask-image: linear-gradient(90deg, #0008, #000 23%);
     }
 
+    @media (min-width: 681px) {
+      .intro { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 0; }
+      .intro-photo { aspect-ratio: 1.98; border-radius: 0; mask-image: linear-gradient(90deg, transparent, #000 33%); }
+      .intro h1 { max-width: 8ch; font-size: clamp(4.2rem, 8.6vw, 8rem); line-height: .96; }
+    }
     .catalogue-bar {
       display: flex;
       justify-content: space-between;
@@ -324,6 +329,17 @@
       background: #171412;
     }
 
+    footer { flex-wrap: wrap; }
+    .detail-lens { position: relative; overflow: hidden; min-width: 0; align-self: stretch; padding: 0; border: 0; background: #171412; cursor: zoom-in; }
+    .detail-lens img { display: block; transition: transform .32s ease; }
+    .detail-lens[aria-pressed="true"] { cursor: zoom-out; }
+    .detail-lens[aria-pressed="true"] img { transform: scale(1.85); }
+    .detail-lens:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
+    .detail-lens span { position: absolute; bottom: 10px; left: 10px; padding: 5px 10px; color: #fffaf1; background: #28221e; border-radius: 3px; font-size: .79rem; }
+    .work-navigation { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .work-navigation button { border: 1px solid var(--rule); min-width: 44px; min-height: 44px; background: transparent; color: var(--ink); }
+    .work-navigation span { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .88rem; }
+    @media (prefers-reduced-motion: reduce) { .detail-lens img { transition: none; } }
     .modal-copy { min-width: 0; align-self: center; padding: 24px; }
     .modal-copy h2 { font-size: clamp(1.55rem, 4vw, 2.45rem); }
     .modal-copy p { margin: 0; color: var(--muted); }
@@ -391,7 +407,7 @@
       <div class="intro">
         <div>
           <h1>Тихий шум</h1>
-          <p>Откройте любую работу. Понравившийся стиль можно добавить в описание для мастера.</p>
+          <p>Присмотритесь к линиям и цвету. По понравившейся работе можно собрать описание своей татуировки.</p>
         </div>
         <img class="intro-photo" src="hero.webp" alt="Мастер наносит рисунок на предплечье" width="1536" height="1024" fetchpriority="high">
       </div>
@@ -470,15 +486,24 @@
 
   <footer class="wrap">
     <span>Тихий шум · демонстрационные изображения</span>
+    <a class="demo-enquiry" href="../../?work=atelier-ink#contact">Обсудить похожий сайт ↗</a>
     <a href="../../">В портфолио</a>
   </footer>
 
   <dialog aria-labelledby="modal-title" aria-describedby="modal-copy">
     <div class="modal-layout">
-      <img class="modal-image" id="modal-image" src="work-1.webp" alt="" loading="lazy">
+      <button class="detail-lens" type="button" aria-pressed="false" aria-label="Крупный план рисунка">
+        <img class="modal-image" id="modal-image" src="work-1.webp" alt="" loading="lazy">
+        <span aria-hidden="true">Крупный план ＋</span>
+      </button>
       <div class="modal-copy">
         <h2 id="modal-title">Работа</h2>
         <p id="modal-copy"></p>
+        <div class="work-navigation" role="group" aria-label="Листать выбранные работы">
+          <button type="button" id="work-prev" aria-label="Предыдущая работа">←</button>
+          <span id="work-position" aria-live="polite"></span>
+          <button type="button" id="work-next" aria-label="Следующая работа">→</button>
+        </div>
         <div class="dialog-actions">
           <button class="button" type="button" id="select-work">Выбрать стиль</button>
           <button class="button secondary" type="button" id="close" autofocus>Закрыть</button>
@@ -505,12 +530,35 @@
       });
     }));
 
-    openers.forEach(button => button.addEventListener('click', () => {
+    const lens = modal.querySelector('.detail-lens');
+    const navigation = modal.querySelector('.work-navigation');
+    const position = modal.querySelector('#work-position');
+    let selection = [];
+    let current = 0;
+
+    function zoom(active) {
+      lens.setAttribute('aria-pressed', String(active));
+      lens.querySelector('span').textContent = active ? 'Весь рисунок −' : 'Крупный план ＋';
+    }
+    function showWork(index) {
+      current = (index + selection.length) % selection.length;
+      const button = selection[current];
+      zoom(false);
       title.textContent = button.dataset.title;
       copy.textContent = button.dataset.desc;
       const image = button.closest('.card').querySelector('img');
       enlarged.src = image.src;
       enlarged.alt = image.alt;
+      position.textContent = `${current + 1} / ${selection.length}`;
+      navigation.hidden = selection.length < 2;
+    }
+    lens.addEventListener('click', () => zoom(lens.getAttribute('aria-pressed') === 'false'));
+    modal.querySelector('#work-prev').addEventListener('click', () => showWork(current - 1));
+    modal.querySelector('#work-next').addEventListener('click', () => showWork(current + 1));
+
+    openers.forEach(button => button.addEventListener('click', () => {
+      selection = [...openers].filter(item => !item.closest('.card').hidden);
+      showWork(selection.indexOf(button));
       modal.showModal();
     }));
 

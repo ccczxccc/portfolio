@@ -9,8 +9,8 @@
   <meta name="site-kind" content="tech">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
-  <link rel="stylesheet" href="styles.css?v=20261203">
-  <script src="kit.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261203b">
+  <script src="kit.js?v=5" defer></script>
   <title>КАДР 24 — прокат кинотехники</title>
 </head>
 <body>
@@ -74,6 +74,7 @@
             </fieldset>
           </div>
           <aside class="quote" id="quote" tabindex="-1" aria-labelledby="quote-title">
+            <p class="print-brand">КАДР 24 / Прокат кинотехники</p>
             <h3 id="quote-title">Расчёт аренды</h3>
             <label class="duration">Смены
               <select id="shifts" name="shifts">
@@ -82,9 +83,11 @@
                 <option value="5">5 смен</option><option value="6">6 смен</option><option value="7">7 смен</option>
               </select>
             </label>
+            <p class="print-shifts"></p>
             <ul class="quote-lines" id="quote-lines"><li><span>Компакт</span><span>4 200 ₽</span></li></ul>
             <div class="total"><span>Итого</span><output id="total" for="shifts" aria-live="polite">4 200 ₽</output></div>
             <button class="button primary" type="button" id="copy-kit">Скопировать смету <span aria-hidden="true">↗</span></button>
+            <button type="button" class="print-kit" id="print-kit" hidden>Распечатать или сохранить PDF</button>
             <p class="feedback" id="copy-status" role="status"></p>
             <p class="note">Демонстрационные цены. Дополнения рассчитаны за смену.</p>
           </aside>
@@ -98,7 +101,7 @@
         <dl>
           <div><dt>24 часа</dt><dd>Смена считается от выдачи до возврата комплекта.</dd></div>
           <div><dt>Состав комплекта</dt><dd>Посмотрите, какие позиции входят в каждый вариант и какие считаются отдельно.</dd></div>
-          <div><dt>Состав в смете</dt><dd>Комплект, модули и число смен остаются в скопированном тексте.</dd></div>
+          <div><dt>Смета для продюсера</dt><dd>Скопируйте расчёт в переписку или сохраните смету в PDF через меню печати.</dd></div>
         </dl>
         <figure class="equipment-photo">
           <img src="sony-fx3-soderlund.webp" alt="Камера Sony FX3 с объективом" width="960" height="656" loading="lazy" decoding="async">
@@ -111,6 +114,7 @@
     <div><p>КАДР 24 · концепт Льва</p>
       <p>Фото Sony FX3 — <a href="https://commons.wikimedia.org/wiki/File:Sony_FX3_with_Sony_FE_24mm_F1.4_GM_-_by_Henry_S%C3%B6derlund_(51061907312,_cropped).jpg">Henry Söderlund (кадрирование Aristeas)</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Уменьшено и преобразовано в WebP.</p>
     </div>
+    <a class="demo-enquiry" href="../../?work=kadr24#contact">Обсудить похожий сайт ↗</a>
     <a href="../../">В портфолио <span aria-hidden="true">↗</span></a>
   </footer>
 </body>

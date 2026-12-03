@@ -204,7 +204,7 @@ img { display: block; max-width: 100%; }
 }
 .hero-example {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   min-width: 0;
   padding: clamp(9px, 1.25vw, 16px);
   border: 1px solid var(--line);
@@ -212,19 +212,37 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(147deg, #fcf3dc, var(--tint) 62%, #ede1c5);
   box-shadow: 0 14px 36px #4c34220d;
 }
-.example-copy {
+.example-caption {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 12px;
   align-items: center;
-  padding: 10px 2px 2px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 12px 3px 1px;
 }
 .example-copy h2 {
-  font: 700 clamp(1.3rem, 2.45vw, 2.1rem)/1.1 Onest, system-ui, sans-serif;
-  letter-spacing: -.05em;
+  font: 600 clamp(1.35rem, 2.45vw, 2rem)/1.14 var(--display);
+  letter-spacing: -.045em;
 }
-.example-copy p:first-child { grid-column: 1 / -1; margin-bottom: 3px; color: var(--accent); font-size: .82rem; }
-.example-copy p:last-child { justify-self: end; color: var(--muted); font-size: .84rem; text-align: right; }
+.example-copy p { margin-bottom: 3px; color: var(--accent); font-size: .82rem; }
+.example-controls { display: flex; align-items: center; gap: 3px; }
+.example-controls button {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-emphasis);
+  background: transparent; color: var(--ink); cursor: pointer; font: 500 1.15rem Onest, sans-serif;
+}
+.example-controls button:is(:hover, :focus-visible) { background: var(--surface); }
+.example-count { min-width: 4ch; font-size: .78rem; text-align: center; font-variant-numeric: tabular-nums; }
+.hero-example[data-work="poster-studio"] { background: #f0dfc8; }
+.hero-example[data-work="poster-studio"] .example-preview { background: #faf4e9; }
+.hero-example[data-work="poster-studio"] .example-preview img { object-fit: contain; }
+.hero-example[data-work="studio-light"] { background: #e9ded1; }
+.hero-example[data-work="atelier-ink"] { background: #e4d7c8; }
+.hero-example[data-work="drive-care"] { background: #e0e5e2; }
+#contact-project { padding: 4px 0 7px; color: var(--ink); font-weight: 650; }
+@media (max-width: 420px) {
+  .example-controls { gap: 0; }
+  .example-copy p { font-size: .75rem; }
+  .example-copy h2 { font-size: 1.3rem; }
+}
 
 .works, .pricing, .process { padding-block: var(--section); border-top: 1px solid var(--line); }
 .section-head {
@@ -272,7 +290,7 @@ h2 { font: 500 clamp(2.1rem, 4.35vw, 3.65rem)/1.12 var(--display); letter-spacin
 .preview-care { --preview-light: #b7dff64d; background: #e5e9e9; }
 .preview-light { --preview-light: #ffd09840; background: #3a2f26; }
 .preview-riso { --preview-light: #ffdf9a31; background: #faf4e9; }
-.preview-riso img, .preview-ink img { object-fit: contain; }
+.preview-riso img, .preview-ink img, .preview-care img { object-fit: contain; }
 .preview-riso img { padding: 7px 8px 48px; }
 @media (hover: hover) {
   .example-preview:hover img, .project-preview:hover img { transform: scale(1.025); }

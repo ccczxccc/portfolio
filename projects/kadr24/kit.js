@@ -33,6 +33,7 @@ function renderQuote() {
     line.append(title, amount);
     return line;
   }));
+  document.querySelector('.print-shifts').textContent = 'Срок аренды: ' + shiftsSelect.selectedOptions[0].textContent;
   total.value = rubles(fullPrice);
   jumpTotal.textContent = total.value;
   copyStatus.textContent = '';
@@ -80,3 +81,7 @@ renderQuote();
 calculator.disabled = false;
 document.querySelector('#kit-static-note').hidden = true;
 jumpTotal.closest('a').hidden = false;
+
+const printKit = document.querySelector('#print-kit');
+printKit.addEventListener('click', () => window.print());
+printKit.hidden = false;

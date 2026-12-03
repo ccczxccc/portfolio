@@ -202,9 +202,9 @@
         radial-gradient(ellipse 12% 2.8% at 78.1% 49.75%, #ffcf8ee8, transparent 91%),
         radial-gradient(ellipse 26% 40% at 77% 57%, #ffc17aab, #b5783c5a 40%, transparent 87%);
     }
-    .scene-visual[data-mode="reading"] .reading-light,
-    .scene-visual[data-mode="dinner"] .dinner-light,
-    .scene-visual[data-mode="evening"] :is(.evening-shadow, .evening-light) { opacity: var(--light-level, 1); }
+    .scene-visual[data-mode="reading"] > .room > .reading-light,
+    .scene-visual[data-mode="dinner"] > .room > .dinner-light,
+    .scene-visual[data-mode="evening"] > .room > :is(.evening-shadow, .evening-light) { opacity: var(--light-level, 1); }
     .scene-visual.adjusting .room-light { transition: none; }
     .scene-label {
       position: absolute;
@@ -217,6 +217,17 @@
       border-radius: 4px;
       font-size: .75rem;
     }
+    .compare-room, #scene-split { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .compare-room { overflow: hidden; background: #312820; clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+    .compare-room[data-reference="reading"] .reading-light,
+    .compare-room[data-reference="evening"] :is(.evening-shadow, .evening-light) { opacity: 1; }
+    .reference-label { position: absolute; top: 12px; left: 12px; background: #30261f; color: white; border-radius: 4px; padding: 5px 9px; font-size: .75rem; }
+    .split-line { position: absolute; z-index: 5; top: 0; bottom: 0; left: var(--split, 50%); border-left: 2px solid #fff9ee; pointer-events: none; }
+    .split-line span { position: absolute; top: 50%; left: -1px; transform: translate(-50%, -50%); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff9ee; color: #38281d; }
+    #scene-split { z-index: 6; margin: 0; opacity: 0; cursor: ew-resize; }
+    .scene-visual:has(#scene-split:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .compare-toggle { min-height: 44px; margin-top: 10px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 24px; color: var(--accent); background: transparent; }
+    .compare-toggle[aria-pressed="true"] { background: var(--accent); color: white; }
     .scene-note {
       margin: 10px 0 0;
       color: var(--muted);
@@ -245,20 +256,15 @@
       border-radius: 8px;
     }
     .object:nth-child(2) { background: #e5dbe2; }
-    .object-art { display: grid; place-items: center; min-height: 146px; }
-    .pendant {
-      width: min(60%, 108px);
-      height: 74px;
-      background: linear-gradient(110deg, #73502d, #c59c68 55%, #805a31);
-      clip-path: polygon(48% 0, 52% 0, 52% 34%, 57% 47%, 100% 89%, 100% 93%, 86% 100%, 14% 100%, 0 93%, 0 89%, 43% 47%, 48% 34%);
+    .object { overflow: hidden; column-gap: clamp(12px, 1.8vw, 22px); }
+    .object-art {
+      align-self: stretch;
+      min-height: 152px;
+      background: #685340 url("room.webp") no-repeat;
+      background-size: auto 330%;
     }
-    .wall-strip {
-      width: min(68%, 110px);
-      height: 8px;
-      background: #805a31;
-      border-radius: 3px;
-      box-shadow: 0 6px 16px #ab7449b3;
-    }
+    .object-art.pendant { background-position: 51% 27%; }
+    .object-art.wall-strip { background-size: auto 400%; background-position: 85% 50%; }
     .object-copy { padding: 10px 12px 10px 0; }
     .object h3 { margin: 0 0 5px; font-size: 1.22rem; }
     .object p { margin: 0; color: var(--muted); font-size: .9rem; }
@@ -341,6 +347,17 @@
           <span class="room-light evening-shadow" aria-hidden="true"></span>
           <span class="room-light evening-light" aria-hidden="true"></span>
         </div>
+        <div class="compare-room" aria-hidden="true" hidden>
+          <div class="room">
+            <img class="room-photo" src="room.webp" alt="" width="1536" height="1024">
+            <span class="room-light reading-light"></span>
+            <span class="room-light evening-shadow"></span>
+            <span class="room-light evening-light"></span>
+          </div>
+          <span class="reference-label"></span>
+        </div>
+        <div class="split-line" aria-hidden="true" hidden><span>↔</span></div>
+        <input id="scene-split" type="range" min="0" max="100" value="50" aria-label="Граница сравнения сцен" hidden>
         <span class="scene-label" id="scene-label" aria-hidden="true">Чтение</span>
       </div>
       <div class="light-control" id="light-control" hidden>
@@ -348,6 +365,7 @@
         <input id="light-level" type="range" min="0" max="100" step="5" value="100">
         <output for="light-level" aria-hidden="true">100%</output>
       </div>
+      <button type="button" class="compare-toggle" id="compare-scenes" aria-pressed="false" aria-controls="scene-visual" hidden>Сравнить два режима</button>
       <p class="scene-note">Визуализация. Для расчёта освещения нужны размеры и план комнаты.</p>
       <p class="scene-note" id="scene-static-note">Показан свет для чтения. Для переключения включите JavaScript.</p>
     </section>
@@ -357,11 +375,11 @@
       <p class="section-lead">Для стола и стены нужны разные источники света.</p>
       <div class="object-grid">
         <article class="object">
-          <div class="object-art" aria-hidden="true"><div class="pendant"></div></div>
+          <div class="object-art pendant" aria-hidden="true"></div>
           <div class="object-copy"><h3>Подвес над столом</h3><p>Направляет свет на книгу или освещает весь стол.</p></div>
         </article>
         <article class="object">
-          <div class="object-art" aria-hidden="true"><div class="wall-strip"></div></div>
+          <div class="object-art wall-strip" aria-hidden="true"></div>
           <div class="object-copy"><h3>Настенный светильник</h3><p>Даёт мягкую подсветку вдоль стены.</p></div>
         </article>
       </div>
@@ -384,7 +402,8 @@
       <div class="footer-line">
         <span>Дизайн и разработка · levvxff</span>
         <a href="#top">В начало</a>
-        <a href="../../">В портфолио</a>
+        <a class="demo-enquiry" href="../../?work=studio-light#contact">Обсудить похожий сайт ↗</a>
+    <a href="../../">В портфолио</a>
       </div>
     </div>
   </footer>
@@ -413,12 +432,37 @@
       const range = document.getElementById('light-level');
       const level = control.querySelector('output');
 
+      const compare = document.querySelector('#compare-scenes');
+      const reference = visual.querySelector('.compare-room');
+      const split = document.querySelector('#scene-split');
+      const line = visual.querySelector('.split-line');
+
+      function updateComparison() {
+        const mode = visual.dataset.mode === 'reading' ? 'evening' : 'reading';
+        reference.dataset.reference = mode;
+        reference.querySelector('.reference-label').textContent = copy[mode].label;
+        split.setAttribute('aria-valuetext', `Слева ${copy[mode].label}, ${split.value}% кадра. Справа ${label.textContent}.`);
+        visual.style.setProperty('--split', split.value + '%');
+      }
+      split.addEventListener('input', updateComparison);
+      compare.addEventListener('click', () => {
+        const enable = split.hidden;
+        compare.setAttribute('aria-pressed', String(enable));
+        reference.hidden = line.hidden = split.hidden = !enable;
+        if (enable) {
+          updateComparison();
+          split.focus({ preventScroll: true });
+        }
+      });
+      compare.hidden = false;
+
       function updateLevel() {
         const scene = copy[visual.dataset.mode];
         const lightsOff = range.valueAsNumber === 0;
         visual.style.setProperty('--light-level', range.valueAsNumber / 100);
         level.value = `${range.value}%`;
         label.textContent = lightsOff ? 'Свет выключен' : scene.label;
+        if (!split.hidden) updateComparison();
         const text = lightsOff ? 'Оба светильника выключены. Видно только свет из окна.' : scene.text;
         if (description.textContent !== text) description.textContent = text;
       }
