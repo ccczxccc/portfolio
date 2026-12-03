@@ -47,7 +47,9 @@ fieldset{min-width:0;padding:0;margin:0;border:0}
 .kit-card{display:block;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:background .22s ease,border-color .22s ease}
 .kit-card:hover,.kit-card:has(input:checked){border-color:var(--accent)}
 .kit-card:has(input:checked){background:var(--tint)}
-.kit-card img{display:block;width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;object-position:center 55%;border-radius:7px 7px 0 0;background:#40352e}
+.kit-card img{display:block;width:100%;height:auto;aspect-ratio:1.75;object-fit:cover;object-position:center 55%;border-radius:7px 7px 0 0;background:#40352e;filter:brightness(.9) saturate(.88);transition:filter .25s ease}
+.kit-card:has(input:checked) img,.kit-card:focus-within img{filter:none}
+@media(hover:hover){.kit-card:hover img{filter:none}}
 .kit-card input{position:absolute;top:10px;right:10px;margin:0;width:22px;height:22px;accent-color:var(--accent)}
 .kit-copy{display:grid;gap:5px;padding:14px}
 .kit-copy strong{font-size:1.1rem;line-height:1.2}
@@ -114,7 +116,7 @@ dd{margin:5px 0 0;color:var(--muted)}
   .kit-card{border-radius:4px;overflow:hidden}
 }
 @media(hover:none){.button:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){.kit-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.kit-card,.kit-card img{transition:none}}
 @media(prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-group(root){animation-duration:.24s}

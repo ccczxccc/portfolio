@@ -103,11 +103,12 @@
     .hero-car { position: relative; }
     .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.84; border-radius: 8px; object-fit: cover; object-position: 64% center; }
     .car-points { position: absolute; inset: 0; pointer-events: none; }
-    .inspection-point { position: absolute; top: var(--y); left: var(--x); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 10px; transform: translate(-50%, -50%); pointer-events: auto; border: 1px solid #e6edee; border-radius: 5px; background: #202b30; color: #fff; font-size: .82rem; font-weight: 700; white-space: nowrap; transition: background-color .22s ease, color .22s ease; }
+    .inspection-point { position: absolute; top: var(--y); left: var(--x); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 10px; transform: translate(-50%, -50%); pointer-events: auto; border: 1px solid #e6edee; border-radius: 5px; background: #202b30; color: #fff; font-size: .82rem; font-weight: 700; white-space: nowrap; transition: background-color .22s ease, color .22s ease, box-shadow .22s ease; }
     .inspection-point::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
     .inspection-point[data-need="protect"] { --x: 77%; --y: 30%; }
     .inspection-point[data-need="polish"] { --x: 65%; --y: 76%; }
     .inspection-point:hover, .inspection-point[aria-pressed="true"] { background: #f5fbfb; color: var(--ink); }
+    .inspection-point[aria-pressed="true"] { box-shadow: 0 0 0 4px #d4eff04d, 0 0 22px #a4d9e770; }
     .inspection-point:focus-visible { outline-color: #fff; outline-offset: 3px; }
     h1 {
       max-width: 13ch;

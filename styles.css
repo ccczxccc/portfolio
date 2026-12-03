@@ -209,7 +209,8 @@ img { display: block; max-width: 100%; }
   padding: clamp(9px, 1.25vw, 16px);
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: var(--tint);
+  background: linear-gradient(147deg, #fcf3dc, var(--tint) 62%, #ede1c5);
+  box-shadow: 0 14px 36px #4c34220d;
 }
 .example-copy {
   display: grid;
@@ -247,24 +248,36 @@ h2 { font: 500 clamp(2.1rem, 4.35vw, 3.65rem)/1.12 var(--display); letter-spacin
 .project-copy > p:not(.category) { max-width: 51ch; color: var(--muted); margin-top: 8px; }
 .project-copy > p.project-cost { display: flex; flex-wrap: wrap; gap: .12em .65em; margin-top: 13px; font-size: .83rem; }
 .project-cost span { color: var(--ink); font-weight: 650; white-space: nowrap; }
-.project-preview { position: relative; grid-row: 1; overflow: hidden; aspect-ratio: 1.78; border-radius: var(--radius); background: var(--tint); }
+.project-preview { position: relative; isolation: isolate; grid-row: 1; overflow: hidden; aspect-ratio: 1.78; border-radius: var(--radius); background: var(--tint); }
 .project-preview img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .48s var(--ease); }
-.preview-action { position: absolute; right: 9px; bottom: 9px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent-dark); font-size: .82rem; font-weight: 650; transition: background-color .2s var(--ease); }
+.project-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 68% 32%, var(--preview-light), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .42s var(--ease);
+}
+.project-preview:focus-visible::after, .project-preview:active::after { opacity: 1; }
+.preview-action { position: absolute; z-index: 1; right: 9px; bottom: 9px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent-dark); font-size: .82rem; font-weight: 650; transition: background-color .2s var(--ease); }
 .project-preview:hover .preview-action { background-color: var(--tint); }
 .project-feature { grid-column: 1 / -1; grid-template: auto / minmax(0, .72fr) minmax(0, 1.28fr); align-items: center; gap: clamp(18px, 5vw, 72px); padding: clamp(15px, 2.7vw, 33px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .project-feature .project-copy { padding: 0; }
 .project-feature .project-preview { grid-column: 2; aspect-ratio: 2; }
 .project-feature img { object-fit: contain; }
-.preview-kadr { background: #e7e9ed; }
-.preview-ink { background: #211d1b; }
-.preview-care { background: #e5e9e9; }
-.preview-light { background: #3a2f26; }
-.preview-riso { background: #faf4e9; }
+.preview-kadr { --preview-light: #d7edff48; background: #e7e9ed; }
+.preview-ink { --preview-light: #ffc9a038; background: #211d1b; }
+.preview-care { --preview-light: #b7dff64d; background: #e5e9e9; }
+.preview-light { --preview-light: #ffd09840; background: #3a2f26; }
+.preview-riso { --preview-light: #ffdf9a31; background: #faf4e9; }
 .preview-riso img, .preview-ink img { object-fit: contain; }
 .preview-riso img { padding: 7px 8px 48px; }
 @media (hover: hover) {
   .example-preview:hover img, .project-preview:hover img { transform: scale(1.025); }
   .example-preview:hover::before { opacity: 1; }
+  .project-preview:hover::after { opacity: 1; }
   .preview-riso:hover img, .preview-ink:hover img { transform: none; }
 }
 
@@ -422,7 +435,7 @@ h2 { font: 500 clamp(2.1rem, 4.35vw, 3.65rem)/1.12 var(--display); letter-spacin
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .nav-contact, .example-preview img, .example-preview::before, .project-preview img, .preview-action, .price-item summary, .price-item summary::after, .questions summary::after { transition: none; }
+  .button, .nav-contact, .example-preview img, .example-preview::before, .project-preview img, .project-preview::after, .preview-action, .price-item summary, .price-item summary::after, .questions summary::after { transition: none; }
   .button:active, .example-preview:hover img, .project-preview:hover img { transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
