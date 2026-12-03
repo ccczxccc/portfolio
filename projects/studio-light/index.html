@@ -235,39 +235,29 @@
     .principles article { border-top: 1px solid var(--line); padding-top: 12px; }
     .principles h3 { margin: 0 0 5px; font-size: 1.06rem; }
     .principles p { margin: 0; color: var(--muted); }
-    .compare { border-bottom: 1px solid var(--line); }
-    .compare summary {
-      min-height: 46px;
-      padding: 10px 0;
-      border-top: 1px solid var(--line);
-      color: var(--accent);
-      font-weight: 650;
-      cursor: pointer;
-    }
-    .object-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; padding: 0 0 20px; }
+    .object-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
     .object {
       display: grid;
       grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
       align-items: center;
       min-height: 152px;
       background: #e9ded8;
+      border-radius: 8px;
     }
     .object:nth-child(2) { background: #e5dbe2; }
     .object-art { display: grid; place-items: center; min-height: 146px; }
-    .ring-lamp {
+    .pendant {
       width: min(60%, 108px);
-      aspect-ratio: 1;
-      border: 12px solid #96614f;
-      border-radius: 50%;
-      background: transparent;
-      transform: rotateX(27deg);
+      height: 74px;
+      background: linear-gradient(110deg, #73502d, #c59c68 55%, #805a31);
+      clip-path: polygon(48% 0, 52% 0, 52% 34%, 57% 47%, 100% 89%, 100% 93%, 86% 100%, 14% 100%, 0 93%, 0 89%, 43% 47%, 48% 34%);
     }
     .wall-strip {
-      width: 26px;
-      height: 85px;
-      background: #704b60;
-      border-radius: 15px;
-      box-shadow: 8px 0 0 #c6a9b6;
+      width: min(68%, 110px);
+      height: 8px;
+      background: #805a31;
+      border-radius: 3px;
+      box-shadow: 0 6px 16px #ab7449b3;
     }
     .object-copy { padding: 10px 12px 10px 0; }
     .object h3 { margin: 0 0 5px; font-size: 1.22rem; }
@@ -365,19 +355,16 @@
     <section class="section" id="objects" aria-labelledby="objects-title">
       <h2 id="objects-title">Светильники</h2>
       <p class="section-lead">Для стола и стены нужны разные источники света.</p>
-      <details class="compare">
-        <summary>Сравнить светильники</summary>
-        <div class="object-grid">
-          <article class="object">
-            <div class="object-art" aria-hidden="true"><div class="ring-lamp"></div></div>
-            <div class="object-copy"><h3>Кольцо</h3><p>Подвес над столом освещает общую зону.</p></div>
-          </article>
-          <article class="object">
-            <div class="object-art" aria-hidden="true"><div class="wall-strip"></div></div>
-            <div class="object-copy"><h3>Линия</h3><p>Настенный светильник даёт мягкую подсветку вдоль стены.</p></div>
-          </article>
-        </div>
-      </details>
+      <div class="object-grid">
+        <article class="object">
+          <div class="object-art" aria-hidden="true"><div class="pendant"></div></div>
+          <div class="object-copy"><h3>Подвес над столом</h3><p>Направляет свет на книгу или освещает весь стол.</p></div>
+        </article>
+        <article class="object">
+          <div class="object-art" aria-hidden="true"><div class="wall-strip"></div></div>
+          <div class="object-copy"><h3>Настенный светильник</h3><p>Даёт мягкую подсветку вдоль стены.</p></div>
+        </article>
+      </div>
     </section>
 
     <section class="section" id="approach" aria-labelledby="approach-title">
