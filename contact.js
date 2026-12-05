@@ -2,7 +2,7 @@ const contactForm = document.querySelector('.contact-form');
 
 const work = new URLSearchParams(location.search).get('work');
 const example = [...document.querySelectorAll('.project-preview')].find(
-  link => link.getAttribute('href') === `projects/${work}/`,
+  link => link.getAttribute('href').split('#', 1)[0] === `projects/${work}/`,
 );
 const project = example?.closest('.project').querySelector('h3').textContent;
 if (project) {

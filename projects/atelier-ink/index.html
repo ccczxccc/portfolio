@@ -332,8 +332,8 @@
     footer { flex-wrap: wrap; }
     .detail-lens { position: relative; overflow: hidden; min-width: 0; align-self: stretch; padding: 0; border: 0; background: #171412; cursor: zoom-in; }
     .detail-lens img { display: block; transition: transform .32s ease; }
-    .detail-lens[aria-pressed="true"] { cursor: zoom-out; }
-    .detail-lens[aria-pressed="true"] img { transform: scale(1.85); }
+    .detail-lens[data-zoomed] { cursor: zoom-out; }
+    .detail-lens[data-zoomed] img { transform: scale(1.85); }
     .detail-lens:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
     .detail-lens span { position: absolute; bottom: 10px; left: 10px; padding: 5px 10px; color: #fffaf1; background: #28221e; border-radius: 3px; font-size: .79rem; }
     .work-navigation { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
@@ -492,9 +492,9 @@
 
   <dialog aria-labelledby="modal-title" aria-describedby="modal-copy">
     <div class="modal-layout">
-      <button class="detail-lens" type="button" aria-pressed="false" aria-label="Крупный план рисунка">
+      <button class="detail-lens" type="button" aria-labelledby="lens-action">
         <img class="modal-image" id="modal-image" src="work-1.webp" alt="" loading="lazy">
-        <span aria-hidden="true">Крупный план ＋</span>
+        <span id="lens-action">Крупный план ＋</span>
       </button>
       <div class="modal-copy">
         <h2 id="modal-title">Работа</h2>
@@ -537,7 +537,7 @@
     let current = 0;
 
     function zoom(active) {
-      lens.setAttribute('aria-pressed', String(active));
+      lens.toggleAttribute('data-zoomed', active);
       lens.querySelector('span').textContent = active ? 'Весь рисунок −' : 'Крупный план ＋';
     }
     function showWork(index) {
@@ -552,7 +552,7 @@
       position.textContent = `${current + 1} / ${selection.length}`;
       navigation.hidden = selection.length < 2;
     }
-    lens.addEventListener('click', () => zoom(lens.getAttribute('aria-pressed') === 'false'));
+    lens.addEventListener('click', () => zoom(!lens.hasAttribute('data-zoomed')));
     modal.querySelector('#work-prev').addEventListener('click', () => showWork(current - 1));
     modal.querySelector('#work-next').addEventListener('click', () => showWork(current + 1));
 

@@ -27,7 +27,7 @@
     }
     if (version !== revision) return;
     preview.querySelector('img').replaceWith(photo);
-    preview.href = project.href;
+    preview.href = project.href.split('#', 1)[0];
     preview.setAttribute('aria-label', `Открыть ${title}`);
     frame.dataset.work = project.getAttribute('href').split('/')[1];
     caption.querySelector('h2').textContent = title;
