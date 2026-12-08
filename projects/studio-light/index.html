@@ -327,6 +327,19 @@
       @view-transition { navigation: auto; }
       ::view-transition-group(root) { animation-duration: .24s; }
     }
+    .scene-visual { --spill: #c99d68; }
+    .scene-visual[data-mode="dinner"] { --spill: #bd7035; }
+    .scene-visual[data-mode="evening"] { --spill: #9c764c; }
+    .scene-visual {
+      box-shadow: 0 12px 26px -16px #39251b88,
+        0 15px 44px -12px color-mix(in srgb, var(--spill) calc(42% * var(--light-level, 1)), transparent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .scene-visual:not(.adjusting) { transition: box-shadow .46s ease; }
+    }
+
+    .footer-line a { display: inline-flex; min-height: 44px; align-items: center; }
+  @media (pointer: coarse) { .brand { display: inline-flex; align-items: center; min-height: 44px; } }
   </style>
 </head>
 <body id="top">
@@ -346,15 +359,15 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="exhibit" id="scenes" aria-labelledby="scene-title">
-      <h1 id="scene-title">Свет в одной комнате</h1>
-      <p class="intro">Сравните, как свет меняется для чтения, ужина и отдыха.</p>
+      <h1 id="scene-title">Свет над столом</h1>
+      <p class="intro">Подвес над столом и бра на стене. Переключите свет и посмотрите, где останется тень.</p>
       <div class="scene-controls">
         <div class="scene-tabs" hidden role="tablist" aria-label="Сценарий освещения">
           <button type="button" role="tab" aria-selected="true" aria-controls="scene-visual" id="scene-reading" data-mode="reading">Читать</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-dinner" data-mode="dinner" tabindex="-1">Ужин</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-evening" data-mode="evening" tabindex="-1">Отдых</button>
         </div>
-        <p class="scene-desc" id="scene-description" aria-live="polite">Подвес подсвечивает страницы. Остальная комната остаётся в мягком свете.</p>
+        <p class="scene-desc" id="scene-description" aria-live="polite">Подвес освещает книгу. Страницы светлее столешницы.</p>
       </div>
       <div class="scene-visual" id="scene-visual" data-mode="reading" aria-describedby="scene-description">
         <div class="room">
@@ -391,26 +404,26 @@
 
     <section class="section" id="objects" aria-labelledby="objects-title">
       <h2 id="objects-title">Светильники</h2>
-      <p class="section-lead">Для стола и стены нужны разные источники света.</p>
+      <p class="section-lead">Подвес собирает свет на столе. Бра оставляет на стене тёплую полосу.</p>
       <div class="object-grid">
         <article class="object">
           <div class="object-art pendant" aria-hidden="true"></div>
-          <div class="object-copy"><h3>Подвес над столом</h3><p>Направляет свет на книгу или освещает весь стол.</p></div>
+          <div class="object-copy"><h3>Подвес над столом</h3><p>Свет падает вниз, под латунный абажур.</p></div>
         </article>
         <article class="object">
           <div class="object-art wall-strip" aria-hidden="true"></div>
-          <div class="object-copy"><h3>Настенный светильник</h3><p>Даёт мягкую подсветку вдоль стены.</p></div>
+          <div class="object-copy"><h3>Настенный светильник</h3><p>Для вечера, когда верхний свет уже выключен.</p></div>
         </article>
       </div>
     </section>
 
     <section class="section" id="approach" aria-labelledby="approach-title">
       <h2 id="approach-title">Как подбираем свет</h2>
-      <p class="section-lead">Начинаем с плана комнаты и с того, как ей пользуются.</p>
+      <p class="section-lead">Сначала отмечаем на плане стол, кресло и полки. От их положения зависит, куда направить свет.</p>
       <div class="principles">
-        <article><h3>Занятия</h3><p>Отмечаем, где читают, готовят и принимают гостей.</p></article>
-        <article><h3>Направление</h3><p>Проверяем, куда падает свет и где остаются тени.</p></article>
-        <article><h3>Источники</h3><p>Подбираем светильники, которыми можно пользоваться вместе или по отдельности.</p></article>
+        <article><h3>Где нужен свет</h3><p>Отмечаем, где читают, готовят и принимают гостей.</p></article>
+        <article><h3>Куда упадёт тень</h3><p>Проверяем, куда падает свет и где остаются тени.</p></article>
+        <article><h3>Что включать вместе</h3><p>Подбираем светильники, которыми можно пользоваться вместе или по отдельности.</p></article>
       </div>
     </section>
   </main>
@@ -430,7 +443,7 @@
     (() => {
       const copy = {
         reading: {
-          text: 'Подвес подсвечивает страницы. Остальная комната остаётся в мягком свете.',
+          text: 'Подвес освещает книгу. Страницы светлее столешницы.',
           label: 'Чтение'
         },
         dinner: {

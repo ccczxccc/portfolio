@@ -374,6 +374,45 @@
       dialog[open] { animation: gallery-open .36s cubic-bezier(.2, .65, .3, 1); }
       @keyframes gallery-open { from { opacity: 0; transform: translateY(10px) scale(.99); } }
     }
+    .intro {
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      background: #211d1a;
+      border-bottom: 1px solid #6b5c50;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .intro > div, .intro-photo { grid-area: 1 / 1; }
+    .intro-photo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-position: 55% 60%; border-radius: 0; mask-image: none; z-index: -2;
+    }
+    .intro::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, #1a1715f7, #211d1adb 35%, transparent 76%);
+    }
+    .intro > div { padding: clamp(24px, 4vw, 64px); }
+    .intro h1 { max-width: 7ch; letter-spacing: -.062em; }
+    .intro p { max-width: min(32ch, 42%); color: #f0e2d4; }
+    .interactive :is(select, textarea) { font-size: 1rem; }
+    @media (max-width: 680px) {
+      .intro { min-height: 322px; align-items: end; }
+      .intro::after { background: linear-gradient(0deg, #191613 2%, #1c1815dd 37%, #211d1a18 76%); }
+      .intro-photo { object-position: 63% 45%; }
+      .intro > div { padding: 18px; }
+      .intro h1 { max-width: none; }
+      .intro p { max-width: 35ch; margin-top: 9px; }
+    }
+
+    .filter { min-width: 44px; }
+    @media (max-width: 680px) {
+      .nav, .site-header { flex-wrap: wrap; }
+      .end, .interactive { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+      .interactive label, .interactive select { min-width: 0; }
+      .end h2, .card h3 { overflow-wrap: anywhere; }
+    }
+  @media (max-width: 420px) { .demo-bar > div { flex-wrap: wrap; gap: 2px 10px; } footer > span { min-width: 0; overflow-wrap: anywhere; } }
   </style>
 </head>
 <body>
@@ -397,12 +436,12 @@
       <div class="intro">
         <div>
           <h1>Тихий шум</h1>
-          <p>Присмотритесь к линиям и цвету. По понравившейся работе можно собрать описание своей татуировки.</p>
+          <p>Мотылёк на предплечье, ветка на запястье, листья в два цвета. Откройте рисунок, чтобы рассмотреть линии вблизи.</p>
         </div>
         <img class="intro-photo" src="hero.webp" alt="Мастер наносит рисунок на предплечье" width="1536" height="1024" fetchpriority="high">
       </div>
       <div class="catalogue-bar">
-        <h2 id="gallery-title">Каталог работ</h2>
+        <h2 id="gallery-title">Три работы</h2>
         <div class="filters" hidden role="group" aria-label="Фильтр категорий">
           <button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button>
           <button type="button" class="filter" data-filter="Графика" aria-pressed="false">Графика</button>
@@ -414,7 +453,7 @@
           <div class="card-info"><h3>Ботанический блэкворк</h3><small>Графика</small></div>
           <div class="art">
             <img src="work-1.webp" alt="Чёрный рисунок мотылька и цветов на предплечье" width="504" height="660" fetchpriority="high">
-            <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Рассмотреть: Ботанический блэкворк" data-title="Ботанический блэкворк" data-desc="Чёрный мотылёк среди цветов. Светлые участки кожи между листьями отделяют детали рисунка.">
+            <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Рассмотреть: Ботанический блэкворк" data-title="Ботанический блэкворк" data-desc="Мотылёк среди цветов. Между чёрными крыльями и листьями мастер оставил просветы кожи.">
               <span aria-hidden="true">Рассмотреть ↗</span>
             </button>
           </div>
@@ -423,7 +462,7 @@
           <div class="card-info"><h3>Тонкие линии</h3><small>Минимализм</small></div>
           <div class="art">
             <img src="work-2.webp" alt="Небольшой рисунок ветки на запястье" width="504" height="660">
-            <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Рассмотреть: Тонкие линии" data-title="Тонкие линии" data-desc="Небольшая ветка на запястье. Листья и изгиб стебля нарисованы тонкими чёрными линиями.">
+            <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Рассмотреть: Тонкие линии" data-title="Тонкие линии" data-desc="Небольшая ветка на запястье. Стебель повторяет изгиб руки, листья очерчены в одну линию.">
               <span aria-hidden="true">Рассмотреть ↗</span>
             </button>
           </div>
@@ -443,7 +482,7 @@
     <section id="contact" class="end wrap" aria-labelledby="brief-title">
       <div>
         <h2 id="brief-title">Описание для мастера</h2>
-        <p>Укажите стиль и место татуировки. Если уже знаете, что хотите изобразить, добавьте пару слов.</p>
+        <p>Где будет татуировка и что на ней изобразить? Стиль можно взять из галереи.</p>
       </div>
       <p class="noscript-note" id="form-fallback">Для подготовки описания включите JavaScript.</p>
       <form id="tattoo-brief" class="interactive" hidden>
@@ -543,11 +582,14 @@
       navigation.hidden = selection.length < 2;
     }
     lens.addEventListener('click', event => {
-      const area = lens.getBoundingClientRect();
+      const area = enlarged.getBoundingClientRect();
       // Keyboard activation enlarges the centre. A tap enlarges the chosen detail.
       const x = event.detail ? (event.clientX - area.left) / area.width : .5;
       const y = event.detail ? (event.clientY - area.top) / area.height : .5;
-      if (!lens.hasAttribute('data-zoomed')) enlarged.style.transformOrigin = `${x * 100}% ${y * 100}%`;
+      if (!lens.hasAttribute('data-zoomed')) {
+        const clamp = value => Math.max(0, Math.min(1, value)) * 100 + '%';
+        enlarged.style.transformOrigin = `${clamp(x)} ${clamp(y)}`;
+      }
       zoom(!lens.hasAttribute('data-zoomed'));
     });
     modal.addEventListener('keydown', event => {

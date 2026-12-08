@@ -94,10 +94,16 @@
     .ink-red { transform: translateX(var(--offset, 0px)); }
     .ink-sheet { background-image: url("grain.svg"), linear-gradient(145deg, #fff8e4, #f3e5c9); }
     .ink-sheet::before, .ink-sheet::after {
-      content: "+"; position: absolute; color: #776d60; font: 20px/1 monospace;
+      content: ""; position: absolute; top: 14px; left: 32px;
+      width: 20px; height: 20px; border: 1px solid; border-radius: 50%;
+      background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+      mix-blend-mode: multiply;
     }
-    .ink-sheet::before { top: 10px; left: 12px; }
-    .ink-sheet::after { right: 12px; bottom: 10px; }
+    .ink-sheet::before { color: #3c65a2; }
+    .ink-sheet::after { color: #db715e; transform: translateX(var(--offset, 0px)); }
+    .ink-lab:has(#ink-red:not(:checked)) .ink-sheet::after,
+    .ink-lab:has(#ink-blue:not(:checked)) .ink-sheet::before { opacity: 0; }
     .method-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px, 3vw, 42px); }
     .method-grid article { border-top: 2px solid var(--rubric); padding-top: 12px; }
     .method-grid p { margin-top: 7px; color: var(--muted); }
@@ -148,7 +154,25 @@
       @view-transition { navigation: auto; }
       ::view-transition-group(root) { animation-duration: .24s; }
     }
-</style>
+
+    dialog { max-height: min(90vh, calc(100dvh - 26px)); }
+    .dialog-art { box-shadow: inset 0 0 35px #49311c16; }
+    .dialog-art > :is(img, svg) { box-shadow: 2px 6px 12px #38281938; }
+    @media (prefers-reduced-motion: no-preference) {
+      .dialog-art > :is(img, svg) { animation: lay-print .38s cubic-bezier(.15,.65,.25,1); }
+      @keyframes lay-print { from { opacity: .35; transform: translateY(7px) rotate(-1.5deg); } }
+    }
+
+    .catalog-rail { min-width: 0; }
+    .filters button { min-width: 44px; }
+    @media (max-width: 900px) { .catalog { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 550px) {
+      .ink-lab, .method-grid, .dialog-body { grid-template-columns: minmax(0, 1fr); }
+      .catalog h1, .method h2 { overflow-wrap: anywhere; }
+    }
+  @media (max-width: 420px) { footer > p { min-width: 0; overflow-wrap: anywhere; } }
+  @media (pointer: coarse) { .logo { display: inline-flex; align-items: center; min-height: 44px; } }
+  </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -160,15 +184,15 @@
   <main id="main" tabindex="-1">
     <section class="catalog wrap" id="works" aria-labelledby="works-title">
       <div class="catalog-rail">
-        <h1 id="works-title">Постеры ризографии</h1>
-        <p>Три авторских оттиска. Откройте любой, чтобы рассмотреть цвета и формат. Цены для демонстрации.</p>
+        <h1 id="works-title">Постеры с ризографа</h1>
+        <p>Три рисунка, по две краски на каждом листе. Внизу можно попробовать печать самому.</p>
         <div class="filters" hidden role="group" aria-label="Фильтр постеров"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="shape" aria-pressed="false">Форма</button><button type="button" data-filter="type" aria-pressed="false">Типографика</button></div>
         <p class="gallery-count" id="gallery-count" aria-live="polite">Показаны все 3 постера</p>
       </div>
       <div class="poster-grid">
-        <article class="poster-card" data-category="shape" data-tone="blue" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Два наложенных цвета и линии, похожие на отражения в мокром городе."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h2>После дождя</h2><p>A3 · два цвета · 1 400 ₽</p></div></article>
-        <article class="poster-card" data-category="type" data-tone="red" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Цветные слои букв напечатаны с небольшим смещением. По краям видны оба цвета."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h2>Здесь и сейчас</h2><p>A3 · два цвета · 1 600 ₽</p></div></article>
-        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два слоя с листьями перекрываются в центре. В месте наложения цвет темнее."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="44" y="507" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h2>Сад внутри</h2><p>A3 · два цвета · 1 800 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="blue" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Красный диск уходит за арку. Белые полосы внизу — отражение на воде."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h2>После дождя</h2><p>A3 · два цвета · 1 400 ₽</p></div></article>
+        <article class="poster-card" data-category="type" data-tone="red" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Красные буквы сдвинуты относительно синих. Там, где краски совпали, получилась тёмная полоса."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h2>Здесь и сейчас</h2><p>A3 · два цвета · 1 600 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два листа напечатаны разными красками. Тёмная зелень в середине — место, где они наложились."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="44" y="507" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h2>Сад внутри</h2><p>A3 · два цвета · 1 800 ₽</p></div></article>
       </div>
     </section>
     <section class="method wrap" id="method" aria-labelledby="method-title">
@@ -176,7 +200,7 @@
       <div class="ink-lab">
         <fieldset class="ink-controls">
           <legend>Два слоя на одном листе</legend>
-          <p>Отключите одну краску, чтобы увидеть, какой рисунок печатает каждый слой.</p>
+          <p>Уберите одну краску или сдвиньте красный слой. Метки в углу покажут, насколько точно легла печать.</p>
           <label><input id="ink-blue" type="checkbox" checked> Синяя краска</label>
           <label><input id="ink-red" type="checkbox" checked> Красная краска</label>
           <div class="register-control" hidden>

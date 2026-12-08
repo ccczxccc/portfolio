@@ -65,15 +65,21 @@
     if (version !== revision) return;
     preview.querySelector('img').replaceWith(photo);
     preview.href = project.href;
-    preview.setAttribute('aria-label', `Открыть ${project.title}`);
+    preview.setAttribute('aria-label', `Открыть демо «${project.title}»`);
     frame.dataset.work = project.slug;
     caption.querySelector('h2').textContent = project.title;
     caption.querySelector('p').textContent = project.category;
     count.textContent = `${index + 1} / ${projects.length}`;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    frame.closest('.hero').dataset.work = project.slug;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      photo.animate([{ opacity: .65, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }],
-        { duration: 280, easing: 'ease-out' });
+      photo.classList.add('cover-enter');
+      preview.querySelector('.film-glint')?.remove();
+      const glint = document.createElement('i');
+      glint.className = 'film-glint';
+      glint.setAttribute('aria-hidden', 'true');
+      preview.append(glint);
+      glint.addEventListener('animationend', () => glint.remove(), { once: true });
     }
   }
 

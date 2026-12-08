@@ -343,6 +343,28 @@
       .result:not([hidden]) { animation: inspection-result .32s cubic-bezier(.2, .65, .3, 1); }
       @keyframes inspection-result { from { opacity: .45; transform: translateY(6px); } }
     }
+    .hero-car { isolation: isolate; overflow: hidden; border-radius: 8px; }
+    .car-points { z-index: 2; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-car::before {
+        position: absolute; content: ""; pointer-events: none; z-index: 1;
+        inset: 0; opacity: 0;
+        background: linear-gradient(115deg, transparent 37%, #a7e8f610 47%, #fff8 49%, #c4eeef28 50%, transparent 55%);
+        animation: bodywork-reflection 1.65s .2s ease-out;
+      }
+      @keyframes bodywork-reflection {
+        0% { transform: translateX(-58%); opacity: 0; }
+        26% { opacity: .46; }
+        100% { transform: translateX(58%); opacity: 0; }
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header, .nav { flex-wrap: wrap; }
+      .hero-copy, .interactive fieldset, .choice span { min-width: 0; }
+      .hero-copy h1, .choice strong, .card h3 { overflow-wrap: anywhere; }
+    }
+  @media (max-width: 420px) { .art { min-width: 0; width: 100%; align-self: center; } .card-info { min-width: 0; overflow-wrap: anywhere; } }
   </style>
 </head>
 <body id="top">
@@ -367,7 +389,7 @@
       <div class="hero-intro">
         <div class="hero-copy">
           <h1 id="page-title">Детейлинг кузова и салона</h1>
-          <p class="intro">Тусклый лак, царапины или пятно на сиденье? Выберите задачу и посмотрите, какие фото пригодятся мастеру.</p>
+          <p class="intro">Пятно на сиденье или царапины на лаке? Отметьте, что вас беспокоит. Подскажем, с каких ракурсов снять машину для оценки.</p>
         </div>
         <div class="hero-car">
           <img class="hero-photo" src="hero.webp" alt="Тёмный автомобиль в студии детейлинга" width="1536" height="1024" fetchpriority="high">
@@ -390,7 +412,7 @@
             <div class="choices">
               <label class="choice">
                 <input type="radio" name="need" value="protect" required>
-                <span><strong>Защитить кузов</strong><small>Покрытие для свежего лака</small></span>
+                <span><strong>Защитить кузов</strong><small>Покрытие для лака</small></span>
               </label>
               <label class="choice">
                 <input type="radio" name="need" value="interior">
@@ -411,7 +433,7 @@
     <section id="work" class="section wrap" aria-labelledby="work-title">
       <header class="section-head">
         <h2 id="work-title">Услуги</h2>
-        <p>Откройте услугу, чтобы посмотреть состав работ.</p>
+        <p>Для кузова — полировка и защитное покрытие. Для салона — чистка обивки.</p>
       </header>
 
       <div class="filters" hidden role="group" aria-label="Фильтр категорий">
