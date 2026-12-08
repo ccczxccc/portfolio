@@ -35,7 +35,11 @@ function chooseService() {
     showChoices(['В будни', 'В выходные'], (time) => {
       addMessage(time, true);
       addMessage(`Заявка готова: ${service.toLowerCase()}, ${time.toLowerCase()}. В рабочем боте её получил бы администратор.`);
-      choices.replaceChildren();
+      const price = document.createElement('a');
+      price.className = 'text-link';
+      price.href = '#price-bot-leads';
+      price.textContent = 'Посмотреть стоимость такого бота ↓';
+      choices.replaceChildren(price);
       log.focus();
     });
   });

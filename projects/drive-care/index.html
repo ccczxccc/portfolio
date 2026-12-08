@@ -11,19 +11,8 @@
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <title>ФОРМА — детейлинг кузова и салона</title>
   <style>
-    @font-face {
-      font-family: Golos;
-      src: url(fonts/GolosText-cyrillic.woff2) format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: Golos;
-      src: url(fonts/golos-bold.ttf) format("truetype");
-      font-weight: 700;
-      font-display: swap;
-    }
+    @font-face { font-family: Golos; src: url("fonts/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
+    @font-face { font-family: Golos; src: url("fonts/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
 
     :root {
       color-scheme: light;
@@ -104,7 +93,20 @@
     .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.84; border-radius: 8px; object-fit: cover; object-position: 64% center; }
     .car-points { position: absolute; inset: 0; pointer-events: none; }
     .inspection-point { position: absolute; top: var(--y); left: var(--x); display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 10px; transform: translate(-50%, -50%); pointer-events: auto; border: 1px solid #e6edee; border-radius: 5px; background: #202b30; color: #fff; font-size: .82rem; font-weight: 700; white-space: nowrap; transition: background-color .22s ease, color .22s ease, box-shadow .22s ease; }
-    .inspection-point::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .inspection-point::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: #d3efef; box-shadow: 0 0 0 3px #8dc5cb50;
+    }
+    .inspection-point[aria-pressed="true"]::before { background: var(--accent); }
+    .inspection-point::after {
+      content: ""; position: absolute; top: 50%; right: 100%; width: clamp(14px, 3vw, 42px);
+      border-top: 1px solid #e1efef; transform-origin: right center; transform: rotate(-24deg);
+    }
+    .inspection-point[data-need="polish"]::after { transform: rotate(22deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .inspection-point:is(:hover, :focus-visible)::before { animation: locate-zone .65s ease-out; }
+      @keyframes locate-zone { from { box-shadow: 0 0 0 0 #8dc5cbe6; } to { box-shadow: 0 0 0 9px transparent; } }
+    }
     .inspection-point[data-need="protect"] { --x: 77%; --y: 30%; }
     .inspection-point[data-need="polish"] { --x: 65%; --y: 76%; }
     .inspection-point:hover, .inspection-point[aria-pressed="true"] { background: #f5fbfb; color: var(--ink); }
@@ -157,6 +159,7 @@
     }
     .choice + .choice { border-left: 1px solid var(--line); }
     .choice:hover, .choice:has(input:checked) { background: var(--checked); }
+    .choice:has(input:checked) { box-shadow: inset 0 -3px var(--accent); }
     .choice:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
     .choice input {
       width: 18px;
@@ -273,6 +276,7 @@
       background: var(--surface);
       color: var(--ink);
     }
+    dialog { overscroll-behavior: contain; }
     dialog::backdrop { background: #2b2926b5; }
     .modal-layout { display: grid; grid-template-columns: .85fr 1.15fr; }
     .modal-image { display: block; width: 100%; height: 100%; min-height: 245px; object-fit: cover; }
@@ -362,7 +366,7 @@
     <section class="hero wrap" aria-labelledby="page-title">
       <div class="hero-intro">
         <div class="hero-copy">
-          <h1 id="page-title">Детейлинг кузова и салона</h1>
+          <h1 id="page-title">Детейлинг кузова и салона</h1>
           <p class="intro">Тусклый лак, царапины или пятно на сиденье? Выберите задачу и посмотрите, какие фото пригодятся мастеру.</p>
         </div>
         <div class="hero-car">

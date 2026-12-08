@@ -5,41 +5,90 @@
   const count = controls.querySelector('.example-count');
   const preview = frame.querySelector('.example-preview');
   const caption = frame.querySelector('.example-copy');
-  const projects = [...document.querySelectorAll('.project-preview[data-cover]')];
+  const strip = frame.querySelector('.example-strip');
+  const projects = [...document.querySelectorAll('.project-preview[data-cover]')].map(link => {
+    const card = link.closest('.project');
+    const href = link.href.split('#', 1)[0];
+    return {
+      href,
+      slug: new URL(href).pathname.split('/').filter(Boolean).pop(),
+      cover: link.dataset.cover,
+      detail: (link.querySelector('.project-screen') || link.querySelector('img')).src,
+      title: card.querySelector('h3').textContent,
+      category: card.querySelector('.category').textContent,
+    };
+  });
+
   let selected = 0;
   let revision = 0;
+  const buttons = [];
+  if (strip) {
+    projects.forEach((project, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', project.title);
+      button.setAttribute('aria-pressed', String(index === selected));
+      const thumb = new Image();
+      thumb.alt = '';
+      thumb.decoding = 'async';
+      thumb.width = 220;
+      thumb.height = 110;
+      thumb.src = `assets/thumb-${project.slug}.webp`;
+      thumb.addEventListener('error', () => {
+        if (thumb.src !== project.detail) thumb.src = project.detail;
+      }, { once: true });
+      button.append(thumb);
+      button.addEventListener('click', () => select(index));
+      strip.append(button);
+      buttons.push(button);
+    });
+    strip.hidden = false;
+  }
 
-  async function move(step) {
-    selected = (selected + step + projects.length) % projects.length;
-    const index = selected;
+  async function select(index) {
+    selected = index;
     const version = ++revision;
     const project = projects[index];
-    const card = project.closest('.project');
-    const title = card.querySelector('h3').textContent;
-    const photo = new Image(1536, 1024);
+    const photo = new Image();
     photo.alt = '';
-    photo.src = project.dataset.cover;
+    photo.src = project.cover;
     try {
       await photo.decode();
     } catch {
-      if (version === revision) selected = projects.findIndex(item => item.href === preview.href);
-      return;
+      photo.src = project.detail;
+      try {
+        await photo.decode();
+      } catch {
+        photo.alt = project.title;
+      }
     }
     if (version !== revision) return;
     preview.querySelector('img').replaceWith(photo);
-    preview.href = project.href.split('#', 1)[0];
-    preview.setAttribute('aria-label', `Открыть ${title}`);
-    frame.dataset.work = project.getAttribute('href').split('/')[1];
-    caption.querySelector('h2').textContent = title;
-    caption.querySelector('p').textContent = card.querySelector('.category').textContent;
+    preview.href = project.href;
+    preview.setAttribute('aria-label', `Открыть ${project.title}`);
+    frame.dataset.work = project.slug;
+    caption.querySelector('h2').textContent = project.title;
+    caption.querySelector('p').textContent = project.category;
     count.textContent = `${index + 1} / ${projects.length}`;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       photo.animate([{ opacity: .65, transform: 'scale(1.025)' }, { opacity: 1, transform: 'scale(1)' }],
         { duration: 280, easing: 'ease-out' });
     }
   }
 
+  function move(step) {
+    select((selected + step + projects.length) % projects.length);
+  }
+
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
+  frame.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+    if (strip?.contains(event.target)) buttons[selected].focus();
+  });
   controls.hidden = false;
 })();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf8ef">
+  <meta name="theme-color" content="#f8f6f1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action https://t.me">
   <meta name="page-type" content="service">
@@ -14,29 +14,29 @@
   <meta property="og:title" content="levvxff — портфолио веб-разработчика">
   <meta property="og:description" content="Лев. Сайты, доработки и Telegram-боты. Пять интерактивных работ и цены.">
   <meta property="og:url" content="https://ccczxccc.github.io/portfolio/">
-  <meta property="og:image" content="https://ccczxccc.github.io/portfolio/assets/preview.png?v=20261202-release">
+  <meta property="og:image" content="https://ccczxccc.github.io/portfolio/assets/preview.png?v=20261207">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="levvxff. Портфолио веб-разработчика Льва с превью проекта «Кадр 24».">
-  <link rel="stylesheet" href="styles.css?v=20261203b">
-  <script src="showcase.js?v=20261205" defer></script>
-  <script src="pricing.js?v=20261202" defer></script>
-  <script src="contact.js?v=20261205" defer></script>
-  <script src="bot-demo.js?v=20261128" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261207">
+  <script src="showcase.js?v=20261207" defer></script>
+  <script src="pricing.js?v=20261207" defer></script>
+  <script src="contact.js?v=20261207" defer></script>
+  <script src="bot-demo.js?v=20261207" defer></script>
   <title>levvxff — сайты и Telegram-боты для малого бизнеса</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="#top">levvxff<span aria-hidden="true">.</span></a>
+      <a class="wordmark" href="#top"><img src="assets/favicon.svg" width="31" height="31" alt="">levvxff<span aria-hidden="true">.</span></a>
       <nav aria-label="Основная навигация">
         <a href="#works">Работы</a>
         <a href="#services">Услуги</a>
         <a href="#prices">Цены</a>
       </nav>
-      <a class="nav-contact" href="#contact">Написать <span aria-hidden="true">↘</span></a>
+      <a class="nav-contact" href="#contact">Написать <span aria-hidden="true">↘︎</span></a>
     </div>
   </header>
 
@@ -44,17 +44,17 @@
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="intro-label">Лев, веб-разработчик</p>
-        <h1 id="hero-title">Сайты и доработки для бизнеса</h1>
-        <p class="hero-subtitle">Делаю сайты с нуля. На действующем сайте могу добавить запись, форму заявки или расчёт стоимости.</p>
+        <h1 id="hero-title">Сайты и боты <span class="keep-together">для бизнеса</span></h1>
+        <p class="hero-subtitle">Соберу сайт с нуля или доработаю ваш. Помогу клиенту записаться, посчитать стоимость и оставить заявку.</p>
         <div class="hero-actions">
           <a class="button primary" href="#works">Посмотреть работы <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#prices">Услуги и цены</a>
         </div>
       </div>
-      <article class="hero-example" aria-labelledby="example-title">
+      <article class="hero-example" data-work="kadr24" aria-labelledby="example-title">
         <a class="example-preview" href="projects/kadr24/" aria-label="Открыть Кадр 24">
           <img src="projects/kadr24/hero.webp" width="1536" height="1024" alt="" fetchpriority="high">
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗︎</span>
         </a>
         <div class="example-caption">
           <div class="example-copy" aria-live="polite" aria-atomic="true">
@@ -67,13 +67,14 @@
             <button type="button" aria-label="Следующая работа">→</button>
           </div>
         </div>
+        <div class="example-strip" role="group" aria-label="Выбрать работу" hidden></div>
       </article>
     </section>
 
     <section class="works shell" id="works" aria-labelledby="works-title">
       <header class="section-head">
-        <h2 id="works-title">Работы</h2>
-        <p>Пять авторских концептов. Под каждой работой указана примерная стоимость похожего проекта.</p>
+        <h2 id="works-title">Избранные работы</h2>
+        <p>Пять авторских концептов. В каждом можно попробовать главное действие и посмотреть, сколько стоит похожий проект.</p>
       </header>
       <div class="project-list">
         <article class="project project-feature">
@@ -85,7 +86,7 @@
           </div>
           <a class="project-preview preview-kadr" data-cover="projects/kadr24/hero.webp" href="projects/kadr24/#kits">
             <img src="assets/kadr-detail.webp" width="1128" height="484" loading="lazy" decoding="async" alt="Комплекты оборудования и смета аренды на одном экране">
-            <span class="preview-action">Открыть калькулятор <span aria-hidden="true">↗</span></span>
+            <span class="preview-action">Открыть калькулятор <span aria-hidden="true">↗︎</span></span>
           </a>
         </article>
         <article class="project">
@@ -96,8 +97,8 @@
             <p class="project-cost">Каталог с фильтрами <span>18–32 тыс. ₽</span></p>
           </div>
           <a class="project-preview preview-riso" data-cover="assets/riso-detail.webp" href="projects/poster-studio/">
-            <img src="assets/riso-detail.webp" width="803" height="393" loading="lazy" decoding="async" alt="">
-            <span class="preview-action">Открыть каталог <span aria-hidden="true">↗</span></span>
+            <img src="assets/riso-detail.webp" width="803" height="386" loading="lazy" decoding="async" alt="">
+            <span class="preview-action">Открыть каталог <span aria-hidden="true">↗︎</span></span>
           </a>
         </article>
         <article class="project">
@@ -109,7 +110,7 @@
           </div>
           <a class="project-preview preview-light" data-cover="projects/studio-light/room.webp" href="projects/studio-light/">
             <img src="assets/luch-detail.webp" width="840" height="397" loading="lazy" decoding="async" alt="">
-            <span class="preview-action">Сравнить освещение <span aria-hidden="true">↗</span></span>
+            <span class="preview-action">Сравнить освещение <span aria-hidden="true">↗︎</span></span>
           </a>
         </article>
         <article class="project">
@@ -120,8 +121,9 @@
             <p class="project-cost">Галерея и форма <span>12–22 тыс. ₽</span></p>
           </div>
           <a class="project-preview preview-ink" data-cover="projects/atelier-ink/hero.webp" href="projects/atelier-ink/">
-            <img src="assets/ink-detail.webp" width="840" height="313" loading="lazy" decoding="async" alt="">
-            <span class="preview-action">Посмотреть галерею <span aria-hidden="true">↗</span></span>
+            <img class="project-cover" src="projects/atelier-ink/work-1.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+            <img class="project-screen" src="assets/ink-detail.webp" width="840" height="313" loading="lazy" decoding="async" alt="">
+            <span class="preview-action">Посмотреть галерею <span aria-hidden="true">↗︎</span></span>
           </a>
         </article>
         <article class="project">
@@ -132,8 +134,9 @@
             <p class="project-cost">Сайт с подбором услуги <span>12–22 тыс. ₽</span></p>
           </div>
           <a class="project-preview preview-care" data-cover="projects/drive-care/hero.webp" href="projects/drive-care/">
-            <img src="assets/care-detail.webp" width="684" height="484" loading="lazy" decoding="async" alt="">
-            <span class="preview-action">Подобрать услугу <span aria-hidden="true">↗</span></span>
+            <img class="project-cover" src="projects/drive-care/work-2.webp" width="960" height="640" alt="" loading="lazy" decoding="async">
+            <img class="project-screen" src="assets/care-detail.webp" width="684" height="484" loading="lazy" decoding="async" alt="">
+            <span class="preview-action">Подобрать услугу <span aria-hidden="true">↗︎</span></span>
           </a>
         </article>
       </div>
@@ -146,17 +149,17 @@
           <article>
             <h3>Сайты и каталоги</h3>
             <p>Лендинг для одной услуги, сайт с несколькими разделами или каталог, где можно выбрать товар и запросить цену.</p>
-            <a class="text-link service-price-link" href="#prices-sites">Цены на сайты <span aria-hidden="true">↘</span></a>
+            <a class="text-link service-price-link" href="#prices-sites">Цены на сайты <span aria-hidden="true">↘︎</span></a>
           </article>
           <article>
             <h3>Боты и интеграции</h3>
             <p>Бот в Telegram может ответить на частые вопросы, собрать заявку и передать её в таблицу или менеджеру.</p>
-            <a class="text-link service-price-link" href="#prices-bots">Цены на ботов <span aria-hidden="true">↘</span></a>
+            <a class="text-link service-price-link" href="#prices-bots">Цены на ботов <span aria-hidden="true">↘︎</span></a>
           </article>
           <article>
             <h3>Доработки сайта</h3>
             <p>Поправлю вёрстку на телефоне, заменю кнопку записи или добавлю форму, калькулятор либо новый раздел.</p>
-            <a class="text-link service-price-link" href="#prices-updates">Цены на доработки <span aria-hidden="true">↘</span></a>
+            <a class="text-link service-price-link" href="#prices-updates">Цены на доработки <span aria-hidden="true">↘︎</span></a>
           </article>
         </div>
         <div class="bot-demo" id="bot-demo">
@@ -192,7 +195,7 @@
                   <div><dt>От чего зависит цена</dt><dd>Ближе к 7 тысячам, если тексты и фото готовы. Подготовка материалов, дополнительные блоки и сложная форма увеличат цену.</dd></div>
                 </dl>
                 <label class="price-extra" hidden><input type="checkbox">Добавить вопрос об интеграции</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
             <details class="price-item" id="price-website" name="portfolio-price">
@@ -203,7 +206,7 @@
                   <div><dt>От чего зависит цена</dt><dd>Три страницы на общей структуре ближе к 12 тысячам. Отдельный дизайн для разных разделов, галерея с фильтрами или перенос материалов добавляют работы.</dd></div>
                 </dl>
                 <label class="price-extra" hidden><input type="checkbox">Добавить вопрос об интеграции</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
             <details class="price-item" id="price-catalog" name="portfolio-price">
@@ -214,7 +217,7 @@
                   <div><dt>От чего зависит цена</dt><dd>Небольшой каталог с готовыми материалами ближе к 18 тысячам. Несколько фильтров и загрузку позиций из таблицы учитываю в смете. Корзину и оплату оцениваю отдельно.</dd></div>
                 </dl>
                 <label class="price-extra" hidden><input type="checkbox">Добавить вопрос об интеграции</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
           </div>
@@ -230,7 +233,7 @@
                   <div><dt>Что входит</dt><dd>Одна правка на действующем сайте. Например, заменю ссылку на мессенджер или поправлю блок, который разваливается на телефоне. Проверю, что правка работает.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Замена ссылки с готовым доступом близка к нижней границе. Пересборка блока и правки в нескольких местах требуют больше времени. Сначала посмотрю платформу и доступы.</dd></div>
                 </dl>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
             <details class="price-item" id="price-form" name="portfolio-price">
@@ -241,7 +244,7 @@
                   <div><dt>От чего зависит цена</dt><dd>Простая форма стоит ближе к 4 тысячам. Вложения, поля, которые меняются по ходу заполнения, и расчёт по нескольким тарифам увеличат цену.</dd></div>
                 </dl>
                 <label class="price-extra" hidden><input type="checkbox">Добавить вопрос об интеграции</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
           </div>
@@ -257,7 +260,7 @@
                   <div><dt>Что входит</dt><dd>Меню, ответы на частые вопросы и кнопка связи с сотрудником. Настрою и проверю основные команды.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Ближе к 6 тысячам за одно меню с готовыми ответами. Дополнительные разделы и варианты ответов увеличат цену.</dd></div>
                 </dl>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
             <details class="price-item" id="price-bot-leads" name="portfolio-price">
@@ -268,7 +271,7 @@
                   <div><dt>От чего зависит цена</dt><dd>Ближе к 10 тысячам за одну анкету и одного получателя. Цена вырастет, если у каждой услуги свои вопросы или заявки нужно распределять между сотрудниками.</dd></div>
                 </dl>
                 <label class="price-extra" hidden><input type="checkbox">Добавить вопрос об интеграции</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
             <details class="price-item" id="price-integrations" name="portfolio-price">
@@ -278,7 +281,7 @@
                   <div><dt>Что можно подключить</dt><dd>Передачу заявки в таблицу или CRM, связь с сервисом записи или онлайн-оплату. Сначала проверю, как выбранный сервис принимает данные.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Цена зависит от доступов и возможностей сервиса. Например, передать заявку в CRM обычно проще, чем обновлять её статус сразу в двух системах.</dd></div>
                 </dl>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
               </div>
             </details>
           </div>
@@ -317,7 +320,7 @@
           <p id="contact-project" hidden></p>
           <label for="contact-text">Пару строк о задаче</label>
           <textarea id="contact-text" name="text" rows="2" maxlength="400" placeholder="Например, нужна новая страница для записи" aria-describedby="contact-note"></textarea>
-          <button class="button primary" type="submit">Перейти в Telegram <span aria-hidden="true">↗</span></button>
+          <button class="button primary" type="submit">Перейти в Telegram <span aria-hidden="true">↗︎</span></button>
           <p id="contact-note">Текст откроется черновиком у @levvxff. Отправить его можно в чате.</p>
         </form>
       </div>

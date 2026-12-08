@@ -12,19 +12,8 @@
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <title>Тихий шум — концепт тату-студии</title>
   <style>
-    @font-face {
-      font-family: Golos;
-      src: url(fonts/GolosText-cyrillic.woff2) format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: Golos;
-      src: url(fonts/golos-bold.ttf) format("truetype");
-      font-weight: 700;
-      font-display: swap;
-    }
+    @font-face { font-family: Golos; src: url("fonts/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
+    @font-face { font-family: Golos; src: url("fonts/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
 
     :root {
       color-scheme: dark;
@@ -336,6 +325,7 @@
     .detail-lens[data-zoomed] img { transform: scale(1.85); }
     .detail-lens:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
     .detail-lens span { position: absolute; bottom: 10px; left: 10px; padding: 5px 10px; color: #fffaf1; background: #28221e; border-radius: 3px; font-size: .79rem; }
+    .result { user-select: all; }
     .work-navigation { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
     .work-navigation button { border: 1px solid var(--rule); min-width: 44px; min-height: 44px; background: transparent; color: var(--ink); }
     .work-navigation span { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .88rem; }
@@ -353,7 +343,7 @@
       .intro { grid-template-columns: 1fr; gap: 16px; }
       .intro h1 { font-size: clamp(3.15rem, 12vw, 5.2rem); }
       .intro p { max-width: 36ch; }
-      .intro-photo { aspect-ratio: 3.1; }
+      .intro-photo { aspect-ratio: 2.45; object-position: center 62%; mask-image: none; border-radius: 0; }
       .catalogue-bar { align-items: flex-start; flex-direction: column; padding-top: 9px; gap: 4px; }
       .grid { grid-template-columns: 1fr; row-gap: 22px; }
       .card-info { grid-template-columns: minmax(0, 1fr) auto; }
@@ -552,7 +542,21 @@
       position.textContent = `${current + 1} / ${selection.length}`;
       navigation.hidden = selection.length < 2;
     }
-    lens.addEventListener('click', () => zoom(!lens.hasAttribute('data-zoomed')));
+    lens.addEventListener('click', event => {
+      const area = lens.getBoundingClientRect();
+      // Keyboard activation enlarges the centre. A tap enlarges the chosen detail.
+      const x = event.detail ? (event.clientX - area.left) / area.width : .5;
+      const y = event.detail ? (event.clientY - area.top) / area.height : .5;
+      if (!lens.hasAttribute('data-zoomed')) enlarged.style.transformOrigin = `${x * 100}% ${y * 100}%`;
+      zoom(!lens.hasAttribute('data-zoomed'));
+    });
+    modal.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || selection.length < 2) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showWork(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
     modal.querySelector('#work-prev').addEventListener('click', () => showWork(current - 1));
     modal.querySelector('#work-next').addEventListener('click', () => showWork(current + 1));
 

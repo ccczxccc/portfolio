@@ -23,7 +23,7 @@
       src: url("fonts/GolosText-latin.woff2") format("woff2");
       font-weight: 400 900;
       font-display: swap;
-      unicode-range: U+0000-03FF,U+2000-206F,U+20AC;
+      unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF;
     }
     @font-face {
       font-family: Prata;
@@ -135,6 +135,7 @@
       font-size: .91rem;
       align-content: center;
     }
+    .scene-tabs { overflow: clip; border-radius: 24px; }
     .scene-tabs { display: flex; flex: 0 0 auto; border: 1px solid var(--line); }
     .scene-tabs[hidden] { display: none; }
     .scene-tabs button {
@@ -206,6 +207,10 @@
     .scene-visual[data-mode="dinner"] > .room > .dinner-light,
     .scene-visual[data-mode="evening"] > .room > :is(.evening-shadow, .evening-light) { opacity: var(--light-level, 1); }
     .scene-visual.adjusting .room-light { transition: none; }
+    .scene-caption {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    }
+    .scene-visual:has(#scene-split:not([hidden])) .scene-caption { clip-path: inset(0 0 0 var(--split)); }
     .scene-label {
       position: absolute;
       z-index: 5;
@@ -226,6 +231,18 @@
     .split-line span { position: absolute; top: 50%; left: -1px; transform: translate(-50%, -50%); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff9ee; color: #38281d; }
     #scene-split { z-index: 6; margin: 0; opacity: 0; cursor: ew-resize; }
     .scene-visual:has(#scene-split:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .lighting-desk {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(16px, 3vw, 44px);
+      margin-top: 12px; padding: 6px clamp(12px, 2vw, 22px); border: 1px solid var(--line);
+      border-radius: 6px; background: #eee6d9;
+    }
+    .lighting-desk:has(.light-control[hidden]) { display: none; }
+    .lighting-desk .light-control { flex: 1 1 300px; max-width: none; border: 0; }
+    .lighting-desk .compare-toggle { margin: 0; }
+    @media (max-width: 600px) {
+      .lighting-desk { gap: 0; padding-block: 4px 10px; }
+      .lighting-desk .light-control { flex-basis: 100%; }
+    }
     .compare-toggle { min-height: 44px; margin-top: 10px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 24px; color: var(--accent); background: transparent; }
     .compare-toggle[aria-pressed="true"] { background: var(--accent); color: white; }
     .scene-note {
@@ -329,7 +346,7 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="exhibit" id="scenes" aria-labelledby="scene-title">
-      <h1 id="scene-title">Свет в одной комнате</h1>
+      <h1 id="scene-title">Свет в одной комнате</h1>
       <p class="intro">Сравните, как свет меняется для чтения, ужина и отдыха.</p>
       <div class="scene-controls">
         <div class="scene-tabs" hidden role="tablist" aria-label="Сценарий освещения">
@@ -356,16 +373,18 @@
           </div>
           <span class="reference-label"></span>
         </div>
-        <div class="split-line" aria-hidden="true" hidden><span>↔</span></div>
+        <div class="split-line" aria-hidden="true" hidden><span>↔︎</span></div>
         <input id="scene-split" type="range" min="0" max="100" value="50" aria-label="Граница сравнения сцен" hidden>
-        <span class="scene-label" id="scene-label" aria-hidden="true">Чтение</span>
+        <div class="scene-caption" aria-hidden="true"><span class="scene-label" id="scene-label">Чтение</span></div>
       </div>
-      <div class="light-control" id="light-control" hidden>
-        <label for="light-level">Интенсивность света</label>
-        <input id="light-level" type="range" min="0" max="100" step="5" value="100">
-        <output for="light-level" aria-hidden="true">100%</output>
+      <div class="lighting-desk">
+        <div class="light-control" id="light-control" hidden>
+          <label for="light-level">Интенсивность света</label>
+          <input id="light-level" type="range" min="0" max="100" step="5" value="100">
+          <output for="light-level" aria-hidden="true">100%</output>
+        </div>
+        <button type="button" class="compare-toggle" id="compare-scenes" aria-pressed="false" aria-controls="scene-visual" hidden>Сравнить два режима</button>
       </div>
-      <button type="button" class="compare-toggle" id="compare-scenes" aria-pressed="false" aria-controls="scene-visual" hidden>Сравнить два режима</button>
       <p class="scene-note">Визуализация. Для расчёта освещения нужны размеры и план комнаты.</p>
       <p class="scene-note" id="scene-static-note">Показан свет для чтения. Для переключения включите JavaScript.</p>
     </section>

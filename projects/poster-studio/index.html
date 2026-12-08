@@ -10,7 +10,7 @@
   <title>РИСО · каталог постеров</title>
   <style>
     @font-face { font-family: Golos; src: url("fonts/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
-    @font-face { font-family: Golos; src: url("fonts/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC; }
+    @font-face { font-family: Golos; src: url("fonts/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
     :root {
       --paper: #faf4e9;
       --ink: #302521;
@@ -47,7 +47,22 @@
     .filters button[aria-pressed="true"], .filters button:hover { border-bottom-color: var(--rubric); }
     .filters button[aria-pressed="true"] { color: var(--ink); }
     .poster-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 36px); }
-    .poster-card { min-width: 0; }
+    .poster-card { min-width: 0; --tilt: -2deg; --mat: #e4d8c6; }
+    .poster-card[data-tone="red"] { --tilt: 2deg; --mat: #e8cdbd; }
+    .poster-card[data-tone="green"] { --tilt: -1.5deg; --mat: #d0d6ca; }
+    .poster-card .poster-preview {
+      padding: clamp(12px, 1.7vw, 25px); background: var(--mat) url("grain.svg"); border-color: transparent;
+    }
+    .poster-card .poster-preview :is(svg,img) {
+      transform: rotate(var(--tilt)); box-shadow: 0 6px 12px -4px #40291c7a;
+    }
+    .poster-card .poster-preview:focus-visible :is(svg,img) { transform: none; }
+    @media (hover: hover) {
+      .poster-card .poster-preview:enabled:hover :is(svg,img) { transform: rotate(0) scale(1.025); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .poster-card .poster-preview:enabled:is(:hover,:focus-visible) :is(svg,img) { transform: rotate(var(--tilt)); }
+    }
     .poster-preview { display: block; position: relative; width: 100%; padding: clamp(6px, .75vw, 11px); border: 1px solid var(--line); background: var(--frame); text-align: left; transition: border-color .2s ease; }
     .poster-preview :is(svg,img) { display: block; width: 100%; height: auto; aspect-ratio: 420 / 550; box-shadow: 0 2px 6px #40291c28; transition: transform .26s ease; }
     @media (hover: hover) { .poster-preview:enabled:hover :is(svg,img) { transform: translateY(-2px); } }
@@ -97,7 +112,9 @@
     .dialog-art[data-tone="green"] { background-color: #cfd7ca; }
     .dialog-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .dialog-art { min-width: 0; background: var(--frame); display: grid; place-items: center; padding: 20px; }
-    .dialog-art :is(svg,img) { display: block; width: 100%; max-height: 62vh; }
+    .dialog-art :is(svg,img) { display: block; width: auto; height: auto; max-width: 100%; max-height: 62vh; aspect-ratio: 420/550; }
+    .dialog-art { background-image: url("grain.svg"); }
+    dialog { overscroll-behavior: contain; }
     .dialog-copy { display: flex; flex-direction: column; min-width: 0; gap: 16px; padding: clamp(15px, 3.3vw, 35px); }
     .dialog-copy h2 { font-size: clamp(1.85rem, 4.5vw, 3rem); line-height: 1; text-wrap: balance; }
     .dialog-copy p { color: var(--muted); }
@@ -248,6 +265,13 @@
       document.querySelector('.filters').hidden = false;
       dialog.querySelector('.dialog-prev').addEventListener('click', () => showPoster(active - 1));
       dialog.querySelector('.dialog-next').addEventListener('click', () => showPoster(active + 1));
+      dialog.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || navigation.hidden) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          showPoster(active + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+      });
       close.addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
       dialog.addEventListener('close', () => { if (opener && opener.isConnected && !opener.closest('[hidden]')) opener.focus(); });
