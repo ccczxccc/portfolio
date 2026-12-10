@@ -149,7 +149,7 @@
     }
     .choice {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: start;
       gap: 11px;
       min-height: 90px;
@@ -167,7 +167,7 @@
       margin: 2px 0 0;
       accent-color: var(--accent);
     }
-    .choice span { display: grid; gap: 2px; }
+    .choice span { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
     .choice small { color: var(--muted); line-height: 1.35; }
     .button {
       display: inline-flex;
@@ -277,11 +277,25 @@
       color: var(--ink);
     }
     dialog { overscroll-behavior: contain; }
+
+    html:has(dialog[open]) { overflow: hidden; }
+    dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+    .dialog-tools {
+      display: flex; flex: none; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 4px 10px; border-bottom: 1px solid var(--line);
+    }
+    .dialog-tools .dialog-dismiss {
+      margin-left: auto; display: grid; place-items: center; flex: none;
+      width: 44px; height: 44px; padding: 0; border: 0;
+      color: inherit; background: transparent; font: 1.65rem/1 system-ui; cursor: pointer;
+    }
+    .dialog-tools .dialog-dismiss:focus-visible { outline-offset: -3px; }
+    .modal-layout { min-height: 0; overflow: auto; overscroll-behavior: contain; }
     dialog::backdrop { background: #2b2926b5; }
     .modal-layout { display: grid; grid-template-columns: .85fr 1.15fr; }
     .modal-image { display: block; width: 100%; height: 100%; min-height: 245px; object-fit: cover; }
     .modal-copy { min-width: 0; padding: clamp(15px, 4vw, 28px); }
-    .modal-copy h2 { font-size: clamp(1.65rem, 4.2vw, 2.15rem); line-height: 1.04; letter-spacing: -.045em; }
+    .dialog-tools h2 { margin: 0; padding-left: 4px; font-size: 1.15rem; overflow-wrap: anywhere; line-height: 1.04; letter-spacing: -.045em; }
     .modal-copy p { margin-top: 10px; color: var(--muted); }
     .modal-copy button { margin-top: 18px; }
 
@@ -483,13 +497,15 @@
   </footer>
 
   <dialog aria-labelledby="modal-title" aria-describedby="modal-copy">
+    <div class="dialog-tools">
+      <h2 id="modal-title">Услуга</h2>
+      <button class="dialog-dismiss" type="button" id="close" aria-label="Закрыть" autofocus>×</button>
+    </div>
     <div class="modal-layout">
       <img class="modal-image" id="modal-image" src="work-1.webp" alt="" loading="lazy">
       <div class="modal-copy">
-        <h2 id="modal-title">Услуга</h2>
         <p id="modal-copy"></p>
         <button type="button" class="button" id="prepare-photos">Какие фото сделать</button>
-        <button type="button" id="close" autofocus>Закрыть</button>
       </div>
     </div>
   </dialog>
@@ -517,6 +533,7 @@
       modalImage.src = source.src;
       modalImage.alt = source.alt;
       modal.showModal();
+      modal.querySelector('.modal-layout').scrollTop = 0;
     }));
     document.querySelector('#close').addEventListener('click', () => modal.close());
 

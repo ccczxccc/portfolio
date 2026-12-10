@@ -12,7 +12,7 @@ h1,h2,h3,p,ul,dl{margin:0}
 .skip,.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{top:12px;left:12px;z-index:5;width:auto;height:auto;padding:.8rem 1rem;clip-path:none;background:var(--ground)}
 .top{border-bottom:1px solid var(--line)}
-.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.nav{min-height:74px;flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .mark{font-size:1.65rem;line-height:1;font-weight:700;letter-spacing:-.07em;white-space:nowrap}
 .mark span{color:var(--accent);margin-left:.15em}
 .nav nav{display:flex;gap:2rem}
@@ -93,7 +93,7 @@ fieldset{min-width:0;padding:0;margin:0;border:0}
 .quote .button{width:100%;font-size:.9rem}
 .feedback,.note{color:var(--muted);font-size:.8rem;margin-top:10px}
 .feedback:empty{margin:0}
-.quote textarea{display:block;width:100%;min-height:140px;margin-top:12px;background:var(--ground);color:var(--text);border:1px solid var(--line);padding:8px;font:inherit;font-size:.84rem}
+.quote textarea{display:block;width:100%;min-height:140px;margin-top:12px;background:var(--ground);color:var(--text);border:1px solid var(--line);padding:8px;font:inherit;font-size:max(16px,1rem)}
 .rental{background:var(--tint);padding-block:clamp(40px,6vw,80px)}
 .rental-inner dl{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .rental-inner dl div{border-top:1px solid var(--line);padding-top:16px}
@@ -104,7 +104,7 @@ dd{margin:5px 0 0;color:var(--muted)}
 .footer{min-height:90px;padding-block:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.86rem}
 @media(max-width:900px){.wrap{width:calc(100% - 44px)}.builder-layout{grid-template-columns:minmax(0,1fr)}.quote{position:relative}}
 @media(max-width:680px){
-  .wrap{width:calc(100% - 32px)}.nav{height:61px;gap:10px}.mark{font-size:1.3rem}.nav nav{gap:12px}.nav nav a,.back{font-size:.75rem}
+  .wrap{width:calc(100% - 32px)}.nav{min-height:61px;gap:10px}.mark{font-size:1.3rem}.nav nav{gap:12px}.nav nav a,.back{font-size:.75rem}
   .hero{grid-template-columns:1fr}
   h1{max-width:none;font-size:clamp(2.2rem,8vw,3.6rem)}
   .intro{margin-top:10px}.hero .button{margin-top:13px}

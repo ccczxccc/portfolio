@@ -29,6 +29,14 @@
     }
   }
 
+  // Browsers skip hashchange for a second visit to the current fragment.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash && link.hash === location.hash && !event.defaultPrevented &&
+        event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      openLinkedPrice('auto');
+    }
+  });
   openLinkedPrice('instant');
   window.addEventListener('hashchange', () => openLinkedPrice('auto'));
 })();

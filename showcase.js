@@ -49,6 +49,18 @@
     selected = index;
     const version = ++revision;
     const project = projects[index];
+    preview.href = project.href;
+    preview.setAttribute('aria-label', `Открыть демо «${project.title}»`);
+    frame.dataset.work = project.slug;
+    caption.querySelector('h2').textContent = project.title;
+    caption.querySelector('p').textContent = project.category;
+    count.textContent = `${index + 1} / ${projects.length}`;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    frame.closest('.hero').dataset.work = project.slug;
+    preview.querySelector('.film-glint')?.remove();
+    const thumbnail = buttons[index]?.querySelector('img');
+    if (thumbnail) preview.querySelector('img').replaceWith(thumbnail.cloneNode(false));
+
     const photo = new Image();
     photo.alt = '';
     photo.src = project.cover;
@@ -59,22 +71,13 @@
       try {
         await photo.decode();
       } catch {
-        photo.alt = project.title;
+        return;
       }
     }
     if (version !== revision) return;
     preview.querySelector('img').replaceWith(photo);
-    preview.href = project.href;
-    preview.setAttribute('aria-label', `Открыть демо «${project.title}»`);
-    frame.dataset.work = project.slug;
-    caption.querySelector('h2').textContent = project.title;
-    caption.querySelector('p').textContent = project.category;
-    count.textContent = `${index + 1} / ${projects.length}`;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    frame.closest('.hero').dataset.work = project.slug;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       photo.classList.add('cover-enter');
-      preview.querySelector('.film-glint')?.remove();
       const glint = document.createElement('i');
       glint.className = 'film-glint';
       glint.setAttribute('aria-hidden', 'true');

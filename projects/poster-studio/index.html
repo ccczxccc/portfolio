@@ -104,7 +104,7 @@
     .ink-sheet::after { color: #db715e; transform: translateX(var(--offset, 0px)); }
     .ink-lab:has(#ink-red:not(:checked)) .ink-sheet::after,
     .ink-lab:has(#ink-blue:not(:checked)) .ink-sheet::before { opacity: 0; }
-    .method-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px, 3vw, 42px); }
+    .method-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: clamp(16px, 3vw, 42px); }
     .method-grid article { border-top: 2px solid var(--rubric); padding-top: 12px; }
     .method-grid p { margin-top: 7px; color: var(--muted); }
     footer { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; border-top: 1px solid var(--line); padding-block: 18px 34px; color: var(--muted); }
@@ -112,6 +112,20 @@
     dialog { border: 1px solid var(--line); padding: 0; width: min(780px, 92vw); max-height: 90vh; background: var(--paper); color: var(--ink); }
     dialog[open] { animation: reveal-paper .23s ease-out; }
     @keyframes reveal-paper { from { opacity: 0; transform: translateY(6px); } }
+
+    html:has(dialog[open]) { overflow: hidden; }
+    dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+    .dialog-tools {
+      display: flex; flex: none; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 4px 10px; border-bottom: 1px solid var(--line);
+    }
+    .dialog-tools .dialog-dismiss {
+      margin-left: auto; display: grid; place-items: center; flex: none;
+      width: 44px; height: 44px; padding: 0; border: 0;
+      color: inherit; background: transparent; font: 1.65rem/1 system-ui; cursor: pointer;
+    }
+    .dialog-tools .dialog-dismiss:focus-visible { outline-offset: -3px; }
+    .dialog-body { min-height: 0; overflow: auto; overscroll-behavior: contain; }
     dialog::backdrop { background: #271d19b8; }
     .dialog-art[data-tone="blue"] { background-color: #ccd1d9; }
     .dialog-art[data-tone="red"] { background-color: #ead2c4; }
@@ -225,7 +239,24 @@
     <a class="demo-enquiry" href="../../?work=poster-studio#contact">Обсудить похожий сайт ↗</a>
     <a href="../../">В портфолио</a>
   </footer>
-  <dialog id="poster-dialog" aria-labelledby="dialog-title"><div class="dialog-body"><div class="dialog-art" id="dialog-art"></div><div class="dialog-copy"><button class="dialog-close" type="button" aria-label="Закрыть постер">×</button><h2 id="dialog-title">Постер</h2><p id="dialog-description"></p><p class="dialog-spec" id="dialog-spec"></p><div class="dialog-pagination" role="group" aria-label="Навигация по постерам"><span id="dialog-position" aria-live="polite"></span><button type="button" class="dialog-prev" aria-label="Предыдущий постер">←</button><button type="button" class="dialog-next" aria-label="Следующий постер">→</button></div></div></div></dialog>
+  <dialog id="poster-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-tools">
+      <div class="dialog-pagination" role="group" aria-label="Навигация по постерам">
+        <button type="button" class="dialog-prev" aria-label="Предыдущий постер">←</button>
+        <span id="dialog-position" aria-live="polite"></span>
+        <button type="button" class="dialog-next" aria-label="Следующий постер">→</button>
+      </div>
+      <button class="dialog-close dialog-dismiss" type="button" aria-label="Закрыть постер" autofocus>×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-art" id="dialog-art"></div>
+      <div class="dialog-copy">
+        <h2 id="dialog-title">Постер</h2>
+        <p id="dialog-description"></p>
+        <p class="dialog-spec" id="dialog-spec"></p>
+      </div>
+    </div>
+  </dialog>
   <script>
     (() => {
       const register = document.querySelector('.register-control');
@@ -269,6 +300,7 @@
         spec.textContent = card.dataset.spec;
         position.textContent = `${active + 1} / ${visible.length}`;
         navigation.hidden = visible.length < 2;
+        dialog.querySelector('.dialog-body').scrollTop = 0;
       }
       filters.forEach(button => button.addEventListener('click', () => {
         filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));

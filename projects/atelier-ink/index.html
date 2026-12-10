@@ -233,6 +233,7 @@
     }
 
     .end h2, .modal-copy h2 {
+      overflow-wrap: anywhere;
       margin: 0 0 12px;
       font-size: clamp(2.2rem, 4vw, 3.8rem);
       line-height: 1.02;
@@ -243,7 +244,7 @@
 
     .interactive {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
       gap: 14px;
       padding: clamp(16px, 3vw, 30px);
       border: 1px solid var(--rule);
@@ -251,10 +252,11 @@
     }
 
     .wide { grid-column: 1 / -1; }
-    .interactive label { display: grid; align-content: start; gap: 5px; font-size: .91rem; }
+    .interactive label { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 5px; font-size: .91rem; }
     .interactive label span, .end .form-note { color: var(--muted); font-size: .85rem; }
 
     .interactive select, .interactive textarea {
+      min-width: 0;
       width: 100%;
       min-height: 44px;
       border: 1px solid var(--rule);
@@ -308,6 +310,20 @@
       overscroll-behavior: contain;
     }
 
+
+    html:has(dialog[open]) { overflow: hidden; }
+    dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
+    .dialog-tools {
+      display: flex; flex: none; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 4px 10px; border-bottom: 1px solid var(--rule);
+    }
+    .dialog-tools .dialog-dismiss {
+      margin-left: auto; display: grid; place-items: center; flex: none;
+      width: 44px; height: 44px; padding: 0; border: 0;
+      color: inherit; background: transparent; font: 1.65rem/1 system-ui; cursor: pointer;
+    }
+    .dialog-tools .dialog-dismiss:focus-visible { outline-offset: -3px; }
+    .modal-layout { min-height: 0; overflow: auto; overscroll-behavior: contain; }
     dialog::backdrop { background: #181310e6; }
     .modal-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 
@@ -326,11 +342,11 @@
     .detail-lens:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
     .detail-lens span { position: absolute; bottom: 10px; left: 10px; padding: 5px 10px; color: #fffaf1; background: #28221e; border-radius: 3px; font-size: .79rem; }
     .result { user-select: all; }
-    .work-navigation { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+    .work-navigation { display: flex; align-items: center; gap: 12px; margin: 0; }
     .work-navigation button { border: 1px solid var(--rule); min-width: 44px; min-height: 44px; background: transparent; color: var(--ink); }
     .work-navigation span { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .88rem; }
     @media (prefers-reduced-motion: reduce) { .detail-lens img { transition: none; } }
-    .modal-copy { min-width: 0; align-self: center; padding: 24px; }
+    .modal-copy { min-width: 0; overflow-wrap: anywhere; align-self: center; padding: 24px; }
     .modal-copy h2 { font-size: clamp(1.55rem, 4vw, 2.45rem); }
     .modal-copy p { margin: 0; color: var(--muted); }
     .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
@@ -520,6 +536,14 @@
   </footer>
 
   <dialog aria-labelledby="modal-title" aria-describedby="modal-copy">
+    <div class="dialog-tools">
+      <div class="work-navigation" role="group" aria-label="Листать выбранные работы">
+        <button type="button" id="work-prev" aria-label="Предыдущая работа">←</button>
+        <span id="work-position" aria-live="polite"></span>
+        <button type="button" id="work-next" aria-label="Следующая работа">→</button>
+      </div>
+      <button class="dialog-dismiss" id="close" type="button" aria-label="Закрыть" autofocus>×</button>
+    </div>
     <div class="modal-layout">
       <button class="detail-lens" type="button" aria-labelledby="lens-action">
         <img class="modal-image" id="modal-image" src="work-1.webp" alt="" loading="lazy">
@@ -528,14 +552,9 @@
       <div class="modal-copy">
         <h2 id="modal-title">Работа</h2>
         <p id="modal-copy"></p>
-        <div class="work-navigation" role="group" aria-label="Листать выбранные работы">
-          <button type="button" id="work-prev" aria-label="Предыдущая работа">←</button>
-          <span id="work-position" aria-live="polite"></span>
-          <button type="button" id="work-next" aria-label="Следующая работа">→</button>
-        </div>
+
         <div class="dialog-actions">
           <button class="button" type="button" id="select-work">Выбрать стиль</button>
-          <button class="button secondary" type="button" id="close" autofocus>Закрыть</button>
         </div>
       </div>
     </div>
@@ -580,6 +599,7 @@
       enlarged.alt = image.alt;
       position.textContent = `${current + 1} / ${selection.length}`;
       navigation.hidden = selection.length < 2;
+      modal.querySelector('.modal-layout').scrollTop = 0;
     }
     lens.addEventListener('click', event => {
       const area = enlarged.getBoundingClientRect();
