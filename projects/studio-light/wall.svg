@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+  <defs>
+    <radialGradient id="pool">
+      <stop stop-color="white" stop-opacity=".91"/>
+      <stop offset=".24" stop-color="white" stop-opacity=".72"/>
+      <stop offset=".68" stop-color="white" stop-opacity=".23"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="plaster">
+      <path d="M814 650L1094 511H1174V531H1227V511H1306L1536 645V810L1264 780V712Q1265 694 1246 694H814Z"/>
+    </clipPath>
+    <filter id="soft" x="-40%" width="180%" y="-50%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <ellipse cx="1195" cy="602" rx="428" ry="290" opacity=".17" fill="url(#pool)"/>
+  <g filter="url(#soft)"><g clip-path="url(#plaster)">
+    <ellipse cx="1200" cy="549" rx="297" ry="291" opacity=".42" fill="url(#pool)"/>
+    <path d="M1103 513H1306L1515 718H879Z" fill="url(#pool)" filter="url(#soft)" opacity=".27"/>
+    <ellipse cx="1152" cy="526" rx="75" ry="40" fill="url(#pool)"/>
+    <ellipse cx="1256" cy="526" rx="75" ry="40" fill="url(#pool)"/>
+  </g></g>
+  <path d="M1085 509H1319V511H1085Z" fill="white"/>
+  <ellipse cx="1192" cy="809" rx="355" ry="38" opacity=".16" fill="url(#pool)"/>
+</svg>

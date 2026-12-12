@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#faf4e9">
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Авторский демонстрационный каталог постеров ризографии с фильтрами и деталями печати.">
+  <meta name="description" content="Поменяйте краски на пробном оттиске, примерьте постер на стену и посчитайте стоимость тиража.">
   <title>РИСО · каталог постеров</title>
   <style>
     @font-face { font-family: Golos; src: url("../../assets/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
@@ -241,26 +241,79 @@
     @media (min-width: 551px) {
       .dialog-art.on-wall .mat { max-width: 49.6vh; }
     }
+
+    .ink-lab { --a: #2256bf; --b: #ff503c; --table: #e8d8bc; }
+    .ink-blue { color: var(--a); }
+    .ink-red { color: var(--b); }
+    .ink-board { background-color: var(--table); }
+    .ink-switches #ink-blue { accent-color: var(--a); }
+    .ink-switches #ink-red { accent-color: var(--b); }
+    .palettes { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-bottom:4px; }
+    .palettes button { display:flex; align-items:center; justify-content:center; min-width:50px; min-height:46px; padding: 3px; border: 0; background: none; }
+    .palettes [aria-pressed]:before, .palettes [aria-pressed]:after { content:""; width:28px; height:28px; background:var(--a); border-radius:50%; mix-blend-mode:multiply; }
+    .palettes [aria-pressed]:after { background:var(--b); margin-left:-11px; }
+    .palettes [aria-pressed=true] { box-shadow:inset 0 -2px var(--ink); }
+    .palettes .reprint { font-size:.84rem; font-weight:690; color:var(--rubric); margin-left:auto; }
+    .reprint:disabled { color:var(--muted); cursor:default; }
+    .reprint:enabled:hover, .pick-poster:hover { text-decoration: underline; text-underline-offset:.18em; }
+    .pick-poster { color:var(--rubric); background:none; border:1px solid currentColor; padding:8px; min-height:46px; font-size:.94rem; font-weight:650; }
+    .edition { background:#173994 url(grain.svg); color:#fff9e8; }
+    .edition-grid { display:grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); grid-template-areas:"preview heading" "preview options"; gap:24px min(8vw,100px); padding-block:clamp(34px,6vw,84px); }
+    .edition-title { grid-area:heading; }
+    .edition-title h2 { font-size:min(4.5vw,4.2rem); line-height:1; letter-spacing:-.05em; text-wrap:balance; }
+    .edition-title p { margin-top:16px; max-width:42ch; }
+    .estimate { grid-area:options; display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+    .estimate label { font-weight:700; font-size:.91rem; }
+    .estimate select { width:100%; min-width:0; margin-bottom:6px; background:var(--paper); color:var(--ink); padding:10px 6px; min-height:48px; font:inherit; border:0; border-radius:0; }
+    .edition :focus-visible { outline-color:#fff9e8; }
+    .quantity,.totals { display:flex; justify-content:space-between; align-items:baseline; gap:6px 15px; flex-wrap:wrap; }
+    .estimate input { cursor:ew-resize; width:100%; min-width:0; margin:0; accent-color:#ffb676; height:44px; }
+    .totals { padding-top:12px; border-top:1px dashed #fff8; }
+    .totals strong { font-size:min(9vw,2.4rem); line-height:1.2; letter-spacing:-.03em; }
+    .estimate p { font-size:.87rem; max-width:52ch; }
+    .stack { grid-area:preview; display:grid; place-items:center; padding:13% 12%; min-width:0; align-self:center; background:#0f286a url(grain.svg); }
+    .leaves { width:100%; max-width:360px; transform:rotate(-6deg) scale(var(--scale,1)); background:var(--paper); box-shadow: 1px 1px #999, 2px 3px #eee7cb, 3px 4px #999, 5px 6px #fff5d5, 6px 7px #999, var(--depth,8px) var(--depth,8px) #ddd2ac, 12px 20px 20px #0005; }
+    .leaves :is(svg,img) { width:100%; height:auto; display:block; }
+    .method-grid svg { display:block; width:100%; margin-bottom:1rem; background:var(--frame) url(grain.svg); }
+    .method-grid a { min-height:44px; display:inline-flex; align-items:center; color:var(--rubric); font-weight:650; }
+    @container posters (max-width:50rem) {
+      .edition-grid { grid-template-columns:minmax(0,1fr); grid-template-areas:"heading" "preview" "options"; }
+      .edition-title h2, .method h2 { font-size:min(11vw,3rem); }
+      .stack { padding:22px; }
+      .leaves { max-width:min(42vw,192px); }
+      .ink-intro p { font-size:.94rem; }
+    }
+    @container posters (max-width:24rem) {
+      .palettes { gap:2px; }
+      .palettes .reprint { font-size:.8rem; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .ink-board { transition:background-color .65s; }
+      .ink-layer { transition:color .5s ease,opacity .28s ease; }
+      .palettes [aria-pressed]:after { transition:transform .3s ease; }
+      .palettes [aria-pressed]:hover:after { transform:translateX(-5px); }
+      .leaves { transition:box-shadow .3s, transform .4s; }
+    }
   </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
   <header class="head wrap">
     <a href="#top" class="logo" aria-label="РИСО, наверх">РИСО</a>
-    <nav aria-label="Основная навигация"><a href="#works">Каталог</a><a href="#process">Как печатают</a></nav>
+    <nav aria-label="Основная навигация"><a href="#works">Каталог</a><a href="#process">О печати</a><a href="#edition" class="to-edition" hidden>Тираж</a></nav>
     <a class="demo-return" href="../../"><span aria-hidden="true">←</span>&nbsp; В портфолио</a>
   </header>
   <main id="main" tabindex="-1">
     <section class="ink-lab wrap" id="method" aria-labelledby="method-title">
       <div class="ink-intro">
         <h1 id="method-title">Постеры с ризографа</h1>
-        <p>Сдвиньте красный слой. Там, где краски пересекутся, получится тёмный фиолетовый.</p>
+        <p>Здесь две краски, а на листе три цвета. Потяните солнце вбок и посмотрите, как меняется вода.</p>
       </div>
       <div class="ink-board" role="img" aria-label="Пробный оттиск с красным солнцем над синими волнами">
         <div class="ink-sheet" aria-hidden="true">
-          <svg class="ink-layer ink-blue" viewBox="0 0 620 442" fill="#2256bf">
+          <svg class="ink-layer ink-blue" viewBox="0 0 620 442" fill="currentColor">
             <defs>
-              <path id="wave" d="M34 271 C115 300 158 130 271 194 S387 260 454 212 S556 193 598 237" fill="none" stroke="#2256bf" stroke-width="21"/>
+              <path id="wave" d="M34 271 C115 300 158 130 271 194 S387 260 454 212 S556 193 598 237" fill="none" stroke="currentColor" stroke-width="21"/>
               <g id="mark" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle r="8"/><path d="M0 -14V14M-14 0H14"/>
               </g>
@@ -274,52 +327,185 @@
               <use href="#wave" y="136"/>
               <use href="#wave" y="170"/>
               <use href="#wave" y="204"/>
-              <g fill="none" stroke="#2256bf" stroke-width="5">
+              <g fill="none" stroke="currentColor" stroke-width="5">
                 <path d="M77 91q23 -16 42 3q18 -25 44 -12M159 130q16 -12 30 1q14 -21 36 -11"/>
               </g>
             </g>
-            <use href="#mark" x="85" y="34" color="#2256bf"/>
-            <use href="#mark" x="535" y="408" color="#2256bf"/>
+            <use href="#mark" x="85" y="34"/>
+            <use href="#mark" x="535" y="408"/>
             <text x="54" y="412" font-family="Golos, sans-serif" font-size="24" font-weight="830" letter-spacing="-1">ПРИЛИВ</text>
           </svg>
-          <svg class="ink-layer ink-red" viewBox="0 0 620 442" fill="#ff503c">
+          <svg class="ink-layer ink-red" viewBox="0 0 620 442" fill="currentColor">
             <circle cx="380" cy="168" r="118"/>
-            <use href="#mark" x="85" y="34" color="#ff503c"/>
-            <use href="#mark" x="535" y="408" color="#ff503c"/>
+            <use href="#mark" x="85" y="34"/>
+            <use href="#mark" x="535" y="408"/>
             <text x="54" y="412" font-family="Golos, sans-serif" font-size="24" font-weight="830" letter-spacing="-1">ПРИЛИВ</text>
           </svg>
         </div>
       </div>
       <fieldset class="ink-controls" aria-label="Проба печати">
+        <div class="palettes" role="group" aria-label="Пары красок" hidden>
+          <button type="button" data-pair="0" aria-label="Синяя и красная" aria-pressed="true" style="--a:#2256bf;--b:#ff503c"></button>
+          <button type="button" data-pair="1" aria-label="Зелёная и жёлтая" aria-pressed="false" style="--a:#078776;--b:#ffb600"></button>
+          <button type="button" data-pair="2" aria-label="Лиловая и розовая" aria-pressed="false" style="--a:#7748bd;--b:#ff5587"></button>
+          <button type="button" class="reprint">↻ Ещё оттиск</button>
+        </div>
         <div class="ink-switches">
-          <label><input id="ink-blue" type="checkbox" checked> Синяя краска</label>
-          <label><input id="ink-red" type="checkbox" checked> Красная краска</label>
+          <label><input id="ink-blue" type="checkbox" checked><span>Синяя краска</span></label>
+          <label><input id="ink-red" type="checkbox" checked><span>Красная краска</span></label>
         </div>
         <div class="register-control" hidden>
-          <div class="register-label"><label for="register-offset">Сдвиг красного слоя</label><output for="register-offset" aria-hidden="true">0 мм</output></div>
+          <div class="register-label"><label for="register-offset">Сдвиг солнца</label><output for="register-offset" aria-hidden="true">0 мм</output></div>
           <input id="register-offset" type="range" min="-4" max="4" value="0" step="1">
         </div>
       </fieldset>
     </section>
     <section class="catalog wrap" id="works" aria-labelledby="works-title">
       <div class="catalog-rail">
-        <h2 id="works-title">Три постера</h2>
-        <p>Откройте любой оттиск, чтобы рассмотреть его вблизи или примерить на стену.</p>
-        <div class="filters" hidden role="group" aria-label="Фильтр постеров"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="shape" aria-pressed="false">Форма</button><button type="button" data-filter="type" aria-pressed="false">Типографика</button></div>
-        <p class="gallery-count" id="gallery-count" aria-live="polite">Показаны все 3 постера</p>
+        <h2 id="works-title">Постеры</h2>
+        <p>На стене рисунок выглядит иначе. Откройте постер и примерьте его в комнате.</p>
+        <div class="filters" hidden role="group" aria-label="Фильтр постеров"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="shape" aria-pressed="false">Форма</button><button type="button" data-filter="type" aria-pressed="false">Буквы</button><button type="button" data-filter="route" aria-pressed="false">В пути</button></div>
+        <p class="gallery-count" id="gallery-count" aria-live="polite">В каталоге 6 постеров</p>
       </div>
       <div class="poster-grid">
         <article class="poster-card" data-category="shape" data-tone="blue" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Красный диск уходит за арку. Белые полосы внизу — отражение на воде."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h3>После дождя</h3><p>A3 · два цвета · 1 400 ₽</p></div></article>
         <article class="poster-card" data-category="type" data-tone="red" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Красные буквы сдвинуты относительно синих. Там, где краски совпали, получилась тёмная полоса."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h3>Здесь и сейчас</h3><p>A3 · два цвета · 1 600 ₽</p></div></article>
-        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два листа напечатаны разными красками. Тёмная зелень в середине — место, где они наложились."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="44" y="507" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h3>Сад внутри</h3><p>A3 · два цвета · 1 800 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два листа напечатаны разными красками. Тёмная зелень в середине — место, где они наложились."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="135" y="504" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h3>Сад внутри</h3><p>A3 · два цвета · 1 800 ₽</p></div></article>
+
+        <article class="poster-card" data-category="route" data-tone="red" data-title="Снег в июле" data-spec="A3 · два цвета · 1 700 ₽" data-description="Чем ближе к вершине, тем больше видно самой бумаги. Снег здесь не закрашен.">
+          <button class="poster-preview" type="button" disabled aria-label="Открыть постер «Снег в июле»">
+            <svg viewBox="0 0 420 550" role="img" aria-label="Оранжевое небо над снежным пиком и тёмные ели у подножия" font-family="Golos, sans-serif">
+              <rect width="420" height="550" fill="#ffefc9"/>
+              <path d="M22 22H398V467H22Z" fill="#ff6435"/>
+              <g fill="#ffefc9">
+                <circle cx="275" cy="170" r="95"/>
+                <path d="M22 221L71 164 93 178 148 119 188 148 227 89 254 166 294 200 330 187 398 259V467H22Z"/>
+              </g>
+              <g fill="#123653">
+                <path d="M22 232L71 164 53 219 93 178 148 119 119 196 152 165 101 271 154 218 122 267 180 190 190 206 205 144 227 89 232 158 218 151 213 211 229 183 261 272 254 224 279 252 330 187 321 239 347 222 398 259V416H22Z"/>
+                <path fill="#ffefc9" d="M22 301L64 241 58 260 111 221 98 246 167 156 144 209 168 189 89 292 122 266 110 301 162 248 145 300 201 213 187 270 206 233 190 302 239 267 259 311 308 233 293 294 340 248 329 290 357 270 398 312V456H22Z"/>
+                <path d="M22 278Q114 359 168 352T262 330L398 260V467H22Z" opacity=".53"/>
+                <path d="M22 305Q97 340 184 387T398 421V467H22Z"/>
+                <path d="M22 460L139 422 262 358 307 357 398 298V467H22Z"/>
+                <path d="M22 265h37l-37 18M359 235l39 39v-7M93 191l-20 47 30-45M160 163l28-15-17 26M239 157l15 9 10 38Z"/>
+                <path transform="translate(40 382) scale(0.9)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(70 383) scale(1.4)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(108 380) scale(0.87)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(133 382) scale(0.54)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(171 409) scale(0.85)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(196 409) scale(0.38)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(221 395) scale(0.43)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(246 393) scale(0.84)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(279 391) scale(1.2)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(305 373) scale(0.54)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(326 351) scale(0.73)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(356 352) scale(1.15)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/><path transform="translate(385 348) scale(0.72)" d="M0 -90L-10 -52 -6 -54 -14 -31 -8 -34 -19 -9 -2 -12V0H2V-12L18 -8 10 -36 14 -31 6 -55 10 -51Z"/>
+                <text x="20" y="522" font-size="54" letter-spacing="-2.5" font-weight="895">СНЕГ В ИЮЛЕ</text>
+              </g>
+              <path d="M37 68q18 -8 25 6q6 -15 20 -15M78 104q8 -4 17 2q2 -9 14 -12" fill="none" stroke="#123653" stroke-width="4"/>
+            </svg>
+          </button>
+          <div class="poster-info"><h3>Снег в июле</h3><p>A3 · два цвета · 1 700 ₽</p></div>
+        </article>
+        <article class="poster-card" data-category="route" data-tone="blue" data-title="До конечной" data-spec="A3 · два цвета · 1 500 ₽" data-description="Трамвай уже скрылся за углом. Провода гудят, а кот всё смотрит на птицу.">
+          <button class="poster-preview" type="button" disabled aria-label="Открыть постер «До конечной»">
+            <svg viewBox="0 0 420 550" role="img" aria-label="Чёрный кот на фоне городских крыш, проводов и розовой луны" font-family="Golos, sans-serif">
+              <rect width="420" height="550" fill="#ffe4cf"/>
+              <circle cx="227" cy="257" r="167" fill="#ff4481"/>
+              <g fill="#26263f">
+                <text x="23" y="58" font-weight="820" letter-spacing="-1.7" font-size="43">ДО КОНЕЧНОЙ</text>
+                <path d="M0 64Q229 255 420 104M0 138Q148 66 420 209M0 68L420 253M0 212L420 79" fill="none" stroke="#26263f" stroke-width="3"/>
+                <path d="M54 477V94H65V477ZM11 103H107V110H11ZM17 84L110 124V129L17 89Z"/>
+                <path d="M342 113q10 -20 20 -13l5 4 9 2 -9 3q-2 14 -20 16l-20 8 11 -12 -15 -3Z"/><path d="M0 417V241L38 208 101 250V390H120V327L176 276 220 310V404L283 339 315 370V289L370 247 416 279V444Z" opacity=".35"/>
+                <path d="M0 335L65 288 134 342V501L307 449V371L332 357V314H353V340L388 314 420 339V550H0Z"/>
+                <path d="M0 414L420 441V462L0 437Z"/>
+                <path d="M150 428Q140 390 176 351Q204 321 193 270Q173 261 176 228L170 187 205 212Q224 201 246 212L282 187 275 236Q271 263 252 270Q241 294 261 332Q284 375 270 439Z"/>
+                <path d="M185 415C82 450 196 535 228 474S323 459 297 504" fill="none" stroke="#26263f" stroke-linecap="round" stroke-width="18"/>
+                <path d="M184 251L126 241M181 257L128 261M267 249L322 226M268 255L325 251" stroke="#26263f" stroke-width="3"/>
+              </g>
+              <g fill="#ff4481">
+                <path d="M15 352h16v33H15ZM49 352h16v33H49ZM83 352h16v33H83ZM83 459h16v32H83ZM355 368h16v33h-16ZM385 368h16v33h-16ZM355 475h16v33h-16Z"/>
+              </g>
+              <path d="M187 235q19 -7 28 9q-21 7 -28 -9M262 235q-19 -7 -28 9q21 7 28 -9" fill="#ffe4cf"/>
+              <path d="M204 231v16M248 231v16" stroke="#26263f" stroke-width="5"/>
+            </svg>
+          </button>
+          <div class="poster-info"><h3>До конечной</h3><p>A3 · два цвета · 1 500 ₽</p></div>
+        </article>
+        <article class="poster-card" data-category="route" data-tone="green" data-title="Девятый причал" data-spec="A3 · два цвета · 1 900 ₽" data-description="Два треугольника, мачта и полоска борта. Если смотреть издалека, лодка идёт прямо на нас.">
+          <button class="poster-preview" type="button" disabled aria-label="Открыть постер «Девятый причал»">
+            <svg viewBox="0 0 420 550" role="img" aria-label="Морская афиша с белой яхтой под парусами и жёлтым солнцем" font-family="Golos, sans-serif">
+              <rect width="420" height="550" fill="#fff5db"/>
+              <g fill="#00685c">
+                <path d="M0 0H420V365H0Z"/>
+                <path d="M0 365H420V550H0Z" opacity=".2"/>
+                <path d="M0 365Q255 344 420 359V550H0Z"/>
+                <text x="20" y="57" font-size="45" letter-spacing="-2" font-weight="780" fill="#fff5db">Девятый причал</text>
+              </g>
+              <circle cx="167" cy="225" r="127" fill="#ffc716"/>
+              <path d="M0 81H420M0 69H420M0 358H420M0 365H420" stroke="#fff5db" stroke-width="2"/>
+              <path d="M217 106Q167 247 57 353Q166 334 217 353ZM228 154Q283 243 383 358Q327 330 228 350ZM54 377H380L333 414H109Z" fill="#fff5db"/>
+              <path d="M218 103L122 339 140 332ZM206 168L97 339 108 335ZM252 228L292 302 257 288Z" fill="#00685c" opacity=".32"/>
+              <path d="M222 91V380" stroke="#fff5db" stroke-width="4"/>
+              <path d="M219 91L149 106 219 119Z" fill="#ffc716"/>
+              <path d="M0 419L420 406M0 459L420 416M0 497L420 424M19 550L420 431M178 550L420 441M264 550L420 449M320 550L420 463M359 550L420 479M398 550L420 503" stroke="#ffc716" stroke-width="7"/>
+              <path d="M202 394H289M78 431H177M208 438H283M136 455H231M108 487H196M222 478H294M87 516H156" stroke="#fff5db" stroke-width="4"/>
+            </svg>
+          </button>
+          <div class="poster-info"><h3>Девятый причал</h3><p>A3 · два цвета · 1 900 ₽</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="edition" class="edition" aria-labelledby="run-title" hidden>
+      <div class="wrap edition-grid">
+        <div class="edition-title">
+          <h2 tabindex="-1" id="run-title">Сколько стоит тираж?</h2>
+          <p>Первые листы обходятся дороже. На каждую краску нужен отдельный трафарет, зато его хватит на весь тираж.</p>
+        </div>
+        <div class="stack" aria-hidden="true"><div class="leaves"></div></div>
+        <div class="estimate">
+          <label for="subject">Рисунок</label>
+          <select id="subject"></select>
+          <label for="format">Бумага</label>
+          <select id="format">
+            <option value="38">А3, 160 г/м²</option>
+            <option value="53">А3, 220 г/м²</option>
+            <option value="20">А4, 160 г/м²</option>
+            <option value="28">А4, 220 г/м²</option>
+          </select>
+          <div class="quantity">
+            <label for="copies">Тираж</label>
+            <output for="copies" id="sheets"></output>
+          </div>
+          <input type="range" id="copies" min="10" max="200" value="50" step="10">
+          <div class="totals" aria-live="polite">
+            <strong id="total"></strong>
+            <span id="per-copy"></span>
+          </div>
+          <p id="sum-parts"></p>
+          <p>Здесь считаем только печать. В цену постера в каталоге входит и гонорар художника.</p>
+        </div>
       </div>
     </section>
     <section class="method wrap" id="process" aria-labelledby="process-title">
-      <h2 id="process-title">Как печатают в два цвета</h2>
+      <h2 id="process-title">От рисунка до оттиска</h2>
       <div class="method-grid">
-        <article><h3>Разделяют рисунок</h3><p>Для каждой краски готовят отдельный слой.</p></article>
-        <article><h3>Печатают слоями</h3><p>Лист проходит через машину дважды. На пересечении красок получается третий оттенок.</p></article>
-        <article><h3>Сравнивают оттиски</h3><p>Небольшое смещение слоёв оставляет цветную кромку. Она видна на постерах в каталоге.</p></article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 310 144">
+            <g fill="#fff3d8" stroke="#2256bf"><path d="M22 20H145V120H22Z"/><path d="M164 20H287V120H164Z"/></g>
+            <path d="M32 80Q59 44 82 75T135 71M32 96Q59 60 82 91T135 87" stroke="#2256bf" stroke-width="9" fill="none"/>
+            <circle cx="225" cy="70" r="36" fill="#ff503c"/>
+          </svg>
+          <h3>Два трафарета</h3><p>Разбираем «Прилив» на слои. Волны и чаек оставляем на одном, солнце на другом. Для каждого ризограф прожигает в тонкой плёнке крошечные отверстия.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 310 144">
+            <path d="M12 102H297M28 105V71H282V105" fill="#fff3d8" stroke="#2256bf"/>
+            <circle cx="100" cy="60" r="42" fill="#2256bf"/><circle cx="211" cy="60" r="42" fill="#ff503c"/>
+            <path d="M67 60a33 33 0 0 1 57 -23M178 60a33 33 0 0 1 57 -23" stroke="#fff3d8" stroke-width="4" fill="none"/>
+            <path d="M65 120H254L246 112M254 120L246 128" fill="none" stroke="#302521" stroke-width="2"/>
+          </svg>
+          <h3>Два прогона</h3><p>Барабан вращается и продавливает краску сквозь плёнку. Сначала печатаем море. Даём листам подсохнуть и снова кладём их в лоток.</p>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 310 144">
+            <path d="M83 11H226V129H83Z" fill="#fff3d8" stroke="#2256bf"/>
+            <path d="M93 80Q119 44 150 75T216 71M93 96Q119 60 150 91T216 87" stroke="#2256bf" stroke-width="9" fill="none"/>
+            <circle cx="167" cy="60" r="35" fill="#ff503c" style="mix-blend-mode:multiply"/>
+            <path d="M233 11H250V31M83 135H65V115" fill="none" stroke="#302521" stroke-width="2"/>
+          </svg>
+          <h3>Третий цвет</h3><p>Красное солнце заходит за синие волны. Краски полупрозрачные, поэтому на воде появляется фиолетовая тень. На каждом листе она чуть разная.</p>
+          <a href="#method">Вернуться к пробе ↑</a>
+        </article>
       </div>
     </section>
   </main>
@@ -344,6 +530,7 @@
         <p id="dialog-description"></p>
         <p class="dialog-spec" id="dialog-spec"></p>
         <button type="button" class="room-toggle" aria-pressed="false" aria-controls="dialog-art">Примерить на стену</button>
+        <button type="button" class="pick-poster">Посчитать тираж ↓</button>
       </div>
     </div>
   </dialog>
@@ -355,6 +542,38 @@
       const board = document.querySelector('.ink-board');
       const sheet = board.querySelector('.ink-sheet');
       const blue = document.querySelector('#ink-blue');
+      const lab = document.querySelector('.ink-lab');
+      const reprint = lab.querySelector('.reprint');
+      const palettes = lab.querySelectorAll('[data-pair]');
+      const pairs = [
+        ['Синяя', 'Красная', '#e8d8bc'],
+        ['Зелёная', 'Жёлтая', '#b9d6c7'],
+        ['Лиловая', 'Розовая', '#e2c6e2']
+      ];
+      const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+      function roll() {
+        if (quiet.matches || !sheet.animate) return;
+        const layers = [...sheet.querySelectorAll('.ink-layer')];
+        layers.forEach((layer, i) => {
+          layer.getAnimations().filter(anim => anim.id === 'roll').forEach(anim => anim.cancel());
+          if (!(i ? red : blue).checked) return;
+          layer.animate([{ clipPath: 'inset(0 0 100%)' }, { clipPath: 'inset(0)' }],
+            { id: 'roll', duration: 550, delay: i && blue.checked ? 340 : 0, easing: 'ease-out', fill: 'backwards' });
+        });
+      }
+      reprint.addEventListener('click', roll);
+      palettes.forEach(item => item.addEventListener('click', () => {
+        palettes.forEach(el => el.setAttribute('aria-pressed', String(el === item)));
+        const [waves, sun, table] = pairs[item.dataset.pair];
+        for (const key of ['--a', '--b']) lab.style.setProperty(key, item.style.getPropertyValue(key));
+        lab.style.setProperty('--table', table);
+        blue.nextElementSibling.textContent = waves + ' краска';
+        red.nextElementSibling.textContent = sun + ' краска';
+        if (!blue.checked && !red.checked) red.checked = blue.checked = true;
+        alignInk();
+        roll();
+      }));
+      lab.querySelector('.palettes').hidden = false;
       function alignInk() {
         const amount = offset.valueAsNumber;
         sheet.style.setProperty('--offset', amount * 1.9 + '%');
@@ -363,7 +582,8 @@
         offset.setAttribute('aria-valuetext', label);
         offset.disabled = !red.checked;
         sheet.classList.toggle('draggable', red.checked);
-        const layers = [blue.checked && 'синие волны', red.checked && 'красное солнце'].filter(Boolean);
+        reprint.disabled = !red.checked && !blue.checked;
+        const layers = [blue.checked && 'волны (' + blue.nextElementSibling.textContent + ')', red.checked && 'солнце (' + red.nextElementSibling.textContent + ')'].filter(Boolean);
         board.setAttribute('aria-label', layers.length ? 'Пробный оттиск, ' + layers.join(' и ') : 'Чистая бумага');
       }
       offset.addEventListener('input', alignInk);
@@ -391,6 +611,52 @@
       const filters = [...document.querySelectorAll('[data-filter]')];
       const cards = [...document.querySelectorAll('.poster-card')];
       const count = document.getElementById('gallery-count');
+      const edition = document.querySelector('#edition');
+      const subject = edition.querySelector('#subject');
+      const format = edition.querySelector('#format');
+      const copies = edition.querySelector('#copies');
+      const stack = edition.querySelector('.leaves');
+      cards.forEach((card, index) => subject.add(new Option(card.dataset.title, index)));
+      subject.value = '3';
+      function updateEstimate() {
+        const amount = copies.valueAsNumber;
+        const sheets = amount * Number(format.value);
+        const total = 1200 + sheets;
+        const price = num => num.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽';
+        stack.style.setProperty('--depth', (7 + amount / 22) + 'px');
+        stack.style.setProperty('--scale', format.selectedIndex < 2 ? '1' : '.71');
+        edition.querySelector('#sheets').value = amount + ' шт.';
+        edition.querySelector('#total').textContent = price(total);
+        edition.querySelector('#per-copy').textContent = price(total / amount) + ' за лист';
+        edition.querySelector('#sum-parts').textContent = 'Два трафарета — ' + price(1200) + ', бумага и печать — ' + price(sheets) + '.';
+      }
+      function displayEdition() {
+        const print = cards[subject.value].querySelector('.poster-preview').firstElementChild.cloneNode(true);
+        stack.replaceChildren(print);
+        if (!quiet.matches && print.animate) print.animate([{transform:'translate(2%, -4%) rotate(5deg)'},{ transform:'none' }], {duration:350, easing:'ease-out'});
+        updateEstimate();
+      }
+      subject.addEventListener('change', displayEdition);
+      copies.addEventListener('input', updateEstimate);
+      format.addEventListener('change', updateEstimate);
+      edition.hidden = document.querySelector('.to-edition').hidden = false;
+      displayEdition();
+      if ('IntersectionObserver' in window) {
+        let seenPrint = false;
+        const observe = new IntersectionObserver(entries => {
+          if (quiet.matches) return;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const node = entry.target;
+            if (node === sheet) {
+              if (seenPrint) roll();
+              seenPrint = true;
+            }
+            else if (node.animate) node.animate([{transform:'translateY(12px)',opacity:.78}, {transform:'none',opacity:1}], {duration:460,easing:'ease-out'});
+          }
+        }, { threshold: .12 });
+        [sheet, ...cards, ...document.querySelectorAll('.method-grid svg')].forEach(node => observe.observe(node));
+      }
       const dialog = document.getElementById('poster-dialog');
       const art = document.getElementById('dialog-art');
       const title = document.getElementById('dialog-title');
@@ -442,7 +708,7 @@
         filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         cards.forEach(card => card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter);
         const n = visibleCards().length;
-        count.textContent = n === 1 ? 'Показан 1 постер' : `Показаны ${n} постера`;
+        count.textContent = n === 1 ? 'Показан 1 постер' : `Показаны ${n} ${n > 4 ? 'постеров' : 'постера'}`;
       }));
       cards.forEach(card => {
         const button = card.querySelector('.poster-preview');
@@ -463,6 +729,14 @@
           event.preventDefault();
           showPoster(active + (event.key === 'ArrowLeft' ? -1 : 1));
         }
+      });
+      dialog.querySelector('.pick-poster').addEventListener('click', () => {
+        subject.value = String(cards.indexOf(visibleCards()[active]));
+        displayEdition();
+        opener = null;
+        dialog.close();
+        edition.querySelector('h2').focus({preventScroll:true});
+        edition.scrollIntoView();
       });
       close.addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });

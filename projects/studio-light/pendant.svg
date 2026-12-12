@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" fill="white">
+  <!-- The visible inner rim and the reflected edge of the brass shade. -->
+  <defs>
+    <radialGradient id="rim">
+      <stop stop-color="white"/>
+      <stop offset=".46" stop-color="white" stop-opacity=".85"/>
+      <stop offset=".86" stop-color="white" stop-opacity=".45"/>
+      <stop offset="1" stop-color="white" stop-opacity=".16"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="white" stop-opacity=".6"/>
+      <stop offset=".35" stop-color="white" stop-opacity=".14"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="782" cy="373" rx="184" ry="14.8" fill="url(#rim)"/>
+  <path d="M600 372C638 355 899 352 961 370C877 355 665 358 600 372"/>
+  <ellipse cx="780" cy="376" rx="240" ry="65" fill="url(#flare)"/>
+</svg>

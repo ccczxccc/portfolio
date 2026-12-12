@@ -134,3 +134,58 @@ shareKit.hidden = false;
 const printKit = document.querySelector('#print-kit');
 printKit.addEventListener('click', () => window.print());
 printKit.hidden = false;
+
+// Угол поля зрения меняется пропорционально фокусному расстоянию.
+// Масштабируем векторную сцену, чтобы на длинном фокусе не терять детали.
+const optics = document.querySelector('#lens-select');
+const scene = document.querySelector('.take');
+const exposure = document.querySelector('#exposure');
+const play = document.querySelector('.roll');
+const tram = scene.querySelector('.tram');
+const notes = {
+  24: 'На 24 мм в кадре весь мост, провода и опоры по краям. Подойдёт для первого общего плана.',
+  35: 'На 35 мм фонари обрамляют трамвай. Ещё видно дома на берегу и отражения в воде.',
+  50: 'На 50 мм трамвай занимает больше половины кадра. Фонари по краям уже не мешают.',
+  85: 'На 85 мм в кадре почти одни вагоны. Уже можно разглядеть пассажиров у окон.',
+};
+function frame() {
+  const lens = optics.querySelector(':checked').value;
+  document.querySelector('#lens-note').textContent = notes[lens];
+  document.querySelector('.meter').textContent = lens + ' мм';
+  scene.style.transform = 'scale(' + lens / 24 + ')';
+}
+function expose() {
+  const value = Number(exposure.value);
+  const label = (value > 0 ? '+' : '') + value.toLocaleString('ru-RU') + ' EV';
+  document.querySelector('#ev-value').textContent = label;
+  exposure.setAttribute('aria-valuetext', label);
+  scene.style.filter = 'brightness(' + 2 ** (value / 2.2) + ')';
+}
+function motion() {
+  if (reduceMotion.matches) tram.getAnimations().forEach(animation => animation.cancel());
+  play.hidden = reduceMotion.matches;
+}
+play.addEventListener('click', () => {
+  tram.getAnimations().forEach(animation => animation.cancel());
+  tram.animate([
+    {transform: 'translateX(0px)'},
+    {transform: 'translateX(680px)', offset: .53},
+    {transform: 'translateX(-610px)', offset: .53},
+    {transform: 'translateX(0px)'},
+  ], {duration: 4200, easing: 'linear'});
+});
+optics.disabled = false;
+exposure.disabled = false;
+optics.addEventListener('change', frame);
+exposure.addEventListener('input', expose);
+reduceMotion.addEventListener('change', motion);
+frame();
+expose();
+motion();
+
+if ('IntersectionObserver' in window) {
+  const replay = new IntersectionObserver(([entry]) => {
+    entry.target.classList.toggle('replay', entry.isIntersecting);
+  });
+  replay.observe(document.querySelector('.hero'));
+}

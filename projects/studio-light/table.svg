@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024">
+  <!-- Light reaching the plaster, the back rest, the plane of the table and the open pages. -->
+  <defs>
+    <radialGradient id="wash">
+      <stop stop-color="white"/>
+      <stop offset=".4" stop-color="white" stop-opacity=".7"/>
+      <stop offset=".8" stop-color="white" stop-opacity=".13"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="falloff" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <clipPath id="wall"><path d="M140 374H1512V694H140Z"/></clipPath>
+    <clipPath id="top">
+      <path clip-rule="evenodd" d="M170 782H970Q979 820 1035 821Q1142 827 1112 805L1078 782H1410L1466 846Q1370 872 1148 864L1140 880Q772 887 416 875L188 859ZM577 793L533 831H738L924 831L894 794Q833 790 741 789L674 782Z"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#falloff)">
+  <ellipse cx="782" cy="758" rx="610" ry="377" fill="url(#wash)" opacity=".29" clip-path="url(#wall)"/>
+  <ellipse cx="778" cy="736" rx="533" ry="89" fill="url(#wash)" opacity=".13"/>
+  <ellipse cx="788" cy="803" rx="701" ry="119" fill="url(#wash)" opacity=".35" clip-path="url(#top)"/>
+  <path fill="#fff" opacity=".62" d="M550 819L577 793C625 791 699 756 736 788L725 816C693 779 605 818 550 819M726 817C757 740 817 800 897 795L904 824Q759 803 726 817"/>
+  <path fill="#fff" opacity=".22" d="M536 829L560 820Q680 804 719 817Q668 807 536 829M738 818Q761 805 915 829L914 832Q809 820 738 818M966 772Q967 814 1021 819Q972 806 966 772"/>
+  <ellipse fill="white" cx="1022" cy="772" rx="55" ry="6" opacity=".29"/>
+  </g>
+</svg>

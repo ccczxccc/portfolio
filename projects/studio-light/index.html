@@ -164,7 +164,7 @@
     .scene-visual {
       position: relative;
       isolation: isolate;
-      aspect-ratio: 2.32;
+      aspect-ratio: 2.16;
       overflow: hidden;
       border-radius: 8px;
       background: #312820;
@@ -174,7 +174,7 @@
     .scene-visual:focus-visible { outline-color: #eacead; outline-offset: -5px; }
     .room {
       position: absolute;
-      top: 46%;
+      top: 44%;
       left: 50%;
       width: 100%;
       aspect-ratio: 3 / 2;
@@ -188,36 +188,35 @@
       opacity: 0;
       transition: opacity .46s cubic-bezier(.2, .65, .3, 1);
     }
-    .room { --lamp: 255 201 138; isolation: isolate; }
-    .room-photo { filter: brightness(.81); transition: filter .5s ease; }
+    /* Every mask uses the native 1536 × 1024 photograph as its coordinate system.
+       Changing the frame crops the entire group, including the comparison view. */
+    .room { --lamp: 255 198 139; isolation: isolate; }
+    .room-photo { filter: brightness(.63) saturate(.86); transition: filter .65s ease; }
     .room::before {
       content: ""; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(101deg, #fffbe5a6, #fdebc52e 55%, transparent 90%);
-      mix-blend-mode: screen; opacity: 0; transition: opacity .5s ease;
+      background: linear-gradient(104deg,#fff3d47a,transparent 62%),
+        linear-gradient(128deg,transparent 27%,#fff5cd24 29% 42%,transparent 44% 46%,#fff2d61c 48% 62%,transparent 65%);
+      mix-blend-mode: screen; opacity: 0; transition: opacity .65s ease;
     }
-    .room[data-time="day"] .room-photo { filter: brightness(1.38) saturate(.72); }
+    .room[data-time="day"] .room-photo { filter: brightness(1.37) saturate(.76); }
     .room[data-time="day"]::before { opacity: 1; }
-    .reading-light {
-      mix-blend-mode: screen;
-      background:
-        radial-gradient(ellipse 15% 2.4% at 51% 37.2%, rgb(var(--lamp) / .97), transparent 84%),
-        radial-gradient(ellipse 26% 9% at 49% 79%, rgb(var(--lamp) / .59), transparent 94%),
-        radial-gradient(ellipse 33% 48% at 50% 76%, rgb(var(--lamp) / .47), transparent 93%);
+    .reading-light,.dinner-light,.evening-light {
+      mix-blend-mode:screen; color:rgb(var(--lamp)); transition:opacity .55s ease,color .35s ease;
     }
-    .dinner-light {
-      mix-blend-mode: screen;
-      background:
-        radial-gradient(ellipse 16% 2.5% at 51% 37.2%, rgb(var(--lamp) / .97), transparent 86%),
-        radial-gradient(ellipse 56% 48% at 54% 76%, rgb(var(--lamp) / .71), transparent 91%),
-        radial-gradient(ellipse 34% 42% at 77% 55%, rgb(var(--lamp) / .2), transparent 80%);
+    .room-light::before,.room-light::after {
+      content:""; position:absolute; inset:0; background:currentColor;
+      -webkit-mask:var(--map) center/100% 100% no-repeat;
+      mask:var(--map) center/100% 100% no-repeat;
     }
-    .evening-shadow { background: linear-gradient(135deg, #1612184d, transparent); }
-    .evening-light {
-      mix-blend-mode: screen;
-      background:
-        radial-gradient(ellipse 12% 2.8% at 78.1% 49.75%, rgb(var(--lamp) / .93), transparent 91%),
-        radial-gradient(ellipse 26% 40% at 77% 57%, rgb(var(--lamp) / .78), transparent 87%);
+    .reading-light::before,.dinner-light::before {
+      --map:url(pendant.svg);
+      background:radial-gradient(ellipse 10% 3.2% at 50.9% 36.2%,#fffdf2 5%,currentColor 92%);
     }
+    .reading-light::after,.dinner-light::after { --map:url(table.svg); }
+    .reading-light::after { background:radial-gradient(ellipse 30% 34% at 48% 79%,currentColor 15%,transparent); }
+    .evening-shadow { background:linear-gradient(120deg,#12162952,transparent); mix-blend-mode:multiply; }
+    .evening-shadow::before,.evening-shadow::after,.evening-light::before { content:none; }
+    .evening-light::after { --map:url(wall.svg); }
     .scene-visual[data-mode="reading"] > .room > .reading-light,
     .scene-visual[data-mode="dinner"] > .room > .dinner-light,
     .scene-visual[data-mode="evening"] > .room > :is(.evening-shadow, .evening-light) { opacity: var(--light-level, 1); }
@@ -453,7 +452,7 @@
           <button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-dinner" data-mode="dinner" tabindex="-1">Ужин</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-evening" data-mode="evening" tabindex="-1">Отдых</button>
         </div>
-        <p class="scene-desc" id="scene-description" aria-live="polite">Подвес освещает книгу. Страницы светлее столешницы.</p>
+        <p class="scene-desc" id="scene-description" aria-live="polite">Для чтения направьте свет на страницы.</p>
       </div>
       <div class="scene-visual" id="scene-visual" data-mode="reading" aria-describedby="scene-description">
         <div class="room">
@@ -543,15 +542,15 @@
     (() => {
       const copy = {
         reading: {
-          text: 'Подвес освещает книгу. Страницы светлее столешницы.',
+          text: 'Для чтения направьте свет на страницы.',
           label: 'Чтение'
         },
         dinner: {
-          text: 'Подвес даёт тёплый свет над столом. Стены остаются в полутени.',
+          text: 'Подвес даёт тёплый свет по всей длине стола.',
           label: 'Ужин'
         },
         evening: {
-          text: 'Подвес выключен. Остаётся мягкая подсветка вдоль стены.',
+          text: 'Работает только бра. Можно приглушить свет ещё сильнее.',
           label: 'Отдых'
         }
       };
@@ -579,7 +578,7 @@
 
       // Interpolate the colour of the lamp layers only. Daylight keeps its own tone.
       function lampColor(k) {
-        const warm = [255, 133, 38], white = [255, 229, 193], cool = [176, 217, 255];
+        const warm = [255, 134, 31], white = [255, 226, 195], cool = [176, 217, 255];
         const [from, to, mix] = k <= 4000 ? [warm, white, (k - 2200)/1800] : [white, cool, (k - 4000)/2500];
         return from.map((v, i) => Math.round(v + (to[i] - v) * mix)).join(' ');
       }

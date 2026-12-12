@@ -61,6 +61,7 @@
     e.preventDefault();
     dialog.append(form);
     dialog.showModal();
+    sizeSheet();
     dialog.scrollTop=0;
     document.documentElement.classList.add('writing');
   });
@@ -70,7 +71,36 @@
     const rect=dialog.getBoundingClientRect();
     if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom) dialog.close();
   });
+  function sizeSheet() {
+    const viewport = window.visualViewport;
+    if (!viewport || !dialog.open || viewport.scale > 1) return;
+    const bottom = Math.max(0,innerHeight-viewport.height-viewport.offsetTop);
+    dialog.style.setProperty('--keyboard',bottom+'px');
+    dialog.style.setProperty('--sheet-height',Math.floor(viewport.height*.94)+'px');
+  }
+  for(const name of ['scroll','resize']) window.visualViewport?.addEventListener(name,sizeSheet);
+  const handle=dialog.querySelector('.dialog-top');
+  let drag;
+  handle.addEventListener('pointerdown', e=>{
+    if (e.target.closest('button') || innerWidth>540 || !e.isPrimary || e.button!==0) return;
+    drag=e.clientY;
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', e=>{
+    if (drag===undefined || !e.isPrimary) return;
+    dialog.style.translate='0 '+Math.max(0,e.clientY-drag)+'px';
+  });
+  function drop(e) {
+    if (drag===undefined || !e.isPrimary) return;
+    if (e.type==='pointerup' && e.clientY-drag>70) dialog.close();
+    dialog.style.removeProperty('translate');
+    drag=undefined;
+  }
+  handle.addEventListener('pointerup',drop);
+  handle.addEventListener('pointercancel',drop);
   dialog.onclose=()=>{
+    drag=undefined;
+    dialog.style.removeProperty('translate');
     document.getElementById('form-place').append(form);
     document.documentElement.classList.remove('writing');
     updatePanel();
@@ -99,11 +129,27 @@
   copy(document.getElementById('copy-handle'),()=>'@levvxff',document.querySelector('.handle strong'));
   const hero=document.querySelector('.hero');
   const contact=document.getElementById('contact');
+  const header=document.querySelector('.site-header');
+  const links=[...document.querySelectorAll('.quick a,.header-inner nav a')];
+  const targets=[...new Set(links.map(a=>document.querySelector(a.hash)))].sort((a,b)=>
+    a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  function measureHeader() {
+    document.documentElement.style.setProperty('--header-size',header.offsetHeight+'px');
+  }
+  measureHeader();
+  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
   let scheduled=false;
   function updatePanel() {
     scheduled=false;
-    panel.hidden=dialog.open || hero.getBoundingClientRect().bottom>90 ||
-      contact.getBoundingClientRect().top<innerHeight || document.activeElement.matches('textarea,select,input');
+    const start=header.offsetHeight;
+    const active=targets.filter(t=>t.getBoundingClientRect().top<=start+80).pop();
+    panel.hidden=dialog.open || hero.getBoundingClientRect().bottom>start+80 ||
+      contact.getBoundingClientRect().top<innerHeight || document.activeElement.matches('textarea,select,input[type="text"]');
+    for(const a of links) {
+      if(a.hash==='#'+active?.id) {
+        if(!a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
+      } else a.removeAttribute('aria-current');
+    }
   }
   function schedule() {
     if (!scheduled) requestAnimationFrame(updatePanel);

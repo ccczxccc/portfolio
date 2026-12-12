@@ -373,7 +373,7 @@
         position: absolute; content: ""; pointer-events: none; z-index: 1;
         inset: 0; opacity: 0;
         background: linear-gradient(115deg, transparent 37%, #a7e8f610 47%, #fff8 49%, #c4eeef28 50%, transparent 55%);
-        animation: bodywork-reflection 1.65s .2s ease-out;
+
       }
       @keyframes bodywork-reflection {
         0% { transform: translateX(-58%); opacity: 0; }
@@ -490,6 +490,239 @@
       background-size: 6px 6px; background-repeat: no-repeat;
       background-position: right 19px center, right 13px center;
     }
+
+    /* Холодное утро, тёплая лампа осмотра */
+    :root {
+      --paper: #e7eded;
+      --ink: #12282c;
+      --accent: #006761;
+      --accent-hover: #004743;
+      --checked: #d3f0e9;
+      --ice: #a3f7de;
+    }
+    body { background: linear-gradient(172deg, #fcfdfc, #e1ecec 35%, var(--paper) 78%, #fafaf4); }
+    .demo-bar { background-color: #15292e; color: #e3efee; border-bottom: 0; }
+    .demo-return:hover, .demo-return:focus-visible { color: var(--ice); outline-color: var(--ice); }
+    .brand { display: inline-flex; gap: .35em; font-weight: 850; letter-spacing: -.075em; font-style: italic; }
+    .brand svg { color: var(--accent); width: 1.25em; }
+    .site-header { border: 0; padding-block: 14px; flex-wrap: wrap; }
+    .nav { flex-wrap: wrap; row-gap: 0; }
+    .nav a { font-weight: 550; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .hero { padding-top: 0; }
+    .hero-intro, .hero-car, .hero-photo { border-radius: 0; }
+    .hero-car { background-color: #111b22; }
+    .hero-copy h1 { font-weight: 730; line-height: .98; letter-spacing: -.065em; }
+    .hero-copy h1 span { color: var(--accent); }
+    .hero-copy .intro { max-width: 35ch; text-wrap: pretty; }
+    .inspection-point { border-color: #c1e9ee9c; background-color: #11252cdb; border-radius: 40px; padding: 6px 15px; font-weight: 540; }
+    .inspection-point::before { background: var(--ice); }
+    .inspection-point::after { border-color: #a3f7de; }
+    .inspection-head h2 { font-size: clamp(1.65rem, 3.2vw, 2.45rem); line-height: 1.05; letter-spacing: -.055em; }
+    .inspection { border: 0; border-top: 3px solid var(--accent); border-radius: 0; }
+    .inspection-head { padding-block: 1.45rem; }
+    .inspection .button { border-radius: 2px; min-height: 52px; }
+    .inspection-head p { font-size: 1rem; }
+    .zone-list label, .requirements .choices, .car-details input, .car-details select { border-radius: 2px; }
+    .diagram {
+      border-radius: 0;
+      background-image: linear-gradient(#99b8b811 1px, transparent 1px), linear-gradient(90deg, #99b8b811 1px, transparent 1px), linear-gradient(110deg, #192e39, #1a4851);
+      background-size: 24px 24px, 24px 24px, cover;
+    }
+    .form-fallback a { display: inline-flex; align-items: center; min-height: 44px; }
+    @container car-hero (min-width: 42.75rem) {
+      .hero-intro { min-height: clamp(390px, 38vw, 510px); }
+      .hero-copy h1 span { color: var(--ice); }
+      .hero-car::after { background: linear-gradient(90deg, #0d1d24 0%, #0c2025f0 22%, #0c20259c 43%, transparent 62%); }
+      .hero-photo { object-position: center 41%; }
+    }
+    @container car-hero (max-width: 42.74rem) {
+      .hero-intro { gap: 20px; }
+      .hero-copy { margin-top: 12px; }
+      .hero-copy h1 { font-size: clamp(2.4rem, 10.5vw, 4rem); max-width: 14ch; text-wrap: pretty; }
+      .hero-photo { aspect-ratio: 1.5; object-position: 70% 50%; }
+      .inspection-point { padding: 5px 10px; }
+    }
+    @container car-hero (max-width: 17rem) {
+      .hero-copy h1 { font-size: min(2.1rem, 13vw); }
+      .inspection-point[data-need="protect"] { --x: 61%; }
+      .inspection-point[data-need="polish"] { --x: 54%; }
+    }
+    @media (max-width: 33rem) {
+      .site-header { padding-block: 9px; gap: 2px 8px; }
+      .nav { gap: 0 12px; }
+      .nav a { font-size: .79rem; }
+      .brand { font-size: 1.15rem; }
+      .inspection-head { padding-block: 1rem; }
+    }
+    @media (max-width: 22rem) {
+      .nav { width: 100%; justify-content: space-between; }
+    }
+    /* Симуляция затёртого лака. Граница на всём снимке доступна с клавиатуры. */
+    .paint-lab {
+      color: #f2f7f7;
+      background: linear-gradient(110deg, #0e1c23 4%, #10262d 58%, #18373a);
+      padding-block: clamp(34px, 5.2vw, 78px);
+      overflow-wrap: anywhere;
+      container: paint / inline-size;
+    }
+    .paint-layout {
+      display: grid;
+      gap: clamp(20px, 3.5vw, 44px) clamp(24px, 4vw, 64px);
+      grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+      align-items: center;
+    }
+    .paint-layout header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+    .paint-layout h2 {
+      font-size: clamp(2.15rem, 5.2vw, 4.65rem);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -.063em;
+    }
+    .paint-layout header p { color: #d6e5e6; max-width: 39ch; text-wrap: pretty; }
+    .paint-layout figure { margin: 0; min-width: 0; }
+    .paint-layout figcaption { margin-top: 12px; font-size: .85rem; color: #bfd0d1; max-width: 66ch; }
+    .compare {
+      --divide: 55%;
+      position: relative; isolation: isolate; overflow: hidden;
+      aspect-ratio: 3/2; background: #222d36;
+    }
+    .compare .door, .haze, .haze canvas, .glint, .glint::before, .glint::after, .compare input {
+      display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    }
+    .door { object-fit: cover; }
+    .haze {
+      clip-path: inset(0 calc(100% - var(--divide)) 0 0);
+      background: radial-gradient(ellipse at 41.4% 47%, #fffddbab, #f8e6bb59 16%, #ced0cb24 50%), #b7c3ca24;
+      backdrop-filter: blur(1.4px) contrast(.77);
+      -webkit-backdrop-filter: blur(1.4px) contrast(.77);
+    }
+    .glint::before, .glint::after { content: ""; }
+    .glint::before {
+      background:
+        radial-gradient(ellipse 4% 5% at 41.4% 47%, #ffffef 10%, #fffcd9dd 40%, #ffe1aa00 66%),
+        radial-gradient(ellipse 33% 44% at 41.4% 47%, #ffdb9a99, #ffdb9a23 26%, transparent 75%);
+    }
+    .glint::after {
+      opacity: 0;
+      background: linear-gradient(116deg, transparent 35%, #c1e8fa22 47%, #c8efff55 50%, #b1e6ff11 53%, transparent 67%);
+    }
+    .compare[data-lamp="side"] .door { filter: brightness(1.08) saturate(.85); }
+    .compare[data-lamp="side"] .haze { background: #9cadb239; backdrop-filter: blur(3px) contrast(.64); -webkit-backdrop-filter: blur(3px) contrast(.64); }
+    .compare[data-lamp="side"] canvas { opacity: .13; }
+    .compare[data-lamp="side"] .glint::before { opacity: 0; }
+    .compare[data-lamp="side"] .glint::after { opacity: 1; }
+    .compare input {
+      padding: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      touch-action: pan-y;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .compare input::-webkit-slider-thumb { width: 1px; height: 100%; -webkit-appearance: none; appearance: none; }
+    .compare input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+    .compare:has(input:focus-visible) { outline: 3px solid var(--ice); outline-offset: 4px; }
+    .edge, .grip {
+      position: absolute;
+      background: #f8ffff;
+      color: #0e282c;
+      box-shadow: 0 1px 5px #152d38a8;
+    }
+    .edge { left: var(--divide); top: 0; bottom: 0; width: 2px; transform: translateX(-50%); }
+    .grip {
+      left: clamp(24px, var(--divide), 100% - 24px);
+      top: 50%; transform: translate(-50%, -50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      display: grid; place-items: center;
+    }
+    .compare:hover .grip, .compare:focus-within .grip { background-color: var(--ice); }
+    .sides {
+      position: absolute; inset: 14px 14px auto; display: flex; justify-content: space-between; gap: 5px;
+      font-size: .85rem; line-height: 1.4; font-weight: 650;
+    }
+    .sides span { padding: 4px 11px; background: #07151dda; color: #f3fcff; }
+    .lamp-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lamp-switch button, #polish-check {
+      display: flex; justify-content: center; align-items: center; gap: .5em;
+      min-height: 48px; max-width: 100%;
+      background: transparent; padding: 7px 12px;
+      border: 1px solid #799190;
+      color: inherit; overflow-wrap: anywhere;
+    }
+    .lamp-switch button { font-size: .92rem; font-weight: 550; }
+    .lamp-switch button:hover { border-color: var(--ice); }
+    .lamp-switch button[aria-pressed="true"] { border-color: #fff3d3; background: #fff3d3; color: #15282c; }
+    .lamp-switch button[data-light="side"][aria-pressed="true"] { border-color: #ceebfc; background: #ceebfc; }
+    .diagnosis { margin-block: clamp(15px, 2vw, 26px); }
+    .diagnosis h3 { font-size: clamp(1.35rem, 2.2vw, 1.98rem); letter-spacing: -.045em; line-height: 1.12; }
+    .diagnosis p { margin-top: .65em; color: #d6e5e6; text-wrap: pretty; }
+    #polish-check { border-color: var(--ice); background-color: var(--ice); color: #102629; font-weight: 640; gap: 1em; }
+    #polish-check:hover { background-color: white; border-color: white; }
+    .light-panel :focus-visible { outline-color: var(--ice); }
+    @container paint (max-width: 55rem) {
+      .paint-layout { grid-template-columns: minmax(0, 1fr); }
+      .paint-layout header { display: grid; gap: 10px; }
+      .paint-layout header p, .diagnosis p { max-width: 53ch; }
+      .lamp-switch button { flex: 1 1 auto; padding: 6px 10px; }
+    }
+    @container paint (max-width: 21rem) {
+      .lamp-switch button { font-size: .85rem; }
+      .sides { inset: 8px 8px auto; }
+      .sides span { padding: 2px 7px; }
+    }
+    /* Снимки услуг — не шире исходника, никакого кропа под размеры текста в диалоге. */
+    .section { border-top: 0; container: services / inline-size; overflow-wrap: anywhere; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .section-head p { max-width: 38ch; }
+    .filter { border-radius: 36px; font-size: .9rem; }
+    .filter[aria-pressed="true"] { color: white; background: var(--accent); font-weight: 550; }
+    .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(18px, 2.6vw, 34px); border: 0; }
+    .card { display: flex; flex-direction: column; align-items: stretch; gap: 0; border: 0; }
+    .art { width: 100%; aspect-ratio: 4 / 4.5; }
+    .card-info { display: flex; flex-direction: column; flex: 1; align-items: start; gap: 16px; padding-top: 1rem; }
+    .card-info small { color: var(--accent); font-weight: 550; }
+    .card h3 { font-size: clamp(1.38rem, 2.3vw, 1.9rem); line-height: 1.12; }
+    .card-info p { margin-top: .65em; color: var(--muted); line-height: 1.42; text-wrap: pretty; }
+    .open { margin-top: auto; font-size: .95rem; }
+    .open::after { content: "＋"; margin-left: .8em; }
+    .modal-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+    .modal-copy { align-self: center; overflow-wrap: anywhere; }
+    .modal-image { min-height: 0; height: auto; object-fit: contain; align-self: start; }
+    .modal-copy p { margin: 0; }
+    .modal-copy ol { padding-left: 1.3em; margin: 12px 0 0; }
+    .modal-copy li + li { margin-top: 8px; }
+    .modal-copy li::marker { color: var(--accent); font-weight: 600; }
+    @container services (max-width: 46rem) {
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .card { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 5%; border-bottom: 1px solid var(--line); }
+      .card-info { padding-top: 0; }
+      .art { aspect-ratio: 3 / 4; }
+    }
+    @container services (max-width: 31rem) {
+      .card { display: flex; }
+      .art { aspect-ratio: 1.5; }
+      .card-info { padding-top: 14px; width: 100%; }
+    }
+    @media (max-width: 35rem) {
+      .modal-layout { grid-template-columns: minmax(0, 1fr); }
+      .modal-image { height: min(27dvh, 220px); object-fit: cover; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .compare .door, .glint::before, .glint::after, .haze canvas {
+        transition: opacity .55s ease, filter .55s ease;
+      }
+      .haze { transition: backdrop-filter .5s ease, background-color .5s ease; }
+      .lamp-switch button, #polish-check, .grip, .open, .filter { transition: color .22s ease, background-color .22s ease, border-color .22s ease; }
+      .hero-car.illuminated::before { animation: bodywork-reflection 1.65s .2s ease-out; }
+      .compare.illuminated .glint::before { animation: charging .8s cubic-bezier(.15,.55,.3,1); }
+      @keyframes charging { from { opacity: 0; } }
+      .pins .selected { transform-box: fill-box; transform-origin: center; }
+      .pins .selected circle { animation: pin .38s cubic-bezier(.36,.8,.33,1); transform-origin: 0 0; }
+      @keyframes pin { 55% { transform: scale(1.16); } }
+      dialog[open] { animation: detail-open .28s ease-out; }
+      @keyframes detail-open { from { transform: translateY(9px); opacity: .5; } }
+    }
   </style>
 </head>
 <body id="top">
@@ -502,9 +735,10 @@
   </aside>
 
   <header class="wrap site-header">
-    <a class="brand" href="#top">ФОРМА</a>
+    <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="28" viewBox="0 0 32 28" fill="currentColor"><path d="M0 26 10 2h22l-2 5H14L6 26zm10 0 6-15h13l-2 5h-7l-4 10zm10 0 2.5-6H26l-2.5 6z"/></svg>ФОРМА</a>
     <nav class="nav" aria-label="Навигация">
       <a href="#contact">Подбор</a>
+      <a href="#paint" hidden>До и после</a>
       <a href="#work">Услуги</a>
     </nav>
   </header>
@@ -513,8 +747,8 @@
     <section class="hero wrap" aria-labelledby="page-title">
       <div class="hero-intro">
         <div class="hero-copy">
-          <h1 id="page-title">Детейлинг кузова и салона</h1>
-          <p class="intro">Пятно на сиденье или царапины на лаке? Отметьте участок на машине. Покажем, с каких ракурсов его снять для оценки.</p>
+          <h1 id="page-title">Детейлинг <span>кузова и салона</span></h1>
+          <p class="intro">Царапины на лаке или пятно на сиденье? Отметьте деталь на схеме. Подскажем, как снять её для оценки.</p>
         </div>
         <div class="hero-car">
           <img class="hero-photo" src="hero.webp" alt="Тёмный автомобиль в студии детейлинга" width="1536" height="1024" fetchpriority="high">
@@ -528,14 +762,14 @@
       <section id="contact" class="inspection" aria-labelledby="care-title">
         <header class="inspection-head">
           <h2 id="care-title">Лист осмотра</h2>
-          <p>Подберём услугу и подготовим сообщение мастеру.</p>
+          <p>По вашим ответам составим сообщение мастеру.</p>
         </header>
         <p id="form-fallback" class="form-fallback">Для подбора услуги включите JavaScript. Примеры услуг есть <a href="#work">ниже на странице</a>.</p>
 
         <form id="care-picker" class="interactive" hidden>
           <div class="worksheet">
             <fieldset class="parts">
-              <legend>1. Где нужна работа?</legend>
+              <legend>1. Какую часть машины осмотрим?</legend>
               <p class="diagram-hint">Нажмите на деталь или выберите её в списке.</p>
               <div class="diagram">
                 <svg viewBox="0 0 530 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -639,10 +873,54 @@
       </section>
     </section>
 
+    <section class="paint-lab" id="paint" aria-labelledby="paint-title" hidden>
+      <div class="wrap paint-layout">
+        <header>
+          <h2 id="paint-title">Лак под светом</h2>
+          <p>Передвиньте границу на фото. Слева лак с мелкими царапинами, справа тот же участок после полировки.</p>
+        </header>
+        <figure>
+          <div class="compare" data-lamp="spot">
+            <img class="door" src="paint.webp" alt="Отражение света на тёмной автомобильной двери" width="1536" height="1024" loading="lazy" decoding="async">
+            <div class="haze" aria-hidden="true">
+              <canvas width="1296" height="864"></canvas>
+            </div>
+            <div class="glint" aria-hidden="true"></div>
+            <div class="edge" aria-hidden="true"></div>
+            <div class="grip" aria-hidden="true">
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 3 1 9l6 6M19 3l6 6-6 6M13 1v16"/>
+              </svg>
+            </div>
+            <div class="sides" aria-hidden="true"><span>До</span><span>После</span></div>
+            <input id="before-after" aria-label="Сравнить лак до и после полировки" aria-describedby="paint-info" type="range" min="0" max="100" value="55">
+          </div>
+          <figcaption id="paint-info">Это симуляция на одном снимке. Глубокие царапины после полировки могут остаться.</figcaption>
+        </figure>
+        <div class="light-panel">
+          <div class="lamp-switch" role="group" aria-label="Освещение кузова">
+            <button type="button" data-light="spot" aria-pressed="true">
+              <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="5"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3"/></svg>
+              Фонарь
+            </button>
+            <button type="button" data-light="side" aria-pressed="false">
+              <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 2h15l-1 5H4zM8 11 2 21M14 11 8 21m12-10-6 10"/></svg>
+              Боковой свет
+            </button>
+          </div>
+          <div class="diagnosis" role="status">
+            <h3>Откуда эти круги?</h3>
+            <p>После мойки на лаке иногда остаются тонкие риски. В свете фонаря видны те, что отражают луч в нашу сторону. Вместе они выглядят как кольца.</p>
+          </div>
+          <button type="button" id="polish-check">Подобрать полировку <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </section>
+
     <section id="work" class="section wrap" aria-labelledby="work-title">
       <header class="section-head">
         <h2 id="work-title">Услуги</h2>
-        <p>Для кузова — полировка и защитное покрытие. Для салона — чистка обивки.</p>
+        <p>Посмотрите, что входит в работу и какие фотографии понадобятся мастеру.</p>
       </header>
 
       <div class="filters" hidden role="group" aria-label="Фильтр категорий">
@@ -655,27 +933,27 @@
         <article class="card" data-need="protect" data-category="Кузов">
           <div class="art"><img src="work-1.webp" alt="Капли воды на капоте" width="504" height="660" loading="lazy" decoding="async"></div>
           <div class="card-info">
-            <div><small>Кузов</small><h3>Защита кузова</h3></div>
+            <div><small>Кузов</small><h3>Защита кузова</h3><p>Покрытие помогает воде скатываться с лака. Грязь после дождя проще смыть.</p></div>
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Состав работ — Защита кузова"
-                    data-title="Защита кузова" data-desc="Очищаем кузов и подбираем защитное покрытие по состоянию лака.">Состав работ</button>
+                    data-title="Защита кузова" data-desc="Оценим, нужна ли полировка перед нанесением покрытия.">Состав работ</button>
           </div>
         </article>
 
         <article class="card" data-need="interior" data-category="Салон">
           <div class="art art-interior"><img src="work-2.webp" alt="Кожаная обивка автомобильного сиденья" width="504" height="660" loading="lazy" decoding="async"></div>
           <div class="card-info">
-            <div><small>Салон</small><h3>Химчистка салона</h3></div>
+            <div><small>Салон</small><h3>Химчистка салона</h3><p>Для одного пятна часто достаточно почистить сиденье. Сначала проверим обивку на скрытом участке.</p></div>
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Состав работ — Химчистка салона"
-                    data-title="Химчистка салона" data-desc="Чистим сиденья, пластик и труднодоступные места. Объём зависит от материала и состояния салона.">Состав работ</button>
+                    data-title="Химчистка салона" data-desc="Состав и способ чистки зависят от материала обивки.">Состав работ</button>
           </div>
         </article>
 
         <article class="card" data-need="polish" data-category="Кузов">
           <div class="art"><img src="work-3.webp" alt="Отражение света в лаке автомобиля" width="504" height="660" loading="lazy" decoding="async"></div>
           <div class="card-info">
-            <div><small>Кузов</small><h3>Полировка</h3></div>
+            <div><small>Кузов</small><h3>Полировка</h3><p>Для потускневшего лака с мелкими царапинами. Сколы краски потребуют отдельного ремонта.</p></div>
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Состав работ — Полировка"
-                    data-title="Полировка" data-desc="Осматриваем поверхность и подбираем способ убрать тусклость и мелкие царапины.">Состав работ</button>
+                    data-title="Полировка" data-desc="Начнём с проверки лака на небольшом участке.">Состав работ</button>
           </div>
         </article>
       </div>
@@ -700,6 +978,7 @@
       <img class="modal-image" id="modal-image" src="work-1.webp" alt="" loading="lazy">
       <div class="modal-copy">
         <p id="modal-copy"></p>
+        <ol id="service-steps"></ol>
         <button type="button" class="button" id="prepare-photos">Какие фото сделать</button>
       </div>
     </div>
@@ -725,6 +1004,13 @@
       modal.dataset.need = button.closest('.card').dataset.need;
       modalTitle.textContent = button.dataset.title;
       modalCopy.textContent = button.dataset.desc;
+      document.querySelector('#service-steps').replaceChildren(
+        ...services[modal.dataset.need].steps.map(step => {
+          const item = document.createElement('li');
+          item.textContent = step;
+          return item;
+        }),
+      );
       modalImage.src = source.src;
       modalImage.alt = source.alt;
       modal.showModal();
@@ -754,6 +1040,11 @@
     };
     const services = {
       protect: {
+        steps: [
+          'Вымоем кузов, снимем следы битума и налёт.',
+          'Обезжирим лак и нанесём защитный состав.',
+          'Проверим, нет ли разводов, и скажем, когда можно на мойку.',
+        ],
         action: 'подобрать защитное покрытие',
         details: [
           ['Хочу защитить лак', 'Лак крупно, с отражением неба в нём'],
@@ -762,6 +1053,11 @@
         ],
       },
       interior: {
+        steps: [
+          'Уберём сухую грязь из швов и стыков.',
+          'Проверим стойкость цвета и обработаем пятна.',
+          'Удалим остатки средства и просушим обивку.',
+        ],
         action: 'почистить салон',
         details: [
           ['Пятно на обивке', 'Пятно крупно, чтобы была видна фактура обивки'],
@@ -770,6 +1066,11 @@
         ],
       },
       polish: {
+        steps: [
+          'Вымоем кузов и осмотрим его под лампой.',
+          'Проверим толщину покрытия и подберём пасту.',
+          'Отполируем деталь и сверим блеск под разными углами.',
+        ],
         action: 'вернуть блеск лаку',
         details: [
           ['Мелкие царапины', 'Царапины под углом к свету, без вспышки'],
@@ -906,6 +1207,95 @@
     const requested = new URLSearchParams(location.search).get('part');
     if (Object.prototype.hasOwnProperty.call(parts, requested)) selectPart(requested);
     else updateSelection();
+
+    // Состояния сравнения разделяют один снимок. При движении не перерисовываем холст.
+    const paint = document.querySelector('#paint');
+    const compare = paint.querySelector('.compare');
+    const split = paint.querySelector('#before-after');
+    const lampSwitches = [...paint.querySelectorAll('[data-light]')];
+    const diagnosis = paint.querySelector('.diagnosis');
+    const lightInfo = {
+      spot: {
+        title: diagnosis.querySelector('h3').textContent,
+        text: diagnosis.querySelector('p').textContent,
+        issue: 'Круговые следы после мойки',
+      },
+      side: {
+        title: 'Куда пропал блеск?',
+        text: 'Посмотрите на края светлых полос. На затёртом участке они расплываются. Мастер проверит толщину покрытия и на небольшом участке покажет, сколько блеска можно вернуть.',
+        issue: 'Потускнел лак',
+      },
+    };
+    function abrasion(canvas) {
+      // Больше всего рисок видно по касательной к окружности вокруг отражения фонаря.
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      let seed = 9243;
+      function random() {
+        seed = (seed * 16807) % 2147483647;
+        return seed / 2147483647;
+      }
+      const width = canvas.width;
+      const height = canvas.height;
+      ctx.translate(width * .414, height * .47);
+      ctx.scale(1, .9);
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#fff6dc';
+      for (let i = 0; i < 2250; i++) {
+        const angle = random() * Math.PI * 2;
+        const radius = 16 + random() ** .78 * width * .48;
+        const length = 7 + random() ** 2 * 95;
+        const spread = .07 + radius * .0007;
+        const deviation = (random() - .5) * spread * 4;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        const dx = Math.sin(angle + deviation) * length;
+        const dy = -Math.cos(angle + deviation) * length;
+        const curvature = (random() - .32) * .14;
+        ctx.globalAlpha = (.035 + random() ** 2 * .64) * Math.exp(-radius / 255);
+        ctx.lineWidth = .4 + random() ** 2 * 1.65;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + dx * .5 + dy * curvature, y + dy * .5 - dx * curvature, x + dx, y + dy);
+        ctx.stroke();
+      }
+    }
+    function divide() {
+      compare.style.setProperty('--divide', split.value + '%');
+      split.setAttribute('aria-valuetext', 'До полировки ' + split.value + '%, после ' + (100 - split.value) + '%');
+    }
+    split.addEventListener('input', divide);
+    lampSwitches.forEach(button => button.addEventListener('click', () => {
+      const mode = button.dataset.light;
+      compare.dataset.lamp = mode;
+      lampSwitches.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      diagnosis.querySelector('h3').textContent = lightInfo[mode].title;
+      diagnosis.querySelector('p').textContent = lightInfo[mode].text;
+    }));
+    document.querySelector('#polish-check').addEventListener('click', () => {
+      selectNeed('polish');
+      condition.selectedIndex = services.polish.details.findIndex(([title]) => title === lightInfo[compare.dataset.lamp].issue);
+      condition.focus({ preventScroll: true });
+      condition.scrollIntoView({ block: 'center' });
+    });
+    paint.hidden = false;
+    document.querySelector('a[href="#paint"]').hidden = false;
+    divide();
+    if ('IntersectionObserver' in window) {
+      const reflection = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('illuminated', entry.isIntersecting);
+          if (entry.isIntersecting && entry.target === compare && !compare.dataset.drawn) {
+            abrasion(compare.querySelector('canvas'));
+            compare.dataset.drawn = 'true';
+          }
+        }
+      }, { threshold: .12 });
+      reflection.observe(document.querySelector('.hero-car'));
+      reflection.observe(compare);
+    } else {
+      abrasion(compare.querySelector('canvas'));
+    }
   </script>
 </body>
 </html>
