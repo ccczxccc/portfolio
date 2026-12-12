@@ -242,7 +242,7 @@
       .dialog-art.on-wall .mat { max-width: 49.6vh; }
     }
 
-    .ink-lab { --a: #2256bf; --b: #ff503c; --table: #e8d8bc; }
+    body { --a: #2256bf; --b: #ff503c; --table: #e8d8bc; }
     .ink-blue { color: var(--a); }
     .ink-red { color: var(--b); }
     .ink-board { background-color: var(--table); }
@@ -294,6 +294,36 @@
       .palettes [aria-pressed]:hover:after { transform:translateX(-5px); }
       .leaves { transition:box-shadow .3s, transform .4s; }
     }
+    .head { border:0; gap:0 12px; }
+    .head a { text-decoration:none; }
+    .head a:hover { text-decoration:underline; }
+    .logo { display:inline-flex; align-items:center; gap:.33em; color:var(--ink); }
+    .logo:before {
+      content:""; width:.85em; height:.85em; background:var(--a); border-radius:50%;
+      margin-right:.52em; box-shadow:.52em 0 var(--b); mix-blend-mode:multiply;
+    }
+    .ink-intro h1 { font-weight:830; letter-spacing:-.055em; line-height:1.01; }
+    .ink-intro h1 span { display:block; color:var(--a); color:color-mix(in srgb,var(--a) 81%,#121123); text-shadow:.035em .035em var(--b); }
+    .ink-intro p { margin-top:1.25em; }
+    @media(max-width:550px) {
+      .head nav { justify-content:space-between; }
+      .ink-lab { padding-top:14px; row-gap:18px; }
+      .ink-intro p { margin-top:14px; }
+      .ink-intro h1 { letter-spacing:-.043em; }
+    }
+    .ink-board { position:relative; isolation:isolate; }
+    .ink-board:before {
+      content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+      background:radial-gradient(var(--a) .8px,transparent 1px) 0 0/6px 6px;
+      mask-image:linear-gradient(140deg,black,transparent 47%,black); opacity:.24;
+    }
+    body[data-ink="1"] { --paper:#f4f6e8; --rubric:#095548; }
+    body[data-ink="2"] { --paper:#fff1f6; --rubric:#643298; }
+    @media(prefers-reduced-motion:no-preference) {
+      body,.logo:before { transition:background-color .52s,box-shadow .45s; }
+      .ink-intro h1 span { transition:color .5s,text-shadow .45s; }
+      .logo:hover:before { box-shadow:.38em 0 var(--b); }
+    }
   </style>
 </head>
 <body id="top">
@@ -306,8 +336,8 @@
   <main id="main" tabindex="-1">
     <section class="ink-lab wrap" id="method" aria-labelledby="method-title">
       <div class="ink-intro">
-        <h1 id="method-title">Постеры с ризографа</h1>
-        <p>Здесь две краски, а на листе три цвета. Потяните солнце вбок и посмотрите, как меняется вода.</p>
+        <h1 id="method-title">Постеры <span>с ризографа</span></h1>
+        <p>Сдвиньте солнце. На стыке двух красок появится третий цвет.</p>
       </div>
       <div class="ink-board" role="img" aria-label="Пробный оттиск с красным солнцем над синими волнами">
         <div class="ink-sheet" aria-hidden="true">
@@ -565,8 +595,9 @@
       palettes.forEach(item => item.addEventListener('click', () => {
         palettes.forEach(el => el.setAttribute('aria-pressed', String(el === item)));
         const [waves, sun, table] = pairs[item.dataset.pair];
-        for (const key of ['--a', '--b']) lab.style.setProperty(key, item.style.getPropertyValue(key));
-        lab.style.setProperty('--table', table);
+        for (const key of ['--a', '--b']) document.body.style.setProperty(key, item.style.getPropertyValue(key));
+        document.body.style.setProperty('--table', table);
+        document.body.dataset.ink = item.dataset.pair;
         blue.nextElementSibling.textContent = waves + ' краска';
         red.nextElementSibling.textContent = sun + ' краска';
         if (!blue.checked && !red.checked) red.checked = blue.checked = true;

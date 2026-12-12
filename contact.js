@@ -71,14 +71,29 @@
     const rect=dialog.getBoundingClientRect();
     if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom) dialog.close();
   });
+  // In-app browsers can change the visible area without resizing the page.
+  const viewport=window.visualViewport;
+  let viewportFrame=0;
   function sizeSheet() {
-    const viewport = window.visualViewport;
-    if (!viewport || !dialog.open || viewport.scale > 1) return;
-    const bottom = Math.max(0,innerHeight-viewport.height-viewport.offsetTop);
-    dialog.style.setProperty('--keyboard',bottom+'px');
-    dialog.style.setProperty('--sheet-height',Math.floor(viewport.height*.94)+'px');
+    viewportFrame=0;
+    if (!viewport) { schedule(); return; }
+    const scaled=Math.abs(viewport.scale-1)>.01;
+    const height=scaled ? innerHeight : viewport.height;
+    const top=scaled ? 0 : Math.max(0,viewport.offsetTop);
+    const bottom=Math.max(0,Math.round(innerHeight-height-top));
+    const root=document.documentElement;
+    const editing=document.activeElement.matches('textarea,input:not([type=range]),select');
+    const inset=editing || dialog.open ? 0 : Math.round(top);
+    root.style.setProperty('--browser-top',inset+'px');
+    root.style.setProperty('--browser-bottom',bottom+'px');
+    if (dialog.open) dialog.style.setProperty('--sheet-height',Math.floor(height*.94)+'px');
+    schedule();
   }
-  for(const name of ['scroll','resize']) window.visualViewport?.addEventListener(name,sizeSheet);
+  function viewportChanged() {
+    if (!viewportFrame) viewportFrame=requestAnimationFrame(sizeSheet);
+  }
+  for(const name of ['scroll','resize']) viewport?.addEventListener(name,viewportChanged,{passive:true});
+  for(const name of ['resize','pageshow','focusin','focusout']) window.addEventListener(name,viewportChanged,{passive:true});
   const handle=dialog.querySelector('.dialog-top');
   let drag;
   handle.addEventListener('pointerdown', e=>{
@@ -103,6 +118,7 @@
     dialog.style.removeProperty('translate');
     document.getElementById('form-place').append(form);
     document.documentElement.classList.remove('writing');
+    viewportChanged();
     updatePanel();
   };
   function copy(button,getText,source) {
@@ -146,8 +162,9 @@
       const rect=t.getBoundingClientRect();
       return rect.top<=start+80 && rect.bottom>start;
     }).pop();
-    panel.hidden=dialog.open || hero.getBoundingClientRect().bottom>start+80 ||
+    const hide=dialog.open || hero.getBoundingClientRect().bottom>start+80 ||
       contact.getBoundingClientRect().top<innerHeight || document.activeElement.matches('textarea,select,input[type="text"]');
+    if (panel.hidden!==hide) panel.hidden=hide;
     for(const a of links) {
       if(a.hash==='#'+active?.id) {
         if(!a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
@@ -158,6 +175,7 @@
     if (!scheduled) requestAnimationFrame(updatePanel);
     scheduled=true;
   }
-  for(const name of ['scroll','resize','focusin','focusout','pageshow']) window.addEventListener(name,schedule,{passive:true});
+  window.addEventListener('scroll',schedule,{passive:true});
+  sizeSheet();
   updatePanel();
 })();

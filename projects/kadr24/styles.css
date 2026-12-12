@@ -408,3 +408,32 @@ h2{font-weight:720;letter-spacing:-.055em}
   .replay .viewfinder::after{animation:focus-frame .85s cubic-bezier(.2,.65,.3,1)}
 }
 @media print{.optics{display:none}}
+
+@media screen {
+  .hero h1 span {display:block}
+  .hero h1 {letter-spacing:-.055em}
+  .hero .demo-note {display:flex;align-items:center;gap:12px;line-height:1.3}
+  .hero .demo-note::before {content:"";flex:none;width:30px;height:18px;border:1px solid currentColor;border-inline:4px dotted currentColor;border-radius:2px}
+  .nav .back {border:none;padding-inline:0}
+  .frame-scale {position:absolute;pointer-events:none;bottom:9%;left:50%;width:18%;height:9px;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#fff9 0 1px,transparent 1px 5%) left bottom/100% 45% no-repeat,repeating-linear-gradient(90deg,#fff9 0 1px,transparent 1px 25%);border-right:1px solid #fff9}
+  .frame-scale:after {content:"";position:absolute;left:50%;bottom:0;background:var(--film);height:15px;width:2px}
+  @container rental-page (max-width:44rem) {
+    .frame-scale {left:20%;bottom:7.3%;width:21%}
+    .hero-copy {padding-top:12px;z-index:1}
+    .nav nav {border-top:none;justify-content:space-between}
+    .nav nav a,.nav .back {font-size:.84rem}
+    .viewfinder {margin-top:-55px;aspect-ratio:1.28}
+    .viewfinder::before {background:linear-gradient(180deg,var(--case),#11131185 19%,transparent 42%),radial-gradient(ellipse at 82% 25%,#ff865217,transparent 58%)}
+    .viewfinder::after {top:26%}
+    .hero .button.primary {box-shadow:0 6px 24px #100b0866}
+    .hero .intro {text-wrap:pretty;line-height:1.44}
+    .hero h1 {font-size:min(11vw,3.7rem)}
+    .hero .intro {font-size:1rem}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .replay .frame-scale:after {animation:meter-in 1.15s cubic-bezier(.16,.76,.25,1)}
+  @keyframes meter-in {from {left:0} 52% {left:68%} 76% {left:44%}}
+  .replay h1 span {animation:film-type .64s cubic-bezier(.17,.8,.27,1)}
+  @keyframes film-type {from {opacity:.4;transform:translateY(.16em);color:var(--film)}}
+}

@@ -55,12 +55,7 @@
     }
     .skip:focus { transform: none; }
 
-    .demo-bar {
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .79rem;
-    }
-    .demo-inner, .site-header, .nav, footer {
+    .site-header, .nav, footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -333,7 +328,6 @@
       .modal-image { height: min(34dvh, 220px); min-height: 0; }
     }
     @media (max-width: 360px) {
-      .demo-bar { font-size: .73rem; }
       .site-header { padding-block: 4px; }
       .hero { padding-block: 22px 36px; }
       h1 { max-width: none; font-size: 2rem; }
@@ -365,7 +359,6 @@
       .inspection-point[data-need="protect"] { --x: 66%; }
       .hero-photo { aspect-ratio: 1.65; }
     }
-    .demo-inner { flex-wrap: wrap; row-gap: 2px; }
     .hero-car { isolation: isolate; overflow: hidden; border-radius: 8px; }
     .car-points { z-index: 2; }
     @media (prefers-reduced-motion: no-preference) {
@@ -501,7 +494,6 @@
       --ice: #a3f7de;
     }
     body { background: linear-gradient(172deg, #fcfdfc, #e1ecec 35%, var(--paper) 78%, #fafaf4); }
-    .demo-bar { background-color: #15292e; color: #e3efee; border-bottom: 0; }
     .demo-return:hover, .demo-return:focus-visible { color: var(--ice); outline-color: var(--ice); }
     .brand { display: inline-flex; gap: .35em; font-weight: 850; letter-spacing: -.075em; font-style: italic; }
     .brand svg { color: var(--accent); width: 1.25em; }
@@ -723,17 +715,48 @@
       dialog[open] { animation: detail-open .28s ease-out; }
       @keyframes detail-open { from { transform: translateY(9px); opacity: .5; } }
     }
+    .site-header { color:#effaf8; background:#0d1d24; }
+    .site-header .demo-return { font-size:.86rem; font-weight:500; text-decoration:none; }
+    .site-header .brand svg, .site-header a:hover { color:var(--ice); }
+    .site-header :focus-visible { outline-color:var(--ice); }
+    .hero-intro { color:white; background:#0d1d24; }
+    .hero-copy h1 span { display:block; color:var(--ice); }
+    .hero-copy .intro { color:#d5e5e8; }
+    .hero-copy h1 { font-weight:785; letter-spacing:-.058em; }
+    .hero-copy h1::before {
+      content:""; display:block; height:12px; width:48px; margin-bottom:18px;
+      background:repeating-linear-gradient(90deg, var(--ice) 0 9px, transparent 9px 14px);
+      transform:skewX(-24deg); transform-origin:0 100%;
+    }
+    .site-header, .hero-intro { box-shadow:0 0 0 100vmax #0d1d24; clip-path:inset(0 -100vmax); }
+    .hero-intro { overflow:visible; }
+    .hero-car::after { pointer-events:none; }
+    @container car-hero (min-width:42.75rem) {
+      .hero-copy { padding-left:0; }
+      .hero-car::after { background:linear-gradient(90deg,#0d1d24 0%,#0d1d24dc 22%,#0d1d2499 43%,transparent 62%),linear-gradient(180deg,#0d1d24,transparent 16%),linear-gradient(270deg,#0d1d24,transparent 9%); }
+    }
+    @container car-hero (max-width:42.74rem) {
+      .hero-copy { margin-block:14px 0; }
+      .hero-intro { gap:0; }
+      .hero-car { margin-inline:calc(-1 * var(--space)); }
+      .hero-car::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#0d1d24,transparent 30%); }
+      .hero-copy h1 { max-width:none; font-size:min(10.3vw,3.6rem); }
+      .hero-copy h1::before { width:38px; height:9px; margin-bottom:14px; }
+    }
+    @media(max-width:760px) {
+      .site-header .nav { order:1; width:100%; }
+      .site-header { row-gap:0; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .hero-intro:has(.illuminated) h1::before { animation:accelerate .72s cubic-bezier(.15,.7,.25,1); }
+      @keyframes accelerate { from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)} }
+      .hero-copy h1 span { transition:color .35s ease; }
+      .hero-intro:has(.inspection-point[aria-pressed=true]) h1 span { color:#bfe7ff; }
+    }
   </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
-  <aside class="demo-bar" aria-label="О демонстрации">
-    <div class="wrap demo-inner">
-      <a class="demo-return" href="../../"><span aria-hidden="true">←</span> В портфолио</a>
-      <span>Демо сайта детейлинга</span>
-    </div>
-  </aside>
-
   <header class="wrap site-header">
     <a class="brand" href="#top"><svg aria-hidden="true" width="32" height="28" viewBox="0 0 32 28" fill="currentColor"><path d="M0 26 10 2h22l-2 5H14L6 26zm10 0 6-15h13l-2 5h-7l-4 10zm10 0 2.5-6H26l-2.5 6z"/></svg>ФОРМА</a>
     <nav class="nav" aria-label="Навигация">
@@ -741,6 +764,7 @@
       <a href="#paint" hidden>До и после</a>
       <a href="#work">Услуги</a>
     </nav>
+    <a class="demo-return" href="../../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12H3M11 4l-8 8 8 8"/></svg> В портфолио</a>
   </header>
 
   <main id="main" tabindex="-1">
@@ -748,7 +772,7 @@
       <div class="hero-intro">
         <div class="hero-copy">
           <h1 id="page-title">Детейлинг <span>кузова и салона</span></h1>
-          <p class="intro">Царапины на лаке или пятно на сиденье? Отметьте деталь на схеме. Подскажем, как снять её для оценки.</p>
+          <p class="intro">Покажите на схеме, где царапина или пятно. Подскажем, какие фото нужны для оценки.</p>
         </div>
         <div class="hero-car">
           <img class="hero-photo" src="hero.webp" alt="Тёмный автомобиль в студии детейлинга" width="1536" height="1024" fetchpriority="high">

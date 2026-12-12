@@ -32,7 +32,6 @@
     const target = new URL(project.href);
     if (!selected && shifts > 1) {
       target.searchParams.set('shifts', shifts);
-      target.hash = 'kits';
     } else if (selected === 4 && part) {
       target.searchParams.set('part', part);
       target.hash = 'contact';
@@ -82,7 +81,7 @@
   function sharpen() {
     const index = selected;
     if (index!==3 && index!==4) return;
-    const picture=art.querySelector('picture:last-of-type');
+    const picture=art.querySelector('picture');
     for (const source of picture.querySelectorAll('source')) {
       source.srcset='assets/'+projects[index].media+'-1120.avif';
     }
@@ -112,11 +111,9 @@
     palette();
     if (initial && project.slug===rendered) return;
     updateLink();
-    const waiting=art.querySelector('picture.waiting');
-    if (waiting) waiting.remove();
-    const current=art.querySelector('picture:last-of-type');
+    const current=art.querySelector('picture');
     if (!initial) playDetail(index);
-    if (project.slug===rendered && !waiting) {
+    if (project.slug===rendered && !current.classList.contains("waiting")) {
       animate(current,[{opacity:.82,scale:'1.045'},{opacity:1,scale:'1'}],610);
       return;
     }
@@ -135,19 +132,11 @@
     function ready() {
       if (ticket!==revision || !picture.classList.contains('waiting')) return;
       picture.classList.remove('waiting');
-      picture.style.zIndex='1';
-      function finish() {
-        current.remove();
-        picture.style.removeProperty('z-index');
-      }
-      if (motion.matches || initial || !picture.animate) finish();
-      else {
-        const transition=picture.animate([
-          {clipPath:direction>0?'inset(0 0 0 99%)':'inset(0 99% 0 0)',transform:'scale(1.045)'},
-          {clipPath:'inset(0)',transform:'none'}
-        ],{duration:570,easing:ease,id:'transfer'});
-        transition.onfinish=transition.oncancel=finish;
-      }
+      art.style.removeProperty('--pending-cover');
+      if (!initial) animate(picture,[
+        {transform:'translateX('+direction*1.6+'%) scale(1.055)'},
+        {transform:'none'}
+      ],480);
     }
     // Navigation and controls work even if fetching the full image takes seconds.
     photo.onload=ready;
@@ -158,11 +147,9 @@
         photo.src=project.button.firstElementChild.src;
       }
     };
-    for (const node of art.querySelectorAll('picture')) {
-      for (const anim of node.getAnimations()) if (anim.id==='transfer') anim.finish();
-      if(node!==art.querySelector('picture:last-of-type')) node.remove();
-    }
-    current.after(picture);
+    // Never restyle a departing photo as the next project, even on a slow connection.
+    art.style.setProperty('--pending-cover','url("'+project.button.firstElementChild.src+'")');
+    current.replaceWith(picture);
     photo.src=project.cover;
     if ((index===3 && frame.classList.contains('zoomed')) || (index===4 && part)) sharpen();
   }
@@ -176,17 +163,26 @@
     move(event.key === 'ArrowLeft' ? -1 : 1);
     if (strip.contains(event.target) || event.target.closest('.widget')) projects[selected].button.focus();
   });
-  let origin;
+  let origin, lastSwipe=-Infinity;
   scene.addEventListener('touchstart', e => {
-    origin = e.touches.length === 1 && !e.target.closest('button,input,a,label') ? e.touches[0] : null;
+    origin = e.touches.length === 1 && !e.target.closest('button,input,a:not(.example-preview),label') ? e.touches[0] : null;
   }, {passive:true});
   scene.addEventListener('touchend', e => {
     if (!origin || e.touches.length) {origin=null; return;}
     const dx=e.changedTouches[0].clientX-origin.clientX;
     const dy=e.changedTouches[0].clientY-origin.clientY;
-    if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.6) move(dx<0?1:-1);
+    if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.6) {
+      if (e.cancelable) e.preventDefault();
+      move(dx<0?1:-1);
+      lastSwipe=e.timeStamp;
+    } else if (e.cancelable && e.timeStamp-lastSwipe<350 &&
+               Math.hypot(dx,dy)<8 && e.target.closest('.example-preview')) {
+      // A quick tap after a flick can lose its synthesized click in mobile Chromium.
+      e.preventDefault();
+      link.click();
+    }
     origin=null;
-  }, {passive:true});
+  });
 
   const [minus,plus] = widgets[0].querySelectorAll('button');
   function setShifts(n) {
@@ -196,7 +192,7 @@
     widgets[0].querySelector('.counter span').textContent = shifts+(shifts===1?' смена':shifts<5?' смены':' смен');
     const result = widgets[0].querySelector('output');
     result.value = (shifts*4200).toLocaleString('ru-RU',{useGrouping:true})+' ₽';
-    if (!motion.matches) result.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],180);
+    animate(result,[{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'none'}],180);
     updateLink();
   }
   minus.onclick = () => setShifts(shifts-1);
