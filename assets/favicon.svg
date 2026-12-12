@@ -1,6 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="0" y="0" width="64" height="64" rx="15" fill="#432639"/>
-  <path d="M9 15h8v28h13l-4 7H9z" fill="#fff5df"/>
-  <path d="M21 19h9l7 19 10-25h9L40 50h-7z" fill="#fff5df"/>
-  <path d="m37 38 10-25h9L40 50l-5-7z" fill="#efb68c"/>
+  <defs>
+    <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6e4150"/>
+      <stop offset=".58" stop-color="#402333"/>
+      <stop offset="1" stop-color="#291926"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="0" y1="1" x2=".55" y2="0">
+      <stop stop-color="#cb795c"/>
+      <stop offset=".48" stop-color="#f0b588"/>
+      <stop offset="1" stop-color="#ffe4ba"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#plum)" d="M32 0C59 0 64 5 64 32S59 64 32 64 0 59 0 32 5 0 32 0Z"/>
+  <path fill="#fff7eb" d="M10 19q0-6 6-6h3v27q0 3 3 3h9.4l-3.5 7H18q-8 0-8-8z"/>
+  <path fill="#fff7eb" d="M22 14h4q5 0 7 6l10 25-4 6h-2Z"/>
+  <path fill="url(#foil)" d="M37 51 48 19q2-6 10-6L45 46q-2 5-8 5Z"/>
 </svg>

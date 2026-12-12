@@ -52,6 +52,9 @@
       li.append(row.title,price);
       return li;
     }));
+    if (range.value && range.value!==total && range.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      range.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+    }
     range.value=total;
     note.textContent=pending.length?'Подключения и редактор уточню отдельно. В сумму они не входят.':'Сумма за разработку. Домен, хостинг и платные сервисы сюда не входят.';
     document.getElementById('estimate-talk').dataset.service = lines.map(l=>l.title).join(' + ')+' ('+total+')'+

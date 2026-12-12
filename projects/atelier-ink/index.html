@@ -499,6 +499,146 @@
       background-size: 6px 6px; background-repeat: no-repeat;
       background-position: right 19px center, right 13px center;
     }
+    @font-face { font-family: Prata; src: url("../../assets/Prata-cyrillic.woff2") format("woff2"); font-display: swap; unicode-range: U+0400-052F,U+2116; }
+    @font-face { font-family: Prata; src: url("../../assets/Prata-latin.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC; }
+    .intro h1, .sketch h2, .flash-pick h3, .end h2 { font-family: Prata, Georgia, serif; font-weight: 400; line-height: 1.15; letter-spacing: -.042em; }
+    .intro h1 { font-size: min(8.7vw, 7.5rem); max-width: 7ch; line-height: 1.04; }
+    .intro p { max-width: min(36ch, 43%); text-wrap: pretty; }
+    .intro > div { padding: clamp(24px, 4vw, 62px); }
+    .intro a { display:inline-flex; align-items:center; min-height:44px; margin-top:12px; color:var(--action); }
+    .intro a:hover { color:var(--ink); }
+    .catalogue { padding-block: clamp(20px, 3.8vw, 50px) clamp(44px, 6vw, 78px); }
+    .flash-library { position:absolute; pointer-events:none; }
+    .flash {
+      --graphite:#261e1a;
+      --vermilion:#b4301d;
+      --ground:#f5eadd;
+      color:var(--graphite);
+      background:linear-gradient(107deg,#efe3d5 4%,#e0c8b3 68%,#cfac96);
+      color-scheme:light;
+    }
+    .flash :focus-visible { outline-color:var(--vermilion); }
+    .sketch {
+      display:grid;
+      grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+      grid-template-areas:"sample title" "sample picker";
+      grid-template-rows:auto 1fr;
+      gap:22px clamp(36px,7vw,110px);
+      padding-block:clamp(34px,6.6vw,96px);
+    }
+    .sketch-title { grid-area:title; }
+    .sketch h2, .end h2 { font-size:min(4.5vw,4rem); margin:0 0 16px; }
+    .sketch p { max-width:50ch; margin:0; text-wrap:pretty; }
+    .sketch-sample {
+      grid-area:sample;
+      align-self:center;
+      padding:5%;
+      background:var(--ground);
+      transform:rotate(-2.2deg);
+      box-shadow:1px 2px 3px #261e1a26, 6px 12px 20px #52362638;
+      position:relative;
+    }
+    .sheet-legend { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; justify-content:space-between; color:#644737; font-size:.8rem; font-variant-numeric:tabular-nums; }
+    .sheet-legend:first-child { padding-bottom:10px; border-bottom:1px solid #ac9686; }
+    .sheet-legend:last-child { padding-top:10px; border-top:1px solid #ac9686; }
+    .study { display:block; width:100%; overflow:hidden; }
+    .arm { opacity:0; }
+    .sketch-sample.on-arm { --ground:#e2bb9d; background:#f5eadd; }
+    .on-arm .arm { opacity:1; }
+    .flash-pick { grid-area:picker; }
+    .flash-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,1vw,12px); }
+    .motif {
+      padding:7px 3px;
+      min-height:44px;
+      min-width:0;
+      appearance:none;
+      border:1px solid #997d68;
+      background:transparent;
+      color:var(--graphite);
+      font-size:.85rem;
+      font-weight:600;
+      overflow-wrap:anywhere;
+      text-wrap:balance;
+    }
+    .motif svg { display:block; margin:0 auto 6px; width:76%; max-width:90px; }
+    .motif[aria-pressed=true] { border-color:currentColor; background:var(--ground); }
+    .motif:disabled { opacity:1; cursor:default; }
+    .motif:hover { border-color:currentColor; }
+    .sketch-name { margin:0; }
+    .flash-pick h3 { margin-top:23px; font-size:min(2.4vw,2rem); }
+    .flash-pick p { margin-top:8px; min-height:4.5em; }
+    .measurement { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; padding-top:18px; font-weight:600; }
+    .measurement output { font-variant-numeric:tabular-nums; }
+    .flash input { display:block; margin:0; width:100%; min-width:0; min-height:44px; cursor:ew-resize; accent-color:var(--graphite); }
+    .view-options { display:flex; flex-wrap:wrap; gap:8px; margin:7px 0 10px; }
+    .try-on button { border:1px solid currentColor; color:var(--graphite); background:none; padding:9px 10px; min-height:48px; }
+    .view-options button { flex:1 1 8rem; }
+    .try-on button[aria-pressed=true], .try-on button:hover { background:#fff4e6b8; }
+    #use-sketch { width:100%; background:var(--graphite); color:var(--ground); border:1px solid var(--graphite); font-weight:660; }
+    #use-sketch:hover { background:#53372a; }
+    .end { border-top:0; }
+    .end .brief-caption { margin-bottom:18px; }
+    .brief-aside { min-width:0; }
+    .end .brief-point { margin-top:18px; }
+    .brief-point a { display:inline-flex; min-height:44px; align-items:center; color:var(--action); }
+    .end .result { margin-bottom:14px; }
+    .result-tools { display:flex; gap:14px; flex-wrap:wrap; align-items:center; padding-top:12px; }
+    .result-tools span { color:var(--muted); font-size:.86rem; }
+    .detail-lens { display:grid; place-items:center; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+    .detail-lens img { min-width:0; }
+    .detail-lens span { max-width:calc(100% - 20px); }
+    @media (max-width: 800px) {
+      .sketch { grid-template-columns:minmax(0,1fr); grid-template-areas:"title" "sample" "picker"; row-gap:20px; }
+      .sketch h2, .end h2 { font-size:min(10vw,3rem); }
+      .sketch p { max-width:none; }
+      .sketch-sample { width:min(97%,400px); min-width:0; justify-self:center; padding:12px 16px; transform:rotate(-1deg); }
+      .study { height:min(72vw,330px); }
+      .sheet-legend { font-size:.75rem; }
+      .sheet-legend:last-child { padding-top:6px; }
+      .sheet-legend:first-child { padding-bottom:6px; }
+      .flash-pick h3 { margin-top:16px; font-size:min(7vw,2rem); }
+      .flash-pick p { min-height:0; }
+      .motif svg { max-width:58px; }
+      .motif { font-size:min(3.75vw,.9rem); }
+      .measurement { padding-top:12px; }
+      .intro p { max-width:55%; }
+    }
+    @media (max-width:680px) {
+      .intro > div { padding:18px; }
+      .intro h1 { font-size:min(12.5vw,4.2rem); max-width:none; }
+      .intro p { max-width:32ch; }
+      .intro { min-height:356px; }
+      .intro::after { background:linear-gradient(0deg,#181412 3%,#1c1815dd 41%,#211d1a18 84%); }
+      .intro a { margin-top:4px; }
+      .site-header { gap:3px 14px; }
+      .site-header p, .nav { font-size:.85rem; }
+      .nav { gap:0 16px; }
+      .flash p { font-size:.94rem; }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .gallery-save, .button, .try-on button, .motif { transition:color .25s, background-color .25s, border-color .25s; }
+      .gallery-save svg { transition:transform .28s cubic-bezier(.15,1.45,.32,1); }
+      .gallery-save:hover svg, .gallery-save[aria-pressed=true] svg { transform:scale(1.16); }
+      .motif svg { transition:transform .3s ease; }
+      .motif:hover svg { transform:translateY(-3px); }
+      .arm { transition:opacity .32s; }
+      .study #drawing { transition:transform .28s cubic-bezier(.2,.8,.2,1); }
+      .sketch-sample.adjusting #drawing { transition:none; }
+    }
+    .view-options button { flex-basis:7rem; }
+    .detail-lens[data-native] { cursor:default; }
+    .detail-lens[data-native] span { display:none; }
+    #brief-result { user-select:auto; margin-top:16px; }
+    #brief-text { user-select:all; white-space:pre-wrap; }
+    .end #brief-result { margin-bottom:0; }
+    .modal-layout { grid-template-rows:auto; }
+    @media (max-width:800px) {
+      .try-on { display:flex; flex-direction:column; }
+      .view-options button { flex-basis:5rem; padding-inline:5px; font-size:.86rem; }
+      .try-on h3 { order:1; }
+      .try-on p { order:2; }
+      .sheet-legend { font-size:.75rem; }
+    }
   </style>
 </head>
 <body>
@@ -513,7 +653,8 @@
     <p>Тату-студия</p>
     <nav class="nav" aria-label="Навигация">
       <a href="#work">Работы</a>
-      <a href="#contact">Подготовить описание</a>
+      <a href="#flash">Эскизы</a>
+      <a href="#contact">Мастеру</a>
     </nav>
   </header>
 
@@ -522,12 +663,13 @@
       <div class="intro">
         <div>
           <h1>Тихий шум</h1>
-          <p>Откройте работу и приблизьте рисунок, чтобы рассмотреть штрихи. Понравившиеся примеры можно собрать для мастера.</p>
+          <p>Рисуем тушью мотыльков, полевые цветы и рыб. Выберите рисунок из альбома или расскажите, что хотите набить.</p>
+          <a href="#flash">Примерить эскиз ↓</a>
         </div>
         <img class="intro-photo" src="hero.webp" alt="Мастер наносит рисунок на предплечье" width="1536" height="1024" fetchpriority="high">
       </div>
       <div class="catalogue-bar" id="gallery">
-        <h2 id="gallery-title">Три работы</h2>
+        <h2 id="gallery-title">На коже</h2>
         <div class="filters" hidden role="group" aria-label="Фильтр категорий">
           <button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button>
           <button type="button" class="filter" data-filter="Графика" aria-pressed="false">Графика</button>
@@ -540,7 +682,7 @@
         <article class="card" data-category="Графика">
           <div class="card-info"><h3>Ботанический блэкворк</h3><small>Графика</small></div>
           <div class="art">
-            <img src="work-1.webp" alt="Чёрный рисунок мотылька и цветов на предплечье" width="504" height="660" fetchpriority="high">
+            <img src="work-1.webp" alt="Чёрный рисунок мотылька и цветов на предплечье" width="550" height="733" fetchpriority="high">
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Рассмотреть: Ботанический блэкворк" data-title="Ботанический блэкворк" data-desc="Мотылёк среди цветов. Между чёрными крыльями и листьями мастер оставил просветы кожи.">
               <span aria-hidden="true">Рассмотреть ↗</span>
             </button>
@@ -549,7 +691,7 @@
         <article class="card" data-category="Минимализм">
           <div class="card-info"><h3>Тонкие линии</h3><small>Минимализм</small></div>
           <div class="art">
-            <img src="work-2.webp" alt="Небольшой рисунок ветки на запястье" width="504" height="660">
+            <img src="work-2.webp" alt="Небольшой рисунок ветки на запястье" width="550" height="733">
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Рассмотреть: Тонкие линии" data-title="Тонкие линии" data-desc="Небольшая ветка на запястье. Стебель повторяет изгиб руки, листья очерчены в одну линию.">
               <span aria-hidden="true">Рассмотреть ↗</span>
             </button>
@@ -558,7 +700,7 @@
         <article class="card" data-category="Графика">
           <div class="card-info"><h3>Цветная графика</h3><small>Графика</small></div>
           <div class="art">
-            <img src="work-3.webp" alt="Красные и чёрные листья на предплечье" width="504" height="660">
+            <img src="work-3.webp" alt="Красные и чёрные листья на предплечье" width="550" height="733">
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Рассмотреть: Цветная графика" data-title="Цветная графика" data-desc="Красные и чёрные листья вдоль предплечья. Контур остаётся открытым, а цвет выделяет отдельные части ветки.">
               <span aria-hidden="true">Рассмотреть ↗</span>
             </button>
@@ -567,12 +709,188 @@
       </div>
     </section>
 
+      <svg class="flash-library" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="wing">
+            <path fill="var(--ground)" stroke-width="2.1" d="M-5 167C-27 188-102 174-97 224Q-94 248-70 257L-64 253Q-45 267-47 309C-48 322-59 332-51 363Q-43 341-37 336C-22 319-26 298-25 279Q-25 242-12 230Q-3 220-2 188Z"/>
+            <path fill="currentColor" d="M-94 211C-85 192-71 183-38 181Q-62 202-71 224C-79 238-59 244-58 248Q-58 236-53 237C-34 247-33 277-35 299Q-34 319-50 351Q-46 327-44 319C-39 277-50 256-64 251C-92 240-98 222-94 211Z"/>
+            <path d="M-10 180Q-71 207-91 222M-6 184Q-63 209-64 253M-8 193Q-59 227-43 278M-18 205Q-34 236-29 280M-47 338Q-35 320-32 303M-39 235Q-26 251-31 290"/>
+            <path d="M-13 182Q-62 207-90 215M-14 186Q-67 217-80 236M-12 192Q-51 224-53 255M-30 215Q-48 238-40 263M-27 220Q-44 259-36 273" stroke-dasharray=".1 3" stroke-width="2"/>
+            <ellipse cx="-46" cy="214" rx="13" ry="17" fill="var(--ground)" transform="rotate(32 -46 214)"/>
+            <path d="M-44 201C-55 203-61 224-48 226Q-39 227-37 213Q-46 228-50 215Q-52 208-44 201Z" fill="currentColor"/>
+            <circle cx="-44" cy="211" r="2.5" fill="currentColor"/>
+            <path fill="var(--ground)" stroke-width="2.2" d="M-4 155C-43 114-87 87-143 86Q-140 104-134 119L-135 123Q-130 144-115 161Q-113 170-95 181C-82 194-64 191-47 182Q-26 182-5 171Z"/>
+            <path fill="currentColor" d="M-138 90Q-62 99-6 157Q-73 115-115 110Q-85 121-47 146Q-107 113-134 113Z"/>
+            <path fill="currentColor" d="M-131 117C-122 150-94 192-61 185Q-96 182-113 140L-115 146L-121 128L-124 134Z"/>
+            <path d="M-8 165Q-60 130-139 106M-8 163Q-66 141-131 126M-8 164Q-73 147-117 144M-13 166Q-77 159-111 160M-8 168Q-60 164-94 178M-8 172Q-40 171-69 187M-96 107Q-86 129-59 137M-64 126C-69 143-75 151-92 164M-112 118Q-95 122-92 145Q-84 166-76 169"/>
+            <path d="M-127 113Q-79 130-40 151M-117 132Q-77 142-30 158M-110 150L-30 163M-89 170Q-67 165-35 167M-58 178Q-44 173-16 171" stroke-dasharray=".1 3.2" stroke-width="2.2"/>
+            <ellipse fill="var(--ground)" cx="-76" cy="141" rx="22" ry="14" transform="rotate(28 -76 141)" stroke-width="1.7"/>
+            <ellipse fill="currentColor" cx="-76" cy="141" rx="15" ry="10" transform="rotate(28 -76 141)"/>
+            <path d="M-82 146Q-90 136-79 135Q-88 142-77 148Z" stroke="none" fill="var(--ground)"/>
+            <circle fill="var(--ground)" stroke="none" cx="-69" cy="139" r="2.2"/>
+            <path d="M-121 120l7 3M-112 149l12 2M-84 179l3 2M-88 225l5 8M-70 241l5 4M-47 268l4 15M-48 324l5-13" stroke="var(--ground)"/>
+          </g>
+          <g id="flash-moth" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(150)">
+              <path d="M0 26V99M-51 68H51M0 249V354M-18 306H18" stroke-width=".7"/>
+              <circle cy="68" r="39" stroke-dasharray=".1 4.7" stroke-width="2.5"/>
+              <circle cy="68" r="33" fill="var(--ground)"/>
+              <path d="M-8 39A30 30 0 1 0 28 79A29 29 0 0 1-8 39Z" fill="currentColor"/>
+              <path d="M6 48Q6 63-4 63Q6 63 6 79Q6 63 17 63Q6 63 6 48ZM0 290L5 306 0 326-5 306Z" fill="currentColor"/>
+              <circle cy="14" r="3" fill="currentColor"/><circle cy="270" r="5"/><circle cy="342" r="3" fill="currentColor"/>
+              <path d="M-101 39V80M-111 60H-91M101 39V80M111 60H91M-117 221V250M-125 235H-109M117 221V250M125 235H109"/>
+              <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+              <path d="M-2 148Q-6 106-42 107Q-51 112-57 105Q-34 91-13 111Q-1 124-2 148ZM2 148Q6 106 42 107Q51 112 57 105Q34 91 13 111Q1 124 2 148Z" fill="currentColor"/>
+              <path d="M0 144Q16 151 8 179Q16 208 0 239Q-16 208-8 179Q-16 151 0 144Z" fill="currentColor"/>
+              <path d="M-6 154Q0 148 6 154M-6 169Q0 161 6 169M-7 182Q0 178 7 182M-7 191Q0 187 7 191M-6 200Q0 196 6 200M-5 209Q0 205 5 209M-4 217Q0 213 4 217" stroke="var(--ground)"/>
+            </g>
+          </g>
+          <g id="leaf" fill="var(--ground)">
+            <path d="M0 0Q-16-5-17-24L-14-23Q-18-35-16-44L-13-41Q-12-52 0-71Q11-58 13-38L16-41Q19-30 13-23L17-24Q17-6 0 0Z" stroke-width="1.6"/>
+            <path d="M0 2Q7-27 0-71M1-7L-12-22M3-16L-13-35M3-28L-10-47M3-38L-6-53M2-49L-2-61M1-5L13-16M3-16L13-28M4-26L11-39M3-36L8-49M2-48L5-53"/>
+            <path d="M-3-7L-8-17M-4-16L-11-27M-4-26L-11-38M-3-38L-8-48M6-9L11-15M7-20L13-29M6-30L10-39" stroke-width=".7"/>
+            <path d="M-4-3Q-4-10-14-20Q-11-9-4-3ZM2-4Q8-11 13-14L13-11ZM2-26L-9-44 1-34ZM-13-33L-7-28-14-39Z" fill="currentColor"/>
+          </g>
+          <g id="petal">
+            <path d="M0 0C-17-5-45-36-36-59Q-27-77-7-71L0-66Q15-76 24-67Q42-60 32-35Q26-15 0 0Z" fill="var(--ground)" stroke-width="1.7"/>
+            <path d="M0-1Q-19-14-25-47M-1-1Q-10-20-11-33M1-4Q-4-28 0-50M0-1Q13-21 17-44M2-3Q21-24 26-46M-9-22Q-27-45-23-61M9-26Q13-42 10-53M-12-64Q-28-67-31-54M21-62Q31-56 29-49"/>
+            <path d="M-10-10Q-36-34-31-52M-3-11L-15-46M4-12L5-55M11-17L22-42M-17-54L-14-44M18-55L19-52" stroke-dasharray=".1 3" stroke-width="2"/>
+            <path d="M-8-8L-19-37 0-11 6-37 7-14 18-30 7-7Z" fill="currentColor"/>
+          </g>
+          <g id="wild-rose">
+            <use href="#petal" transform="rotate(9)"/>
+            <use href="#petal" transform="rotate(78) scale(1.05)"/>
+            <use href="#petal" transform="rotate(147) scale(.93)"/>
+            <use href="#petal" transform="rotate(223)"/>
+            <use href="#petal" transform="rotate(290) scale(1.05)"/>
+            <circle r="19" fill="var(--ground)"/>
+            <circle r="17" stroke-dasharray=".1 6" stroke-width="4"/>
+            <circle r="13" stroke-dasharray=".1 5" stroke-width="4"/>
+            <circle r="8" fill="currentColor"/>
+            <path d="M-3-6V-2M2-6V-3M-5 1L-4 4M0 0V3M4-1L5 1" stroke="var(--ground)" stroke-width="2"/>
+          </g>
+          <g id="flash-rose" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M62 369C83 283 203 226 153 130Q139 84 162 48M109 294Q166 267 209 279Q218 241 250 210M161 159Q199 110 226 102M147 185Q98 114 68 123M93 316Q84 282 55 245" stroke-width="2.7"/>
+            <path d="M68 348Q83 326 130 290Q169 250 162 209M141 268Q173 261 186 274M124 277Q112 251 102 242M86 287Q89 264 85 245M153 115L163 95 150 102ZM203 116L201 100 195 121ZM125 278L137 278 143 257ZM83 311L69 300 88 324Z" fill="currentColor"/>
+            <use href="#leaf" transform="translate(158 70) rotate(34)"/>
+            <use href="#leaf" transform="translate(151 101) rotate(-23)"/>
+            <use href="#leaf" transform="translate(184 129) rotate(14) scale(.85)"/>
+            <use href="#leaf" transform="translate(210 111) rotate(57) scale(1.1)"/>
+            <use href="#leaf" transform="translate(206 111) rotate(100) scale(.85)"/>
+            <use href="#leaf" transform="translate(113 139) rotate(-18)"/>
+            <use href="#leaf" transform="translate(98 134) rotate(-47)"/>
+            <use href="#leaf" transform="translate(245 220) rotate(31)"/>
+            <use href="#leaf" transform="translate(235 241) rotate(76) scale(.75)"/>
+            <use href="#leaf" transform="translate(65 252) rotate(-30) scale(.85)"/>
+            <use href="#leaf" transform="translate(85 291) rotate(-52) scale(1.1)"/>
+            <use href="#leaf" transform="translate(157 274) rotate(119) scale(1.1)"/>
+            <use href="#leaf" transform="translate(130 291) rotate(150)"/>
+            <use href="#wild-rose" transform="translate(210 266) rotate(32) scale(.67)"/>
+            <use href="#wild-rose" transform="translate(133 191) rotate(-9) scale(1.12)"/>
+            <path d="M47 64V101M37 82H57M269 282V320M257 301H281M142 339V370M133 355H151"/>
+            <circle cx="284" cy="154" r="3"/><circle cx="272" cy="144" r="1.6" fill="currentColor"/><circle cx="20" cy="230" r="2.8" fill="currentColor"/>
+          </g>
+          <g id="flash-koi" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <g stroke="var(--vermilion)">
+              <circle cx="157" cy="153" r="124" stroke-width=".9"/>
+              <path d="M36 124A124 124 0 0 1 208 40M19 240Q151 218 275 241Q306 249 229 253M174 326C-51 348-19 371 197 361Q248 358 261 352M208 65Q308 80 192 88M90 64Q-19 84 87 90"/>
+              <path d="M258 188A110 110 0 0 1 208 248M46 166Q66 245 137 263" stroke-width="3" stroke-dasharray=".1 5"/>
+              <circle cx="74" cy="122" r="22" fill="var(--vermilion)"/>
+            </g>
+            <path d="M153 94Q205 140 172 195C233 170 290 252 241 301C212 332 196 304 156 339C170 289 240 287 220 257Q215 230 176 238Q105 256 73 300Q55 316 52 334C17 293 39 227 91 214Q140 181 110 138Z" fill="var(--ground)" stroke-width="2.4"/>
+            <path d="M123 183Q145 145 171 160L154 170L160 179L144 185L152 190L127 203Q107 206 96 217ZM219 237Q242 250 218 277Q243 259 224 238Z" fill="currentColor"/>
+            <path d="M69 121Q39 136 33 177Q66 174 104 141ZM151 101Q198 44 257 104Q242 111 239 122Q208 107 181 133Z" fill="var(--ground)" stroke-width="2.1"/>
+            <path d="M43 171Q51 145 83 126M58 164Q69 145 88 139M69 162L97 141M170 100Q205 81 242 106M178 108Q223 95 234 110M181 115Q220 104 231 113"/>
+            <path d="M168 97Q208 72 240 96M52 157L73 136M69 149L84 138" stroke-dasharray=".1 4" stroke-width="2.2"/>
+            <path d="M103 134Q75 134 72 115Q67 96 91 60L123 20Q134 11 150 29Q176 54 175 85Q174 130 157 143Q128 166 103 134Z" fill="var(--ground)" stroke-width="2.2"/>
+            <path d="M78 90Q84 122 128 116Q154 113 169 77M96 124Q116 146 136 131L128 122M152 129Q169 108 166 95"/>
+            <path d="M108 45Q121 10 151 41Q139 12 128 20Q118 25 108 45Z" fill="currentColor"/>
+            <path d="M116 32Q97 3 66 44Q46 69 22 54M146 36Q172 7 218 33Q259 48 271 11M69 36Q54 45 38 41M196 24Q220 18 243 38"/>
+            <g fill="currentColor">
+              <ellipse cx="93" cy="73" rx="7" ry="10" transform="rotate(29 93 73)"/><ellipse cx="154" cy="65" rx="6" ry="9"/>
+              <path d="M84 67Q90 50 107 61Q94 56 84 67ZM142 56Q158 43 165 61Q155 51 142 56Z"/>
+            </g>
+            <g fill="var(--vermilion)" stroke="none">
+              <path d="M113 56Q126 37 140 54L135 68Q145 78 129 98Q114 111 105 93Q100 86 110 75Z"/>
+              <path d="M122 146C127 152 156 142 159 131Q194 168 166 199C145 212 162 193 145 184Q129 168 122 146ZM192 197Q230 193 249 223Q232 218 231 246Q213 224 192 231L165 222Q157 206 192 197ZM75 222Q98 205 113 213L81 255Q50 274 49 296Q29 250 75 222ZM223 286Q249 270 243 244Q260 260 245 290L217 306Z"/>
+            </g>
+            <g stroke-width="1.25">
+              <path d="M118 152q8 18 18 5q12 11 17-8q10 6 13-5M119 168q7 8 10-4q10 11 19-4q9 8 13-5q10 4 12-1M115 186q14 6 15-12q10 16 22 0q7 7 16-8q10 8 13 1M105 203q12 3 16-11q7 15 19-7q13 13 18-3q9 3 12-6q10 5 11-2M123 219q12-1 10-17q11 11 19-8q7 8 15-4M135 227q9-2 9-15q9 8 17-9q13 8 15-5M142 237q15 3 13-13q16 5 17-9q14-3 8-17M166 238q7 3 7-12q16 1 15-13q9-3 3-13M186 236q15 3 13-11q9-4 4-15q11 1 8-9M206 237q9-2 6-16q9-3 6-11M217 243q12-5 9-16q13 2 9-9M227 249q14-3 14-16q9 5 11 0M229 262q15-2 16-12q12 8 12-3M232 274q9-6 19-3M218 287q14-9 24-3"/>
+              <path d="M41 315Q34 255 100 219M47 304Q54 246 121 213M54 291Q74 240 132 223M54 315Q69 260 133 232M66 305Q91 265 134 240M170 323Q202 302 226 297M181 316Q235 295 251 273M170 336Q183 315 228 310"/>
+              <path d="M85 95Q93 111 111 111M110 129Q120 135 128 131M154 111Q160 103 160 94M105 54L114 42M170 183L175 176M151 220L201 222M62 264Q66 241 90 233" stroke-dasharray=".1 4" stroke-width="2.5"/>
+            </g>
+            <circle cx="31" cy="192" r="4"/><circle cx="20" cy="183" r="2"/><circle cx="262" cy="159" r="6"/><circle cx="279" cy="140" r="3"/>
+          </g>
+        </defs>
+      </svg>
+    <section class="flash" id="flash" aria-labelledby="flash-title">
+      <div class="wrap sketch">
+        <div class="sketch-title">
+          <h2 id="flash-title">Лист эскизов</h2>
+          <p>Посмотрите, как ляжет рисунок на предплечье. Масштаб примерный. Перед сеансом мастер распечатает эскиз в нескольких размерах и приложит к руке.</p>
+        </div>
+        <div class="sketch-sample">
+          <div class="sheet-legend" aria-hidden="true"><span>Тихий шум</span><span id="sheet-number">01 / 03</span></div>
+          <svg class="study" viewBox="0 0 420 450" role="img" aria-label="Ночная бабочка с полумесяцем между усиками">
+            <g class="arm" stroke="#674f41" fill="none" stroke-width="1.25" stroke-linecap="round">
+              <path d="M75-2Q60 45 87 160C112 262 123 310 126 375Q113 397 124 422L132 452H297L290 415Q306 394 294 373C294 296 323 197 334 148Q355 41 344-2Z" fill="#e2bb9d" stroke-width="1.7"/>
+              <path d="M90 1Q79 55 95 137M105 189Q132 272 134 349M153 199Q162 243 172 295M285 365Q291 306 307 234M314 200Q329 137 323 104M333 56Q336 25 329 2M178 30Q238 45 296 21M149 22Q213 40 242 26M165 3Q204 15 236 9"/>
+              <path d="M132 374Q165 402 252 378M170 395Q207 406 286 378M144 412Q211 419 279 396M179 411Q248 415 278 398M202 374Q196 298 180 266M229 380Q246 315 241 276M142 379Q160 387 184 386M263 448Q260 430 280 417M156 423L164 448M132 393L124 413"/>
+              <path d="M85 2Q70 46 95 154M101 165Q121 265 126 294M123 242Q136 277 139 348M154 401Q215 413 266 395M322 195Q339 116 341 69M307 206Q291 271 290 304" stroke-dasharray=".1 4" stroke-width="2.3"/>
+              <path d="M43 69V358M37 69H49M37 358H49M39 141H47M39 213H47M39 285H47" stroke-width="1"/>
+              <path d="M40 77V355" stroke-width="3" stroke-dasharray="1 8"/>
+            </g>
+            <g transform="translate(210 223)">
+              <g id="drawing">
+                <use href="#flash-moth" x="-150" y="-190"/>
+              </g>
+            </g>
+          </svg>
+          <div class="sheet-legend" aria-hidden="true"><span class="sketch-name">Лунный мотылёк</span><span id="sample-scale">На бумаге</span></div>
+        </div>
+        <div class="flash-pick">
+          <div class="flash-list" role="group" aria-label="Выберите эскиз">
+            <button type="button" class="motif" data-id="moth" aria-pressed="true" disabled>
+              <svg viewBox="0 0 300 380" aria-hidden="true"><use href="#flash-moth"/></svg>
+              Мотылёк
+            </button>
+            <button type="button" class="motif" data-id="rose" aria-pressed="false" disabled>
+              <svg viewBox="0 0 300 380" aria-hidden="true"><use href="#flash-rose"/></svg>
+              Шиповник
+            </button>
+            <button type="button" class="motif" data-id="koi" aria-pressed="false" disabled>
+              <svg viewBox="0 0 300 380" aria-hidden="true"><use href="#flash-koi"/></svg>
+              Карп кои
+            </button>
+          </div>
+          <div class="try-on" hidden>
+            <h3 class="sketch-name">Лунный мотылёк</h3>
+            <p id="motif-details">Если хочется эскиз поменьше, можно оставить только крылья и месяц. Мелкие штрихи по краям лучше убрать.</p>
+            <div class="measurement">
+              <label for="height">Высота рисунка</label>
+              <output for="height" id="sketch-cm">10 см</output>
+            </div>
+            <input id="height" type="range" min="6" max="14" step="1" value="10">
+            <div class="view-options">
+              <button id="sample-paper" type="button" aria-pressed="true">На листе</button>
+              <button id="sample-arm" type="button" aria-pressed="false">На руке</button>
+              <button id="sample-mirror" type="button" aria-pressed="false">Отразить</button>
+            </div>
+            <button id="use-sketch" type="button">Добавить в описание ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="end wrap" aria-labelledby="brief-title">
-      <div>
+      <div class="brief-aside">
         <h2 id="brief-title">Описание для мастера</h2>
-        <p>Где будет татуировка и что на ней изобразить? Стиль можно взять из галереи.</p>
+        <p class="brief-caption">Мастеру проще представить вашу идею, если он знает место и примерный размер рисунка. Если сомневаетесь, так и напишите.</p>
+        <p class="brief-point">Уже есть татуировки рядом? Упомяните их, чтобы мастер мог учесть, сколько осталось места.</p>
+        <p class="brief-point"><a href="#flash">Посмотреть эскизы ↑</a></p>
       </div>
       <p class="noscript-note" id="form-fallback">Для подготовки описания включите JavaScript.</p>
+      <div class="brief-aside">
       <form id="tattoo-brief" class="interactive" hidden>
         <label>Стиль
           <select name="style" required>
@@ -594,14 +912,25 @@
         <label class="wide">Что хотите изобразить <span>(необязательно)</span>
           <textarea name="idea" rows="3" maxlength="300" placeholder="Например, ветка полыни в тонких линиях"></textarea>
         </label>
+        <label class="wide favorite-option sketch-option" hidden>
+          <input type="checkbox" name="sketch" value="">
+          <span>Добавить эскиз<br><span id="sketch-label"></span></span>
+        </label>
         <label class="wide favorite-option" hidden>
           <input type="checkbox" name="references" checked>
           <span>Упомянуть работы из избранного<br><span id="picked-names"></span></span>
         </label>
         <button type="submit" class="button wide">Собрать описание</button>
-        <p class="wide form-note">Описание появится на этой странице. Его можно скопировать.</p>
-        <div class="wide result" id="brief-result" role="status" tabindex="-1" hidden></div>
+        <p class="wide form-note">Текст останется на этой странице. Мастеру он не отправится.</p>
       </form>
+        <div class="wide result-tools-wrap" id="brief-result" tabindex="-1" hidden>
+          <div class="result" id="brief-text" role="status"></div>
+          <div class="result-tools">
+            <button type="button" class="button secondary" id="copy-description">Скопировать</button>
+            <span id="copy-result" role="status"></span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -691,7 +1020,7 @@
       });
       document.querySelector('#saved-count').textContent = saved.size;
       document.querySelector('.gallery-note').hidden = activeFilter !== favoriteFilter || saved.size > 0;
-      document.querySelector('.favorite-option').hidden = saved.size === 0;
+      brief.elements.references.closest('label').hidden = saved.size === 0;
       document.querySelector('#picked-names').textContent = savedNames();
     }
     function savedNames() {
@@ -728,14 +1057,47 @@
     refreshGallery();
 
     let zoom = 1, x = 0, y = 0;
+    // A strict 1:1 device pixel cap leaves no zoom at all on 3x phones.
+    // Aim for 1.6 pixels per CSS pixel on phones. A tablet can still zoom
+    // by 35% as long as that does not exceed the intrinsic dimensions.
+    const density = () => Math.min(1.6, Math.max(1, window.devicePixelRatio || 1));
+    // The image is letterboxed. Use the actual drawn rectangle for pan limits.
+    function photoMetrics() {
+      const dpr = density();
+      const width = enlarged.naturalWidth || 1086;
+      const height = enlarged.naturalHeight || 1448;
+      const fit = Math.min(enlarged.clientWidth / width, enlarged.clientHeight / height);
+      return {
+        width: width * fit,
+        height: height * fit,
+        max: fit ? Math.max(1, Math.min(2.4, 1 / fit, Math.max(1.35, 1 / (fit * dpr)))) : 1
+      };
+    }
     function setView(scale = 1, dx = 0, dy = 0) {
-      zoom = Math.min(4, Math.max(1, scale));
+      const photo = photoMetrics();
+      const native = photo.max < 1.02;
+      zoom = native ? 1 : Math.min(photo.max, Math.max(1, scale));
       const bound = (value, limit) => Math.min(limit, Math.max(-limit, value));
-      x = bound(dx, (zoom - 1) * enlarged.clientWidth / 2);
-      y = bound(dy, (zoom - 1) * enlarged.clientHeight / 2);
+      x = bound(dx, Math.max(0, photo.width * zoom - lens.clientWidth) / 2);
+      y = bound(dy, Math.max(0, photo.height * zoom - lens.clientHeight) / 2);
       enlarged.style.transform = `translate(${x}px,${y}px) scale(${zoom})`;
+      lens.toggleAttribute('data-native', native);
+      lens.setAttribute('aria-disabled', String(native));
       lens.toggleAttribute('data-zoomed', zoom > 1);
-      lens.querySelector('span').textContent = zoom > 1 ? 'Весь рисунок −' : 'Крупный план ＋';
+      lens.querySelector('span').textContent = native ? 'Максимальный размер' :
+        (zoom > 1 ? 'Весь рисунок −' : 'Крупный план ＋');
+    }
+    function fitNative() {
+      enlarged.style.maxWidth = (enlarged.naturalWidth || 1086) + 'px';
+      enlarged.style.maxHeight = (enlarged.naturalHeight || 1448) + 'px';
+      setView(zoom, x, y);
+    }
+    enlarged.addEventListener('load', fitNative);
+    enlarged.addEventListener('error', () => {
+      if (enlarged.src.endsWith('-hd.webp')) enlarged.src = enlarged.src.replace('-hd.webp', '.webp');
+    });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => { if (modal.open) fitNative(); }).observe(lens);
     }
     function fullView(full) {
       modal.toggleAttribute('data-full', full);
@@ -754,7 +1116,7 @@
       fullView(false);
       if (activeFilter === favoriteFilter && document.activeElement === document.body) favoriteFilter.focus();
     });
-    window.addEventListener('resize', () => { if (modal.open) setView(zoom, x, y); });
+    window.addEventListener('resize', () => { if (modal.open) fitNative(); });
     function showWork(index) {
       current = (index + selection.length) % selection.length;
       const button = selection[current];
@@ -763,7 +1125,8 @@
       setSaveLabel();
       copy.textContent = button.dataset.desc;
       const image = button.closest('.card').querySelector('img');
-      enlarged.src = image.src;
+      enlarged.src = image.src.replace('.webp', '-hd.webp');
+      enlarged.loading = 'eager';
       enlarged.alt = image.alt;
       position.textContent = `${current + 1} / ${selection.length}`;
       navigation.hidden = selection.length < 2;
@@ -795,7 +1158,7 @@
       const {cx, cy, distance} = gesture();
       if (Math.hypot(cx - drag.cx, cy - drag.cy) > 8) suppressTap = true;
       if (!suppressTap || (drag.zoom === 1 && pointers.size < 2)) return;
-      const scale = Math.min(4, Math.max(1, drag.zoom * distance / drag.distance));
+      const scale = Math.min(photoMetrics().max, Math.max(1, drag.zoom * distance / drag.distance));
       lens.classList.add('moving');
       setView(scale, cx - (drag.cx - drag.x) * scale / drag.zoom, cy - (drag.cy - drag.y) * scale / drag.zoom);
     });
@@ -822,7 +1185,9 @@
       const area = lens.getBoundingClientRect();
       const dx = event.detail ? area.left + area.width / 2 - event.clientX : 0;
       const dy = event.detail ? area.top + area.height / 2 - event.clientY : 0;
-      setView(2, dx, dy);
+      const scale = Math.min(2, photoMetrics().max);
+      const anchored = event.target.id !== 'lens-action';
+      setView(scale, anchored ? dx * (scale - 1) : 0, anchored ? dy * (scale - 1) : 0);
     });
     modal.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || selection.length < 2) return;
@@ -838,6 +1203,7 @@
       selection = [...openers].filter(item => !item.closest('.card').hidden);
       showWork(selection.indexOf(button));
       modal.showModal();
+      fitNative();
     }));
 
     document.querySelector('#close').addEventListener('click', () => modal.close());
@@ -852,6 +1218,123 @@
       style.scrollIntoView({ block: 'center' });
     });
 
+    const flash = document.querySelector('#flash');
+    const motifs = [...flash.querySelectorAll('.motif')];
+    const sample = flash.querySelector('.sketch-sample');
+    const trial = flash.querySelector('#sample-arm');
+    const mirror = flash.querySelector('#sample-mirror');
+    const drawing = flash.querySelector('#drawing');
+    const height = flash.querySelector('#height');
+    const paper = flash.querySelector('#sample-paper');
+    const quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sketches = {
+      moth: {
+        name: 'Лунный мотылёк', style: 'Ботанический блэкворк',
+        alt: 'Ночная бабочка с полумесяцем между усиками',
+        text: 'Если хочется эскиз поменьше, можно оставить только крылья и месяц. Мелкие штрихи по краям лучше убрать.'
+      },
+      rose: {
+        name: 'Шиповник', style: 'Тонкие линии',
+        alt: 'Изогнутая ветка шиповника с двумя цветками',
+        text: 'Ветка чуть изгибается. Попробуйте отразить её и посмотрите, какой изгиб вам ближе.'
+      },
+      koi: {
+        name: 'Карп кои', style: 'Цветная графика',
+        alt: 'Красно-белый карп, плывущий вверх сквозь круги на воде',
+        text: 'Лучше оставить вокруг хвоста немного места. Тогда вдоль руки поместятся и длинные круги на воде.'
+      }
+    };
+    let motif = motifs[0];
+    const pressed = button => button.getAttribute('aria-pressed') === 'true';
+    function preview(onArm) {
+      const sketch = sketches[motif.dataset.id];
+      const size = height.value + ' см';
+      const scale = onArm ? height.valueAsNumber * 15 / 350 : 1;
+      trial.setAttribute('aria-pressed', String(onArm));
+      paper.setAttribute('aria-pressed', String(!onArm));
+      sample.classList.toggle('on-arm', onArm);
+      sample.querySelector('.study').setAttribute('aria-label',
+        sketch.alt + (onArm ? ' на предплечье, ' + size : ' на листе') + (pressed(mirror) ? ', зеркально' : ''));
+      drawing.style.transform = 'scale(' + (pressed(mirror) ? -scale : scale) + ',' + scale + ')';
+      sample.querySelector('#sample-scale').textContent = onArm ? size : 'На бумаге';
+      height.setAttribute('aria-valuetext', size);
+      flash.querySelector('#sketch-cm').value = size;
+    }
+    function develop(element) {
+      if (quiet.matches || !element.animate) return;
+      element.animate([{opacity:.55, transform:'translateY(7px)'},{opacity:1,transform:'none'}],
+        {duration:420, easing:'ease-out'});
+    }
+    motifs.forEach((button, index) => {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        motif = button;
+        const id = button.dataset.id;
+        const sketch = sketches[id];
+        motifs.forEach(item => item.setAttribute('aria-pressed', String(item === motif)));
+        drawing.querySelector('use').setAttribute('href', '#flash-' + id);
+        flash.querySelectorAll('.sketch-name').forEach(el => el.textContent = sketch.name);
+        flash.querySelector('#motif-details').textContent = sketch.text;
+        sample.querySelector('#sheet-number').textContent = '0' + (index + 1) + ' / 03';
+        preview(pressed(trial));
+        develop(sample.querySelector('.study'));
+      });
+    });
+    trial.addEventListener('click', () => preview(true));
+    paper.addEventListener('click', () => preview(false));
+    mirror.addEventListener('click', () => {
+      mirror.setAttribute('aria-pressed', String(!pressed(mirror)));
+      preview(pressed(trial));
+    });
+    height.addEventListener('input', () => {
+      if (pressed(trial)) sample.classList.add('adjusting');
+      preview(true);
+    });
+    for (const action of ['change', 'blur', 'pointercancel']) {
+      height.addEventListener(action, () => sample.classList.remove('adjusting'));
+    }
+    flash.querySelector('#use-sketch').addEventListener('click', () => {
+      const sketch = sketches[motif.dataset.id];
+      const line = '«' + sketch.name + '», ' + height.value + ' см' + (pressed(mirror) ? ', зеркально' : '');
+      brief.elements.style.value = sketch.style;
+      brief.elements.placement.value = 'Предплечье';
+      brief.elements.sketch.checked = true;
+      brief.elements.sketch.value = line;
+      brief.querySelector('.sketch-option').hidden = false;
+      brief.querySelector('#sketch-label').textContent = line;
+      output.hidden = true;
+      brief.elements.style.focus({preventScroll:true});
+      brief.scrollIntoView({block:'center'});
+    });
+    flash.querySelector('.try-on').hidden = false;
+    preview(false);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(items => {
+        for (const entry of items) {
+          if (entry.isIntersecting) develop(entry.target);
+        }
+      }, {threshold:.2});
+      [...document.querySelectorAll('.art, .study, .brief-aside')].forEach(el => observer.observe(el));
+    }
+
+    const copyButton = document.querySelector('#copy-description');
+    const copied = document.querySelector('#copy-result');
+    const draft = document.querySelector('#brief-text');
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(draft.textContent);
+        copied.textContent = 'Текст скопирован';
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(draft);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copied.textContent = 'Текст выделен. Выберите «Копировать».';
+      }
+    });
+
     brief.addEventListener('submit', event => {
       event.preventDefault();
       const { style, placement, idea } = brief.elements;
@@ -860,10 +1343,12 @@
         'Стиль: ' + style.value,
         'Расположение: ' + placement.value,
       ];
+      if (brief.elements.sketch.checked) lines.push('Эскиз из альбома — ' + brief.elements.sketch.value);
       if (saved.size && brief.elements.references.checked) lines.push('Примеры из галереи: ' + savedNames());
       if (idea.value.trim()) lines.push('Идея: ' + idea.value.trim());
       output.hidden = false;
-      output.textContent = lines.join('\n');
+      draft.textContent = lines.join('\n');
+      copied.textContent = '';
       output.focus({ preventScroll: true });
       output.scrollIntoView({ block: 'center' });
     });

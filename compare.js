@@ -4,20 +4,20 @@
     {
       text:'На маленьком экране цена и кнопка уходили за край. Теперь каждая услуга занимает свою строку, а записаться можно одной рукой.',
       before:'<b>Студия массажа</b><div>Массаж спины　 30 мин　　　 1 800 ₽　 Запись</div><div>Общий массаж　 60 мин　　　 3 200 ₽　 Запись</div><div>Массаж лица　　 45 мин　　　 2 300 ₽　 Запись</div>',
-      after:'<b>Массаж спины</b><span>30 минут　·　1 800 ₽</span><em>Выбрать время　↗</em>'
+      after:'<svg viewBox="0 0 86 130" fill="none" stroke="#755642" stroke-width="1.1"><circle cx="41" cy="58" r="39" fill="#eed0a6" stroke="none"/><path d="M28 119Q56 93 42 21M43 40Q53 19 39 5Q33 22 43 40ZM44 50Q47 27 66 27Q61 45 44 50ZM46 60Q45 33 24 31Q25 51 46 60ZM46 74Q56 43 75 50Q67 65 46 74ZM44 82Q40 52 13 54Q26 75 44 82ZM41 97Q61 66 73 78Q62 93 41 97ZM39 103Q36 80 7 78Q17 98 39 103Z"/></svg><b>Массаж спины</b><span>30 минут　·　1 800 ₽</span><em>Выбрать время　↗</em>'
     },
     {
-      text:'Вместо пяти одинаковых ссылок на первом экране — крупная фотография, название услуги и один понятный переход к работам.',
+      text:'На старой странице можно было только догадываться, что продаёт салон. Сейчас видны сами светильники и ссылка на коллекцию.',
       before:'<b>СВЕТ • САЛОН</b><span>ГЛАВНАЯ　 МАГАЗИН　 НОВОСТИ</span><span>О НАС　 КОНТАКТЫ</span><div>Добро пожаловать на наш сайт!</div>',
       after:'<b>Свет для дома</b><em>Коллекция　↗</em>'
     },
     {
       text:'Для первичной заявки достаточно выбрать время и оставить телефон. Обсудить детали можно, когда мастер перезвонит.',
       before:'<b>Анкета клиента</b><div>Фамилия, имя, отчество</div><div>Телефон и почта</div><div>Адрес проживания</div><div>Комментарий к визиту</div>',
-      after:'<b>Запись на стрижку</b><span>Пятница　·　14:30</span><span>+7 (___) ___-__-__</span><em>Записаться　↗</em>'
+      after:'<time>Июнь<i>18</i>Пятница</time><b>Запись на стрижку</b><span>14:30　·　45 мин</span><span>+7 (___) ___-__-__</span><em>Записаться　↗</em>'
     },
     {
-      text:'Когда тарифов несколько, человеку легче сразу увидеть итог за все дни. Попробовать такой расчёт можно в «Кадре 24».',
+      text:'Камеру и свет оплачивают посменно. Выбираете три смены — сайт сам умножает оба тарифа на три. Так работает смета в «Кадре 24».',
       before:'<b>Тарифы проката</b><div>Комплект — 4 200 руб./смена</div><div>Свет — 1 500 руб./смена</div><div>Звук — 1 200 руб./смена</div>',
       after:'<b>Камера и свет</b><span>−　　 3 смены　　 +</span><strong>17 100 ₽</strong><em>Сохранить смету　↓</em>'
     }
@@ -29,6 +29,8 @@
     range.value = value;
     range.setAttribute('aria-valuetext','До '+value+'%, после '+(100-value)+'%');
     split.style.setProperty('--divide',value+'%');
+    if (+value===0 || +value===100) split.dataset.edge=+value ? 'before' : 'after';
+    else delete split.dataset.edge;
   }
   function show(index) {
     choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
@@ -37,7 +39,10 @@
     block.querySelector('.old').innerHTML = '<div>'+sample.before+'</div>';
     block.querySelector('.new').innerHTML = '<div>'+sample.after+'</div>';
     split.dataset.mode = index;
-    slide(40);
+    slide(36);
+    if (!block.hidden && split.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      split.animate([{opacity:.72,scale:'.987'}, {opacity:1,scale:'1'}], {duration:360,easing:'ease-out'});
+    }
   }
   choices.forEach((button,i)=>button.onclick=()=>show(i));
   range.oninput=()=>slide(range.value);

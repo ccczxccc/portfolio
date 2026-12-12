@@ -142,7 +142,10 @@
   function updatePanel() {
     scheduled=false;
     const start=header.offsetHeight;
-    const active=targets.filter(t=>t.getBoundingClientRect().top<=start+80).pop();
+    const active=targets.filter(t=>{
+      const rect=t.getBoundingClientRect();
+      return rect.top<=start+80 && rect.bottom>start;
+    }).pop();
     panel.hidden=dialog.open || hero.getBoundingClientRect().bottom>start+80 ||
       contact.getBoundingClientRect().top<innerHeight || document.activeElement.matches('textarea,select,input[type="text"]');
     for(const a of links) {

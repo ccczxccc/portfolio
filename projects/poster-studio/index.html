@@ -583,7 +583,9 @@
         offset.disabled = !red.checked;
         sheet.classList.toggle('draggable', red.checked);
         reprint.disabled = !red.checked && !blue.checked;
-        const layers = [blue.checked && 'волны (' + blue.nextElementSibling.textContent + ')', red.checked && 'солнце (' + red.nextElementSibling.textContent + ')'].filter(Boolean);
+        const palette = lab.querySelector('[data-pair][aria-pressed="true"]');
+        const [waves, sun] = [['синие волны','красное солнце'], ['зелёные волны','жёлтое солнце'], ['лиловые волны','розовое солнце']][palette?.dataset.pair || 0];
+        const layers = [blue.checked && waves, red.checked && sun].filter(Boolean);
         board.setAttribute('aria-label', layers.length ? 'Пробный оттиск, ' + layers.join(' и ') : 'Чистая бумага');
       }
       offset.addEventListener('input', alignInk);

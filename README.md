@@ -6,11 +6,11 @@
 
 | Проект | Что можно попробовать |
 |---|---|
-| [Кадр 24](https://ccczxccc.github.io/portfolio/kadr24.html) | Собрать комплект для съёмки и сохранить смету |
-| [РИСО](https://ccczxccc.github.io/portfolio/poster-studio.html) | Совместить краски и примерить постер на стену |
-| [ЛУЧ](https://ccczxccc.github.io/portfolio/studio-light.html) | Сравнить освещение днём и вечером |
-| [Тихий шум](https://ccczxccc.github.io/portfolio/atelier-ink.html) | Сохранить рисунки и собрать описание для мастера |
-| [Форма](https://ccczxccc.github.io/portfolio/drive-care.html) | Отметить деталь автомобиля и узнать, что сфотографировать для оценки |
+| [Кадр 24](https://ccczxccc.github.io/portfolio/kadr24.html) | Сравнить четыре объектива на одной сцене и собрать смету на съёмку |
+| [РИСО](https://ccczxccc.github.io/portfolio/poster-studio.html) | Совместить краски, примерить постер на стену и посчитать тираж |
+| [ЛУЧ](https://ccczxccc.github.io/portfolio/studio-light.html) | Сравнить освещение днём и вечером, примерить подвес над своим столом |
+| [Тихий шум](https://ccczxccc.github.io/portfolio/atelier-ink.html) | Рассмотреть тату, примерить эскиз на руку и составить описание для мастера |
+| [Форма](https://ccczxccc.github.io/portfolio/drive-care.html) | Сравнить лак до и после полировки и подобрать услугу по состоянию кузова |
 
 [На компьютере](desktop.webp) · [На телефоне](mobile.webp) · [Написать Льву](https://t.me/levvxff)
 

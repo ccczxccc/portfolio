@@ -105,6 +105,7 @@
       text-decoration: none;
     }
     .nav { display: flex; flex-wrap: wrap; gap: clamp(8px, 2.4vw, 30px); }
+    .nav a[hidden] {display:none}
     .nav a {
       font-size: .86rem;
       text-underline-offset: .25em;
@@ -311,28 +312,53 @@
     .principles article { border-top: 1px solid var(--line); padding-top: 12px; }
     .principles h3 { margin: 0 0 5px; font-size: 1.06rem; }
     .principles p { margin: 0; color: var(--muted); }
-    .object-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
-    .object {
-      display: grid;
-      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-      align-items: center;
-      min-height: 152px;
-      background: #e9ded8;
-      border-radius: 8px;
+    .object-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 32px; }
+    .plate { overflow:hidden; background:#3d291b; border-radius:4px; }
+    .plate img { width:100%; height:auto; display:block; }
+    .object-copy { padding-top:22px; }
+    .object h3 { margin:0 0 8px; font:400 clamp(1.45rem,2.4vw,2.4rem)/1.18 Prata,Georgia,serif; letter-spacing:-.03em; }
+    .object p { margin:0; color:var(--muted); max-width:42ch; }
+    .object a,.scenes-extra button { display:inline-flex; gap:10px; align-items:center; min-height:44px; font-size:.91rem; font-weight:550; color:var(--accent); text-underline-offset:.25em; }
+    .object a { margin-top:10px; }
+    .scenes-extra { display:flex; flex-wrap:wrap; gap:0 20px; align-items:center; justify-content:space-between; }
+    .scenes-extra button { padding:0; border:0; background:none; text-decoration:underline; }
+    .scenes-extra [hidden] { display:none; }
+    .scenes-extra input { width:100%; padding:12px; font:inherit; }
+    .scenes-extra #second-source[aria-pressed=true] { color:#944310; }
+    .scenes-extra #second-source::before { content:"+"; display:grid; place-items:center; width:24px; height:24px; border:1px solid; border-radius:50%; font-size:1.03rem; }
+    .scenes-extra #second-source[aria-pressed=true]::before { content:"−"; }
+    .room[data-extra="wall"] > .evening-light, .room[data-extra="table"] > .dinner-light { opacity:var(--light-level,1); }
+    .scene-visual[data-mode="evening"] .room[data-extra="table"] > .evening-shadow { opacity:0; }
+    .installation { background:#271d19; color:#fff1df; }
+    .installation :focus-visible { outline-color:#ffd9ac; }
+    .installation .section { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:6vw; border:0; align-items:center; }
+    .installation h2 { text-wrap:balance; }
+    .installation p { color:#dfd2c2; margin:15px 0; max-width:52ch; }
+    .controls { margin-top:32px; }
+    .controls output { color:#ffd2a2; }
+    .controls input { accent-color:#f6bf88; }
+    .controls .light-control+.light-control { margin-top:12px; }
+    .elevation { display:block; width:100%; border:1px solid #fff4d529; background:radial-gradient(ellipse at 50% 70%,#70432f66,transparent 65%),#31261f; }
+    .pendant-result { display:block; margin-top:22px; font-size:clamp(1.08rem,1.6vw,1.5rem); letter-spacing:-.025em; color:#ffdbb0; }
+    .plan p { margin:6px 0 0; font-size:.9rem; }
+    .room-note { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin-bottom:30px; }
+    .room-note p { max-width:56ch; color:var(--muted); margin:0; }
+    #approach .plate { margin-bottom:36px; }
+    #approach .plate img { aspect-ratio:2.04; object-fit:cover; object-position:50% 63%; }
+    @container light-page (max-width:51rem) {
+      .installation .section { grid-template-columns:minmax(0,1fr); gap:15px; }
+      .controls { margin-top:20px; }
+      .controls .light-control+.light-control { margin-top:2px; }
+      .object-grid { grid-template-columns:1fr; }
+      #approach .plate img { aspect-ratio:1.12; }
     }
-    .object:nth-child(2) { background: #e5dbe2; }
-    .object { overflow: hidden; column-gap: clamp(12px, 1.8vw, 22px); }
-    .object-art {
-      align-self: stretch;
-      min-height: 152px;
-      background: #685340 url("room.webp") no-repeat;
-      background-size: auto 330%;
+    @media(prefers-reduced-motion:no-preference) {
+      .plate img { transition:transform 1s cubic-bezier(.17,.8,.2,1); }
+      .plate:hover img { transform:scale(1.045); }
+      .scene-tabs button, .day-switch button, .compare-toggle, body { transition:background-color .42s ease, color .42s ease; }
+      .object a span { transition:transform .28s ease; }
+      .object a:hover span { transform:translate(3px,-3px); }
     }
-    .object-art.pendant { background-position: 51% 27%; }
-    .object-art.wall-strip { background-size: auto 400%; background-position: 85% 50%; }
-    .object-copy { padding: 10px 12px 10px 0; }
-    .object h3 { margin: 0 0 5px; font-size: 1.22rem; }
-    .object p { margin: 0; color: var(--muted); font-size: .9rem; }
     .bottom { background: #352a23; color: #fff3e9; }
     .footer-inner { padding: clamp(35px, 5vw, 66px) 0 28px; }
     .footer-inner :focus-visible { outline-color: #fff3e9; }
@@ -371,8 +397,7 @@
       .day-switch:not([hidden]) { flex-wrap: wrap; border-radius: 10px; }
       .day-switch button { flex: 1 1 6rem; }
       .scene-tabs button + button { border-left: none; border-top: 1px solid var(--line); }
-      .object { grid-template-columns: 1fr; }
-      .object-copy { padding: 12px; }
+      .nav a[href="#installation"] { display:none; }
     }
     @media (prefers-reduced-motion: reduce) {
       :root { scroll-behavior: auto; }
@@ -424,15 +449,16 @@
   <a class="skip" href="#main">К содержимому</a>
   <aside class="demo-bar" aria-label="О демонстрации">
     <a class="demo-return" href="../../"><span aria-hidden="true">←</span> В портфолио</a>
-    <span>Авторский концепт</span>
+    <span>Демо студии освещения</span>
   </aside>
   <header class="site-head">
     <a class="brand" href="#top" aria-label="ЛУЧ, наверх">ЛУЧ</a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#scenes">Сценарии</a>
       <a href="#objects">Светильники</a>
-      <a href="#approach">Подход</a>
-      <a href="#contact">О концепте</a>
+      <a href="#installation" hidden>Высота подвеса</a>
+      <a href="#approach">Гостиная</a>
+      <a href="#contact">О проекте</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
@@ -497,38 +523,101 @@
           <option value="cold">Холодный свет, 6 500 К</option>
         </select>
       </label>
+      <div class="scenes-extra">
+        <button type="button" aria-pressed="false" id="second-source" hidden>Добавить бра</button>
+        <button type="button" id="keep-scene" hidden>Скопировать ссылку на настройки</button>
+        <input id="scene-url" aria-label="Ссылка на настройки света" readonly hidden>
+      </div>
       <p class="scene-note">Визуализация. Для расчёта освещения нужны размеры и план комнаты.</p>
       <p class="scene-note" id="scene-static-note">Показан свет для чтения. Для переключения включите JavaScript.</p>
     </section>
 
     <section class="section" id="objects" aria-labelledby="objects-title">
-      <h2 id="objects-title">Светильники</h2>
-      <p class="section-lead">Подвес собирает свет на столе. Бра оставляет на стене тёплую полосу.</p>
+      <h2 id="objects-title">Светильники в комнате</h2>
+      <p class="section-lead">У стола два выключателя. Попробуйте оставить только бра или зажечь оба светильника.</p>
       <div class="object-grid">
         <article class="object">
-          <div class="object-art pendant" aria-hidden="true"></div>
-          <div class="object-copy"><h3>Подвес над столом</h3><p>Свет падает вниз, под латунный абажур.</p></div>
+          <div class="plate"><img src="pendant.webp" alt="Конический плафон из матовой латуни над каменной столешницей" width="1536" height="1024" loading="lazy"></div>
+          <div class="object-copy">
+            <h3>Латунный подвес</h3>
+            <p>Лампа спрятана глубоко под плафоном. Даже сидя за столом, вы не видите сам источник света.</p>
+            <a href="#scenes" data-preset="dinner">Зажечь над столом <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
         <article class="object">
-          <div class="object-art wall-strip" aria-hidden="true"></div>
-          <div class="object-copy"><h3>Настенный светильник</h3><p>Для вечера, когда верхний свет уже выключен.</p></div>
+          <div class="plate"><img src="sconce.webp" alt="Узкое бра над полкой с книгами, свет падает вдоль стены" width="1536" height="1024" loading="lazy"></div>
+          <div class="object-copy">
+            <h3>Бра над полкой</h3>
+            <p>Луч скользит вдоль стены. На гладкой краске останется мягкий полукруг, на штукатурке проступит рельеф.</p>
+            <a href="#scenes" data-preset="evening">Включить только бра <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
     </section>
-
+    <section class="installation" id="installation" aria-labelledby="install-title" hidden>
+      <div class="section">
+        <div class="measure-copy">
+          <h2 id="install-title">На какой высоте повесить лампу?</h2>
+          <p>Задайте высоту потолка и длину стола. Подвиньте плафон так, чтобы он не мешал видеть того, кто сидит напротив.</p>
+          <div class="controls">
+            <div class="light-control"><label for="ceiling">До потолка</label><output for="ceiling">270 см</output><input id="ceiling" type="range" min="240" max="360" step="5" value="270"></div>
+            <div class="light-control"><label for="table-length">Длина стола</label><output for="table-length">160 см</output><input id="table-length" type="range" min="90" max="300" step="10" value="160"></div>
+            <div class="light-control"><label for="gap">От стола до плафона</label><output for="gap">80 см</output><input id="gap" type="range" min="60" max="110" step="5" value="80"></div>
+          </div>
+        </div>
+        <div class="plan">
+          <svg class="elevation" viewBox="0 0 480 315" aria-hidden="true" fill="none" stroke="currentColor">
+            <defs>
+              <linearGradient id="warm-pool" x2="0" y2="1"><stop stop-color="#fff5c3" stop-opacity=".85"/><stop offset="1" stop-color="#efac61" stop-opacity=".13"/></linearGradient>
+              <linearGradient id="metal"><stop stop-color="#98633d"/><stop offset=".38" stop-color="#edc989"/><stop offset=".75" stop-color="#8f522b"/><stop offset="1" stop-color="#bd9459"/></linearGradient>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#fff9ee" opacity=".09"/></pattern>
+              <g id="chair" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke="#bf9272"><path d="M-19 0l6-32-14-35q-1-2 2-2l14 34H18Q25-35 22-31H-14M17-31l4 31M-13-24H17"/></g>
+              <g id="shade">
+                <path d="M-2-12H2V-10Q2-8 15 0H-15Q-2-8-2-10Z" fill="url(#metal)" stroke="#d7a563" stroke-width=".6"/>
+                <ellipse rx="15" ry="1.4" fill="#fffada" stroke="#ffd398" stroke-width=".5"/>
+              </g>
+            </defs>
+            <rect width="480" height="315" fill="url(#grid)" stroke="none"/>
+            <g stroke="#cda580" stroke-width=".8">
+              <path id="ceiling-edge"/>
+              <path d="M27 285H453"/>
+              <path id="height-guide" stroke-dasharray="3 4"/>
+            </g>
+            <g id="furniture">
+              <use id="left-chair" href="#chair"/><use id="right-chair" href="#chair"/>
+              <path id="table-legs" stroke-width="5" stroke="#886046"/>
+              <rect id="table-surface" y="232.5" height="4" fill="#bb8661" stroke="#f1c697" rx="1.8"/>
+              <path d="M208 229q7 7 15 0ZM219 231q8-11 0-17M220 221q-6 0-6-5q6 0 6 5M221 224q0-5 6-7q0 6-6 7" stroke-width=".85"/>
+            </g>
+            <g class="ceiling-light"><path class="cable"/><path class="cone" fill="url(#warm-pool)" stroke="none"/><use href="#shade"/></g>
+            <g class="ceiling-light"><path class="cable"/><path class="cone" fill="url(#warm-pool)" stroke="none"/><use href="#shade"/></g>
+            <g fill="#fae5cb" font-size="15" stroke="none">
+              <text id="height-value" x="20" text-anchor="middle" transform="rotate(-90 20 154)" y="155"></text>
+              <text id="gap-value" x="444" text-anchor="middle"></text>
+              <text id="length-value" x="240" y="306" text-anchor="middle"></text>
+            </g>
+          </svg>
+          <output class="pendant-result" aria-live="polite"></output>
+          <p>Эскиз для стола высотой 75 см и плафона высотой 16 см. Для монтажа нужно учесть крепление и проверить свет на месте.</p>
+        </div>
+      </div>
+    </section>
     <section class="section" id="approach" aria-labelledby="approach-title">
-      <h2 id="approach-title">Как подбираем свет</h2>
-      <p class="section-lead">Сначала отмечаем на плане стол, кресло и полки. От их положения зависит, куда направить свет.</p>
+      <div class="room-note">
+        <h2 id="approach-title">Вечер у окна</h2>
+        <p>Из кресла видны и стол, и окно. Если зажечь только подвес, книга на коленях останется в тени. Поэтому рядом с диваном стоит торшер со льняным абажуром.</p>
+      </div>
+      <div class="plate"><img src="salon.webp" width="1536" height="1024" loading="lazy" alt="Вечерняя гостиная у окна. Горит торшер, в глубине комнаты подсвечен обеденный стол"></div>
       <div class="principles">
-        <article><h3>Где нужен свет</h3><p>Отмечаем, где читают, готовят и принимают гостей.</p></article>
-        <article><h3>Куда упадёт тень</h3><p>Если пишете правой рукой, направляем свет слева, чтобы рука не закрывала строку.</p></article>
-        <article><h3>Что включать вместе</h3><p>Выводим подвес и бра на разные клавиши. После ужина можно оставить только бра.</p></article>
+        <article><h3>До покупки</h3><p>Положите на стол лист бумаги по размеру плафона. Так проще прикинуть, сколько места займёт светильник.</p></article>
+        <article><h3>Перед монтажом</h3><p>Сядьте друг напротив друга. Попросите кого-нибудь подержать плафон на выбранной высоте и проверьте, видно ли лицо собеседника.</p></article>
+        <article><h3>После заката</h3><p>Сравните лампу при дневном свете и в темноте. Один и тот же плафон вечером может оказаться слишком ярким.</p></article>
       </div>
     </section>
   </main>
   <footer class="bottom" id="contact">
     <div class="footer-inner">
-      <h2>О концепте</h2>
+      <h2>О проекте</h2>
       <p>«ЛУЧ» — вымышленная студия освещения.</p>
       <div class="footer-line">
         <span>Дизайн и разработка · levvxff</span>
@@ -574,6 +663,7 @@
       const kelvin = document.querySelector('output[for="temperature"]');
       const daySwitch = document.querySelector('.day-switch');
       const comparison = document.getElementById('comparison');
+      const extra = document.getElementById('second-source');
       const presets = { reading: 3300, dinner: 2700, evening: 2400 };
 
       // Interpolate the colour of the lamp layers only. Daylight keeps its own tone.
@@ -592,6 +682,7 @@
         const right = {mode: label.textContent, time: isDay ? 'День' : 'Вечер', warm: kelvin.value, cold: kelvin.value};
         reference.dataset.reference = mode;
         other.dataset.time = (comparison.value === 'time') !== isDay ? 'day' : 'night';
+        other.dataset.extra = compareMode ? '' : scene.dataset.extra || '';
         other.style.setProperty('--lamp', lampColor(k));
         other.style.setProperty('--reference-level', compareMode ? 1 : range.valueAsNumber / 100);
         reference.querySelector('.reference-label').textContent = left[comparison.value];
@@ -615,6 +706,9 @@
 
       function updateLevel() {
         const active = copy[visual.dataset.mode];
+        document.getElementById('scene-url').hidden = true;
+        extra.setAttribute('aria-pressed',String(!!scene.dataset.extra));
+        extra.textContent = (scene.dataset.extra ? 'Убрать ' : 'Добавить ') + (visual.dataset.mode === 'evening' ? 'подвес' : 'бра');
         const k = temperature.valueAsNumber;
         scene.style.setProperty('--lamp', lampColor(k));
         kelvin.value = Math.floor(k / 1000) + ' ' + String(k % 1000).padStart(3, '0') + ' К';
@@ -623,10 +717,10 @@
         const lightsOff = range.valueAsNumber === 0;
         visual.style.setProperty('--light-level', range.valueAsNumber / 100);
         level.value = `${range.value}%`;
-        label.textContent = lightsOff ? 'Свет выключен' : active.label;
+        label.textContent = lightsOff ? 'Свет выключен' : scene.dataset.extra ? 'Подвес и бра' : active.label;
         if (!split.hidden) updateComparison();
         const tone = k < 3500 ? 'тёплый' : k < 5000 ? 'нейтральный' : 'холодный';
-        const text = lightsOff ? 'Оба светильника выключены. Видно только свет из окна.' : active.text.replace('тёплый', tone);
+        const text = lightsOff ? 'Оба светильника выключены. Видно только свет из окна.' : scene.dataset.extra ? 'Включены оба светильника. Свет ' + tone + '.' : active.text.replace('тёплый', tone);
         if (description.textContent !== text) description.textContent = text;
       }
 
@@ -644,6 +738,7 @@
       daySwitch.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
         daySwitch.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         scene.dataset.time = button.dataset.time;
+        document.body.style.backgroundColor = scene.dataset.time === 'day' ? '#faf8f0' : '';
         updateLevel();
       }));
 
@@ -654,6 +749,7 @@
           item.tabIndex = active ? 0 : -1;
         });
         const mode = tab.dataset.mode;
+        delete scene.dataset.extra;
         visual.dataset.mode = mode;
         temperature.value = presets[mode];
         visual.setAttribute('aria-labelledby', tab.id);
@@ -683,6 +779,104 @@
       temperature.parentElement.hidden = control.hidden = false;
       updateLevel();
       document.getElementById('scene-static-note').hidden = true;
+      const settings = new URLSearchParams(location.search);
+      const save = document.querySelector('#keep-scene');
+      const output = document.querySelector('#scene-url');
+      let reset;
+      save.hidden = extra.hidden = false;
+      extra.addEventListener('click', () => {
+        if (scene.dataset.extra) delete scene.dataset.extra;
+        else scene.dataset.extra = visual.dataset.mode === 'evening' ? 'table' : 'wall';
+        if (range.valueAsNumber === 0) range.value = '100';
+        updateLevel();
+      });
+      const requested = tabs.find(item => item.dataset.mode === settings.get('scene'));
+      if (requested) {
+        select(requested);
+        if (settings.get('time') === 'day') document.querySelector('#daylight').click();
+        if (settings.has('light')) range.value = settings.get('light');
+        if (settings.has('kelvin')) temperature.value = settings.get('kelvin');
+        if (settings.get('both') === '1') scene.dataset.extra = visual.dataset.mode === 'evening' ? 'table' : 'wall';
+        updateLevel();
+      }
+      save.addEventListener('click', async () => {
+        const url = new URL(location.pathname, location.origin);
+        url.hash = 'scenes';
+        url.search = new URLSearchParams({
+          scene:visual.dataset.mode, time:scene.dataset.time || 'night',
+          light:range.value, kelvin:temperature.value, both:scene.dataset.extra ? '1' : '0'
+        });
+        try {
+          await navigator.clipboard.writeText(url.href);
+          save.textContent = 'Ссылка скопирована';
+          clearTimeout(reset);
+          reset = setTimeout(() => { save.textContent = 'Скопировать ссылку на настройки'; }, 2400);
+        } catch {
+          output.value = url.href;
+          output.hidden = false;
+          output.select();
+        }
+      });
+      document.querySelectorAll('[data-preset]').forEach(a => a.addEventListener('click', () => {
+        if (!split.hidden) compare.click();
+        select(tabs.find(tab => tab.dataset.mode === a.dataset.preset));
+        visual.focus({preventScroll:true});
+      }));
+
+      // The elevation is drawn at 0.7 SVG units per centimetre. Floor and table
+      // heights stay fixed while the cable, shade and beam are repositioned.
+      const sketch = document.getElementById('installation');
+      const sliders = [...sketch.querySelectorAll('input')];
+      const byId = id => document.getElementById(id);
+      const position = (id, value) => byId(id).setAttribute('transform', value);
+      function dimension() {
+        const [ceiling, length, gap] = sliders.map(input => {
+          const label = input.value + ' см';
+          sketch.querySelector('output[for="'+input.id+'"]').value = label;
+          input.setAttribute('aria-valuetext', label);
+          return input.valueAsNumber;
+        });
+        const top = 285 - ceiling * .7;
+        const span = length * .7;
+        const drop = 232.5 - gap * .7;
+        const double = length >= 200;
+        const cable = ceiling - 75 - gap - 16;
+        byId('ceiling-edge').setAttribute('d', 'M27 '+top+'H453');
+        byId('height-guide').setAttribute('d','M33 '+top+'V285M447 '+drop+'V232.5M429 '+drop+'H452M429 232.5H452');
+        position('left-chair', 'translate('+(219-span/2)+' 285)');
+        position('right-chair', 'translate('+(261+span/2)+' 285) scale(-1 1)');
+        byId('table-legs').setAttribute('d','M'+(251-span/2)+' 236v49M'+(229+span/2)+' 236v49');
+        byId('table-surface').setAttribute('width',span);
+        byId('table-surface').setAttribute('x',240-span/2);
+        byId('height-value').textContent = ceiling + ' см';
+        byId('gap-value').textContent = gap + ' см';
+        byId('gap-value').setAttribute('y',drop-8);
+        byId('length-value').textContent = length + ' см';
+        sketch.querySelectorAll('.ceiling-light').forEach((lamp,i) => {
+          lamp.style.display = i && !double ? 'none' : '';
+          const x = double ? 240 + (i ? 1 : -1)*span/4 : 240;
+          lamp.querySelector('.cable').setAttribute('d', 'M'+x+' '+top+'V'+(drop-12));
+          lamp.querySelector('use').setAttribute('transform','translate('+x+' '+drop+')');
+          const spread = gap * .61;
+          lamp.querySelector('.cone').setAttribute('d','M'+(x-15)+' '+drop+'h30L'+(x+spread)+' 232.5H'+(x-spread)+'Z');
+        });
+        sketch.querySelector('.pendant-result').textContent = (double ? 'Два подвеса · шнуры по ' : 'Один подвес · шнур ') + cable + ' см';
+      }
+      sliders.forEach(input => input.addEventListener('input', dimension));
+      sketch.hidden = false;
+      document.querySelector('a[href="#installation"]').hidden = false;
+      dimension();
+      const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+      if ('IntersectionObserver' in window) {
+        const reveal = new IntersectionObserver(entries => {
+          for (const {target, isIntersecting} of entries) {
+            if (isIntersecting && !quiet.matches && target.animate) target.animate(
+              [{opacity:.6, transform:'translateY(14px)'}, {opacity:1,transform:'none'}],
+              {duration:640,easing:'cubic-bezier(.15,.64,.29,1)'});
+          }
+        }, {threshold:.08});
+        document.querySelectorAll('.object, .room-note, #approach .plate, .plan').forEach(el => reveal.observe(el));
+      }
     })();
   </script>
 </body>
