@@ -466,7 +466,16 @@
       .nav a[href="#approach"] { display:inline-flex; }
       .scene-controls .scene-desc { min-height:0; }
     }
+    @supports (mask-image:linear-gradient(black,transparent)) {
+      .compare-room {
+        clip-path:none;
+        --fade:min(18px,var(--split,50%),100% - var(--split,50%));
+        mask-image:linear-gradient(90deg,black calc(var(--split,50%) - var(--fade)),transparent calc(var(--split,50%) + var(--fade)));
+      }
+    }
+    .split-line { left:clamp(19px,var(--split,50%),100% - 19px); border:none; width:1px; background:linear-gradient(transparent,#fff9eeaa 18% 82%,transparent); box-shadow:0 0 10px #ffedcba3; }
   </style>
+  <script defer src="../../return.js?v=261212h"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>

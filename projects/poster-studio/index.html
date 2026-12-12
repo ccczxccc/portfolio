@@ -325,6 +325,7 @@
       .logo:hover:before { box-shadow:.38em 0 var(--b); }
     }
   </style>
+  <script defer src="../../return.js?v=261212h"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -674,6 +675,12 @@
       format.addEventListener('change', updateEstimate);
       edition.hidden = document.querySelector('.to-edition').hidden = false;
       displayEdition();
+      function reveal(node, index = 0) {
+        if (quiet.matches || !node.animate) return;
+        for (const effect of node.getAnimations()) if (effect.id === 'print-in') effect.cancel();
+        node.animate([{transform:'translateY(15px)',opacity:.46}, {transform:'none',opacity:1}],
+          {id:'print-in',duration:430,delay:index*42,fill:'backwards',easing:'cubic-bezier(.18,.73,.23,1)'});
+      }
       if ('IntersectionObserver' in window) {
         let seenPrint = false;
         const observe = new IntersectionObserver(entries => {
@@ -685,7 +692,7 @@
               if (seenPrint) roll();
               seenPrint = true;
             }
-            else if (node.animate) node.animate([{transform:'translateY(12px)',opacity:.78}, {transform:'none',opacity:1}], {duration:460,easing:'ease-out'});
+            else if (!node.getAnimations?.().some(a=>a.id==='print-in')) reveal(node);
           }
         }, { threshold: .12 });
         [sheet, ...cards, ...document.querySelectorAll('.method-grid svg')].forEach(node => observe.observe(node));
@@ -740,7 +747,9 @@
       filters.forEach(button => button.addEventListener('click', () => {
         filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         cards.forEach(card => card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter);
-        const n = visibleCards().length;
+        const visible = visibleCards();
+        visible.forEach(reveal);
+        const n = visible.length;
         count.textContent = n === 1 ? 'Показан 1 постер' : `Показаны ${n} ${n > 4 ? 'постеров' : 'постера'}`;
       }));
       cards.forEach(card => {

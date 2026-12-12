@@ -753,7 +753,16 @@
       .hero-copy h1 span { transition:color .35s ease; }
       .hero-intro:has(.inspection-point[aria-pressed=true]) h1 span { color:#bfe7ff; }
     }
+    @supports (mask-image:linear-gradient(black,transparent)) {
+      .haze {
+        clip-path:none;
+        --fade:min(18px,var(--divide,50%),100% - var(--divide,50%));
+        mask-image:linear-gradient(90deg,black calc(var(--divide,50%) - var(--fade)),transparent calc(var(--divide,50%) + var(--fade)));
+      }
+    }
+    .edge { width:1px; background:linear-gradient(transparent,#efffffaa 20% 80%,transparent); box-shadow:0 0 10px #ddffffa3; }
   </style>
+  <script defer src="../../return.js?v=261212h"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>

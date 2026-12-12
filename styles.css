@@ -83,7 +83,7 @@ h1 {font-size:clamp(2rem,5.65vw,5.45rem);margin-block:clamp(24px,2.4vw,40px) 20p
 .widget input {flex:1;accent-color:var(--rim);min-width:60px;min-height:44px}
 .example-dock {justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap;min-height:48px}
 .example-controls {gap:clamp(0px,2cqw,14px)}
-.example-controls button {width:44px;border-radius:50%;border:1px solid #c9c4bc;font:400 1.3rem/1 Onest,Arial,sans-serif}
+.example-controls button {display:grid;place-items:center;padding:0;width:44px;border-radius:50%;border:1px solid #c9c4bc;font:400 1.3rem/1 Onest,Arial,sans-serif}
 .example-controls button:hover {background:var(--tint)}
 .example-count {font-size:.86rem}
 .example-strip {gap:clamp(4px,1.3cqw,10px)}
@@ -136,8 +136,7 @@ h1 {font-size:clamp(2rem,5.65vw,5.45rem);margin-block:clamp(24px,2.4vw,40px) 20p
 @media (prefers-reduced-motion:no-preference) {
   .example-strip button[aria-pressed=true] img {animation:select-cover .38s var(--ease)}
   @keyframes select-cover {from {transform:scale(.88);outline-offset:0}}
-  .example-controls button:last-child svg {animation:show-more 1s var(--ease) .75s}
-  @keyframes show-more {32%,74% {transform:translateX(3px)} 54% {transform:none}}
+
 }
 @container page (max-width:59rem) {
   .hero {grid-template-columns:1fr 1.08fr}
@@ -177,7 +176,7 @@ h1 {font-size:clamp(2rem,5.65vw,5.45rem);margin-block:clamp(24px,2.4vw,40px) 20p
 .works {border-top:1px solid var(--line);padding-block:clamp(36px,4vw,68px) var(--space)}
 .section-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:clamp(24px,3.8vw,60px)}
 .section-head>p {max-width:26rem;color:var(--muted)}
-.art:has(.waiting):before {content:"";position:absolute;inset:-10px;background:var(--pending-cover) center/cover;filter:blur(8px);opacity:.74}
+.art[style*="--pending-cover"]:before {content:"";position:absolute;inset:-10px;background:var(--pending-cover) center/cover;filter:blur(8px);opacity:.74}
 .ink-sheet,.highlight {display:none}
 [data-work="poster-studio"] {--mount:#492529;--rim:#ffb28f}
 [data-work="studio-light"] {--mount:#382617}
@@ -277,7 +276,7 @@ h1 {font-size:clamp(2rem,5.65vw,5.45rem);margin-block:clamp(24px,2.4vw,40px) 20p
 .split input {opacity:0;margin:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
 .split:focus-within {outline:3px solid #986042;outline-offset:3px}
 .mock {pointer-events:none}
-.old {background:#d7d4d0;clip-path:inset(0 calc(100% - var(--divide)) 0 0)}
+.old {background:#d7d4d0}
 .new {clip-path:inset(0 0 0 var(--divide));background:#976f59}
 .mock>div {display:grid;align-content:center;background:white;overflow:hidden;color:#28231f;line-height:1.25}
 .old>div {font-family:Arial,sans-serif}
@@ -294,7 +293,19 @@ h1 {font-size:clamp(2rem,5.65vw,5.45rem);margin-block:clamp(24px,2.4vw,40px) 20p
 [data-mode="2"] em {background:#33453c}
 [data-mode="3"] .new {background:#333a47}
 [data-mode="3"] em {background:#343e5c}
-.divider {left:var(--divide);width:2px;background:#fff;box-shadow:0 0 14px #0005}
+@property --divide {syntax:"<percentage>";inherits:true;initial-value:50%}
+@media (prefers-reduced-motion:no-preference) {
+  .split:not(:has(input:active)) {transition:--divide .32s var(--ease)}
+}
+@supports (mask-image:linear-gradient(black,transparent)) {
+  .new {clip-path:none;--fade:min(14px,var(--divide),100% - var(--divide));mask-image:linear-gradient(90deg,transparent calc(var(--divide) - var(--fade)),black calc(var(--divide) + var(--fade)))}
+}
+.divider {left:clamp(22px,var(--divide),100% - 22px);width:0;pointer-events:none}
+.divider:before {content:"";position:absolute;inset:0 auto;width:1px;background:linear-gradient(transparent,#fffc 20% 80%,transparent);box-shadow:0 0 9px #fff9}
+.split[data-edge] .divider:before {opacity:0}
+.split input {appearance:none;-webkit-appearance:none;padding:0}
+.split input::-webkit-slider-thumb {-webkit-appearance:none;width:1px;height:100%}
+.split input::-moz-range-thumb {width:1px;height:100%;border:0}
 .divider:after {content:"← →";white-space:nowrap;position:absolute;left:0;transform:translateX(-50%);font-size:16px;border-radius:50%;box-shadow:0 6px 20px #0003;background:white;color:#402537;display:grid;place-items:center;width:42px;height:42px}
 /* Each comparison shows the same job with its new layout. */
 .mock>div {width:83%;height:80%;padding:4cqw;font-size:3.3cqw;gap:2.1cqw}
@@ -319,8 +330,7 @@ h1 {font-size:clamp(2rem,5.65vw,5.45rem);margin-block:clamp(24px,2.4vw,40px) 20p
 [data-mode="3"] .new b {font:650 4.5cqw/1.15 Onest,sans-serif}
 [data-mode="3"] .new em {background:#ff986a;color:#271c11;border-radius:1cqw}
 [data-mode="3"] .new strong {font-size:6.1cqw}
-.split[data-edge=before] .divider:after {margin-left:-22px}
-.split[data-edge=after] .divider:after {margin-left:20px}
+
 .sides {display:flex;justify-content:space-between}
 .sides button {font-weight:550;min-height:44px;min-width:44px;text-decoration:underline;text-underline-offset:.24em;color:var(--accent)}
 /* Demo chat */
@@ -577,11 +587,7 @@ h1 {letter-spacing:-.043em;margin-bottom:clamp(26px,2.4vw,36px);line-height:1.11
 .example-controls button {background:var(--surface);border-color:var(--line);color:var(--accent)}
 .example-controls button:last-child {color:var(--surface);background:var(--accent);border-color:transparent}
 .example-controls button:active {transform:scale(.9)}
-.example-controls svg {transition:transform .28s var(--ease)}
-@media(hover:hover) {
-  .example-controls button:first-child:hover svg {transform:translateX(-2px)}
-  .example-controls button:last-child:hover svg {transform:translateX(2px)}
-}
+.example-controls svg {display:block;pointer-events:none}
 .example-controls button:hover {background:var(--accent);color:white}
 .project-preview:focus-visible {outline-offset:5px}
 .project-kadr .project-preview:focus-visible {outline-offset:-6px}
