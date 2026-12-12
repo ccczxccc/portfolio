@@ -88,7 +88,7 @@
     .nav a { font-size: .88rem; }
 
     .hero { padding: clamp(26px, 4.7vw, 68px) 0 clamp(42px, 6vw, 88px); }
-    .hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .87fr); align-items: center; gap: clamp(16px, 4.5vw, 64px); }
+    .hero-intro { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(16px, 4.5vw, 64px); }
     .hero-car { position: relative; }
     .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.84; border-radius: 8px; object-fit: cover; object-position: 64% center; }
     .car-points { position: absolute; inset: 0; pointer-events: none; }
@@ -114,6 +114,7 @@
     .inspection-point:focus-visible { outline-color: #fff; outline-offset: 3px; }
     h1 {
       max-width: 13ch;
+      overflow-wrap: anywhere;
       font-size: clamp(2.3rem, 5.05vw, 5.1rem);
       line-height: 1.02;
       letter-spacing: -.058em;
@@ -311,7 +312,8 @@
       .card-info { display: grid; align-content: center; justify-items: start; gap: 7px; }
       .open { font-size: .82rem; padding-inline: 8px; }
     }
-    @media (min-width: 760px) {
+    .hero { container: car-hero / inline-size; }
+    @container car-hero (min-width: 42.75rem) {
       .hero-intro { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr; gap: 0; overflow: hidden; border-radius: 9px; background: #172027; }
       .hero-copy, .hero-car { grid-area: 1 / 1; }
       .hero-copy { z-index: 1; width: 49%; padding: clamp(24px, 3.3vw, 48px); pointer-events: none; }
@@ -323,7 +325,6 @@
       .car-points { z-index: 1; }
       .hero-car::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #121b22 1%, #111a20f0 28%, #10171d80 52%, transparent 72%); }
     }
-    @media (max-width: 759px) { .hero-intro { grid-template-columns: 1fr; } }
     @media (max-width: 480px) {
       .hero-intro { grid-template-columns: 1fr; }
       .hero-photo { aspect-ratio: 2.24; }
@@ -357,6 +358,12 @@
       .result:not([hidden]) { animation: inspection-result .32s cubic-bezier(.2, .65, .3, 1); }
       @keyframes inspection-result { from { opacity: .45; transform: translateY(6px); } }
     }
+    @container car-hero (max-width: 12rem) {
+      .hero-copy h1 { font-size: min(2rem, 15vw); }
+      .inspection-point[data-need="protect"] { --x: 66%; }
+      .hero-photo { aspect-ratio: 1.65; }
+    }
+    .demo-inner { flex-wrap: wrap; row-gap: 2px; }
     .hero-car { isolation: isolate; overflow: hidden; border-radius: 8px; }
     .car-points { z-index: 2; }
     @media (prefers-reduced-motion: no-preference) {

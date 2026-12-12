@@ -2,6 +2,7 @@ const log = document.querySelector('#bot-log');
 const choices = document.querySelector('#bot-choices');
 const reset = document.querySelector('#bot-reset');
 choices.hidden = false;
+document.querySelector('.bot-link').hidden = false;
 const greeting = log.firstElementChild.textContent;
 const startText = choices.firstElementChild.textContent;
 
@@ -27,6 +28,7 @@ function showChoices(labels, onChoose) {
 
 function chooseService() {
   reset.hidden = false;
+  log.tabIndex = 0;
   addMessage(startText, true);
   addMessage('Какая услуга нужна?');
   showChoices(['Уход за кузовом', 'Химчистка салона'], (service) => {
@@ -50,5 +52,6 @@ reset.addEventListener('click', () => {
   log.replaceChildren();
   addMessage(greeting);
   reset.hidden = true;
+  log.tabIndex = -1;
   showChoices([startText], chooseService);
 });

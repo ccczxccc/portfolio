@@ -55,7 +55,9 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font: 400 16px/1.55 "Golos Text", Arial, sans-serif;
+      container: light-page / inline-size;
+      overflow-wrap: anywhere;
+      font: 400 1rem/1.55 "Golos Text", Arial, sans-serif;
     }
     a { color: inherit; }
     button { font: inherit; cursor: pointer; }
@@ -72,9 +74,10 @@
     .demo-bar, .site-head, .exhibit, .section, .footer-inner { width: var(--frame); margin-inline: auto; }
     .demo-bar, .site-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 4px 12px;
       border-bottom: 1px solid var(--line);
     }
     .demo-bar {
@@ -125,11 +128,12 @@
     .scene-controls {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 16px clamp(16px, 3.3vw, 46px);
       margin: 22px 0 14px;
     }
     .scene-controls .scene-desc {
-      flex: 1;
+      flex: 1 1 16rem;
       min-height: 2lh;
       margin: 0;
       font-size: .91rem;
@@ -232,12 +236,13 @@
     #scene-split { z-index: 6; margin: 0; opacity: 0; cursor: ew-resize; }
     .scene-visual:has(#scene-split:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
     .lighting-desk {
+      container: light-desk / inline-size;
       display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(16px, 3vw, 44px);
       margin-top: 12px; padding: 6px clamp(12px, 2vw, 22px); border: 1px solid var(--line);
       border-radius: 6px; background: #eee6d9;
     }
     .lighting-desk:has(.light-control[hidden]) { display: none; }
-    .lighting-desk .light-control { flex: 1 1 300px; max-width: none; border: 0; }
+    .lighting-desk .light-control { flex: 1 1 min(100%, 30rem); min-width: 0; max-width: none; border: 0; }
     .lighting-desk .compare-toggle { margin: 0; }
     @media (max-width: 600px) {
       .lighting-desk { gap: 0; padding-block: 4px 10px; }
@@ -250,10 +255,10 @@
       color: var(--muted);
       font-size: .81rem;
     }
-    .light-control { display: grid; grid-template-columns: minmax(0, 1fr) minmax(125px, 2fr) 4ch; align-items: center; gap: 12px; max-width: 570px; padding-block: 10px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .light-control { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(125px, 2fr) max-content; align-items: center; gap: 12px; max-width: 570px; padding-block: 10px; border-bottom: 1px solid var(--line); color: var(--muted); }
     .light-control[hidden] { display: none; }
     .light-control label { font-size: .87rem; font-weight: 650; }
-    .light-control input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
+    .light-control input { min-width: 0; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
     .light-control output { font-size: .86rem; font-variant-numeric: tabular-nums; text-align: right; }
 
     .section { padding: clamp(48px, 7vw, 94px) 0; border-top: 1px solid var(--line); }
@@ -300,9 +305,9 @@
       font-size: .85rem;
     }
 
-    @media (max-width: 700px) {
+    @container light-page (max-width: 43.75rem) {
       .scene-controls { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 14px; }
-      .scene-controls .scene-desc { min-height: 3lh; }
+      .scene-controls .scene-desc { flex: auto; min-height: 3lh; }
       .scene-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .scene-tabs[hidden] { display: none; }
       .scene-tabs button { min-width: 0; padding-inline: 5px; }
@@ -310,14 +315,22 @@
       .room { width: 124%; top: 50%; }
       .principles { grid-template-columns: 1fr; }
     }
-    @media (max-width: 470px) {
+    @container light-page (max-width: 32rem) {
       .site-head { align-items: start; flex-direction: column; gap: 0; padding-top: 12px; }
       .nav { gap: 8px 15px; }
       .nav a { font-size: .78rem; }
       .object-grid { grid-template-columns: 1fr; }
       .scene-controls .scene-desc { font-size: .85rem; }
-      .light-control { grid-template-columns: minmax(0, 1fr) 4ch; gap: 2px 9px; }
+    }
+    @container light-desk (max-width: 25rem) {
+      .light-control { grid-template-columns: minmax(0, 1fr) max-content; gap: 2px 9px; }
       .light-control label { grid-column: 1 / -1; }
+    }
+    @container light-page (max-width: 17rem) {
+      .scene-tabs { grid-template-columns: 1fr; border-radius: 12px; }
+      .scene-tabs button + button { border-left: none; border-top: 1px solid var(--line); }
+      .object { grid-template-columns: 1fr; }
+      .object-copy { padding: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       :root { scroll-behavior: auto; }
@@ -340,6 +353,15 @@
 
     .footer-line a { display: inline-flex; min-height: 44px; align-items: center; }
   @media (pointer: coarse) { .brand { display: inline-flex; align-items: center; min-height: 44px; } }
+    @supports not (container-type: inline-size) {
+      @media (max-width: 700px) {
+        .scene-tabs { width: 100%; }
+        .scene-tabs button { flex: 1; min-width: 0; padding-inline: 5px; }
+        .principles, .object-grid { grid-template-columns: 1fr; }
+        .light-control { grid-template-columns: minmax(0, 1fr) max-content; }
+        .light-control label { grid-column: 1 / -1; }
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -359,7 +381,7 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="exhibit" id="scenes" aria-labelledby="scene-title">
-      <h1 id="scene-title">Свет над столом</h1>
+      <h1 id="scene-title">Свет над столом</h1>
       <p class="intro">Подвес над столом и бра на стене. Переключите свет и посмотрите, где останется тень.</p>
       <div class="scene-controls">
         <div class="scene-tabs" hidden role="tablist" aria-label="Сценарий освещения">

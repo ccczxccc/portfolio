@@ -24,11 +24,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=lv2" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261210">
+  <link rel="stylesheet" href="styles.css?v=20261212">
   <script src="showcase.js?v=20261210" defer></script>
   <script src="pricing.js?v=20261210" defer></script>
   <script src="contact.js?v=20261210" defer></script>
-  <script src="bot-demo.js?v=20261210" defer></script>
+  <script src="bot-demo.js?v=20261212" defer></script>
   <title>Лев (levvxff) — портфолио веб-разработчика</title>
 </head>
 <body id="top">
@@ -53,7 +53,14 @@
         <p class="hero-subtitle">Соберу сайт с нуля или помогу с одной задачей — от кнопки записи до расчёта по вашему прайсу.</p>
         <div class="hero-actions">
           <a class="button primary" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#prices">Цены</a>
+          <a class="text-link bot-link" href="#bot-demo" hidden>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 18 3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4Z"/>
+              <path d="M8 9h8M8 13h5"/>
+            </svg>
+            Демо бота
+          </a>
+          <noscript><a class="text-link" href="#prices">Цены</a></noscript>
         </div>
       </div>
       <article class="hero-example" data-work="kadr24" aria-labelledby="example-title">
@@ -169,11 +176,11 @@
             <a class="text-link service-price-link" href="#prices-updates">Цены на доработки <span aria-hidden="true">↘︎</span></a>
           </article>
         </div>
-        <div class="bot-demo" id="bot-demo">
+        <div class="bot-demo" id="bot-demo" tabindex="-1">
           <div class="bot-description"><h3>Запись через бота</h3><p>Попробуйте записать машину на детейлинг. В конце увидите заявку с услугой и удобными днями.</p></div>
           <section class="chat" aria-labelledby="chat-title">
             <header class="chat-head"><div><strong id="chat-title">Форма · запись</strong><small>Демонстрация Telegram-бота</small></div><button type="button" id="bot-reset" hidden>Начать заново</button></header>
-            <div class="chat-log" id="bot-log" tabindex="0" role="log" aria-label="Переписка с ботом" aria-live="polite" aria-relevant="additions">
+            <div class="chat-log" id="bot-log" tabindex="-1" role="log" aria-label="Переписка с ботом" aria-live="polite" aria-relevant="additions">
               <p class="bot-message">Здравствуйте! Подберём услугу и удобные дни.</p>
             </div>
             <div class="chat-choices" id="bot-choices" hidden><button type="button">Выбрать услугу</button></div>
