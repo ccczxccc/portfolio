@@ -1,42 +1,77 @@
 (() => {
-  document.querySelectorAll('.price-item').forEach((item) => {
-    const service = item.querySelector('.price-title').textContent.trim();
-    const contact = item.querySelector('.button-price');
+  const panel = document.getElementById('estimate');
+  const job = panel.querySelector('select');
+  const range = panel.querySelector('output');
+  const options = [...panel.querySelectorAll('input')];
+  const list = panel.querySelector('ul');
+  const note = document.getElementById('estimate-note');
+  const services = new Map();
+  const money = n => new Intl.NumberFormat('ru-RU',{useGrouping:true}).format(n);
+  for (const item of document.querySelectorAll('.price-item')) {
+    const title = item.querySelector('.price-title').textContent.trim();
+    const label = item.querySelector('.price-range').textContent.trim();
+    const values = label.replace(/\s/g,'').match(/\d+/g)?.map(v=>Number(v)*(label.includes('тыс')?1000:1));
+    services.set(item.id,{title,label,values});
+    if (values) job.add(new Option(title,item.id));
     const extra = item.querySelector('.price-extra');
-    const integration = extra?.querySelector('input');
-
+    const check = extra?.querySelector('input');
+    const contact = item.querySelector('.button-price');
     function updateDraft() {
-      const draft = [
-        `Здравствуйте, Лев! Интересует услуга «${service}».`,
-        integration?.checked ? 'Ещё хочу обсудить подключение внешнего сервиса.' : '',
-        'Коротко о задаче: ',
-      ].filter(Boolean).join('\n');
-      contact.href = `https://t.me/levvxff?text=${encodeURIComponent(draft)}`;
+      const summary=title+(check?.checked?' и подключение внешнего сервиса':'');
+      contact.dataset.service = summary;
+      contact.href='https://t.me/levvxff?text='+encodeURIComponent('Здравствуйте, Лев! Интересует услуга «'+summary+'».');
     }
-
     updateDraft();
     if (extra) {
-      integration.addEventListener('change', updateDraft);
-      extra.hidden = false;
-    }
-  });
-
-  function openLinkedPrice(behavior) {
-    const item = document.getElementById(location.hash.slice(1));
-    if (item?.classList.contains('price-item')) {
-      item.open = true;
-      item.scrollIntoView({ block: 'start', behavior });
+      check.onchange=updateDraft;
+      extra.hidden=false;
     }
   }
-
-  // Browsers skip hashchange for a second visit to the current fragment.
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (link && link.hash && link.hash === location.hash && !event.defaultPrevented &&
-        event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      openLinkedPrice('auto');
+  function calculate() {
+    const website=['price-landing','price-website','price-catalog'].includes(job.value);
+    const bot=job.value.startsWith('price-bot');
+    const lines=[services.get(job.value)];
+    const pending=[];
+    for(const input of options) {
+      const visible = {
+        'price-form':website, 'price-bot-leads':!bot,
+        editor:website, integration:job.value!=='price-fix'
+      }[input.value];
+      input.parentElement.hidden=!visible;
+      if (!visible) input.checked=false;
+      if (!input.checked) continue;
+      if (services.has(input.value)) lines.push({...services.get(input.value),title:input.value==='price-form'?'Калькулятор по прайсу':'Бот для заявок'});
+      else pending.push(input.value==='editor'?'Редактор сайта':'Интеграция');
     }
+    const total = [0,1].map(i=>money(lines.reduce((sum,line)=>sum+line.values[i],0))).join('–')+' ₽';
+    const rows = [...lines,...pending.map(title=>({title,label:'отдельно'}))];
+    list.replaceChildren(...rows.map(row=>{
+      const li=document.createElement('li');
+      const price=document.createElement('span');
+      price.textContent=row.label;
+      li.append(row.title,price);
+      return li;
+    }));
+    range.value=total;
+    note.textContent=pending.length?'Подключения и редактор уточню отдельно. В сумму они не входят.':'Сумма за разработку. Домен, хостинг и платные сервисы сюда не входят.';
+    document.getElementById('estimate-talk').dataset.service = lines.map(l=>l.title).join(' + ')+' ('+total+')'+
+      (pending.length?'\nОтдельно хочу обсудить — '+pending.join(', '):'');
+  }
+  panel.onchange=calculate;
+  calculate();
+  panel.hidden=false;
+  function openPrice(behavior) {
+    const item=document.getElementById(location.hash.slice(1));
+    if(item?.classList.contains('price-item')) {
+      item.open=true;
+      item.scrollIntoView({block:'start',behavior});
+    }
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(a && a.hash && a.hash===location.hash && !e.defaultPrevented && e.button===0 &&
+      !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) openPrice('auto');
   });
-  openLinkedPrice('instant');
-  window.addEventListener('hashchange', () => openLinkedPrice('auto'));
+  openPrice('instant');
+  window.addEventListener('hashchange',()=>openPrice('auto'));
 })();

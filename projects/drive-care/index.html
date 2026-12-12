@@ -11,8 +11,8 @@
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <title>ФОРМА — детейлинг кузова и салона</title>
   <style>
-    @font-face { font-family: Golos; src: url("fonts/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
-    @font-face { font-family: Golos; src: url("fonts/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
+    @font-face { font-family: Golos; src: url("../../assets/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
+    @font-face { font-family: Golos; src: url("../../assets/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
 
     :root {
       color-scheme: light;
@@ -353,6 +353,8 @@
       .button:active, .card:hover img { transform: none; }
     }
     @media (prefers-reduced-motion: no-preference) {
+      .hero-photo { view-transition-name: project-scene; }
+      ::view-transition-group(project-scene) { animation-duration: .35s; }
       @view-transition { navigation: auto; }
       ::view-transition-group(root) { animation-duration: .24s; }
       .result:not([hidden]) { animation: inspection-result .32s cubic-bezier(.2, .65, .3, 1); }
@@ -386,6 +388,108 @@
       .hero-copy h1, .choice strong, .card h3 { overflow-wrap: anywhere; }
     }
   @media (max-width: 420px) { .art { min-width: 0; width: 100%; align-self: center; } .card-info { min-width: 0; overflow-wrap: anywhere; } }
+    .inspection { container: sheet / inline-size; overflow-wrap: anywhere; }
+    .inspection-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; }
+    .inspection-head p, .diagram-hint, .draft p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .worksheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .interactive legend { font-size: 1.06rem; max-width: 100%; letter-spacing: -.025em; }
+    .diagram {
+      margin-block: 15px;
+      border-radius: 6px;
+      background-color: #1b3239;
+      background-image: linear-gradient(#99b8b811 1px, transparent 1px), linear-gradient(90deg, #99b8b811 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: clamp(6px, 1vw, 14px);
+    }
+    .diagram svg { width: 100%; display: block; }
+    .ink-lines { pointer-events: none; }
+    [data-zone] { cursor: pointer; }
+    .panels [data-zone] { fill: transparent; }
+    .panels [data-zone].selected { fill: #82c9bf; stroke: #104d4b; stroke-width: 2; }
+    .pins circle { fill: #243d44; stroke: white; stroke-width: 2.4; }
+    .pins text { fill: white; }
+    .pins .selected circle { fill: #96f4db; stroke: #143036; }
+    .pins .selected text { fill: #143036; }
+    @media (hover: hover) {
+      .panels [data-zone]:hover { fill: #60d3c4; }
+      .pins [data-zone]:hover circle { stroke: #46ddc0; stroke-width: 5; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .panels [data-zone], .pins circle { transition: fill .2s ease; }
+    }
+    .zone-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 6px; }
+    .zone-list label {
+      position: relative; display: flex; gap: 8px; align-items: center;
+      min-height: 46px; padding: 6px 9px; font-size: .89rem;
+      border: 1px solid var(--line); cursor: pointer; border-radius: 4px;
+    }
+    .zone-list span {
+      flex: none; display: grid; place-items: center;
+      width: 1.55rem; height: 1.55rem; font-size: .78rem;
+      border-radius: 50%; color: white; background: var(--ink);
+      font-weight: 650;
+    }
+    .zone-list input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    .zone-list label:hover { border-color: var(--accent); }
+    .zone-list label:has(input:checked) { border-color: var(--accent); color: var(--accent-hover); background: var(--checked); font-weight: 650; }
+    .zone-list label:has(input:checked) span { color: #143036; background: #96f4db; border: 1px solid #143036; }
+    .zone-list label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .whole { grid-column: 1 / -1; }
+    .whole input:not(:checked) + span { background: transparent; color: transparent; border: 1px solid var(--line); }
+    .requirements { min-width: 0; }
+    .requirements .choices { grid-template-columns: minmax(0, 1fr); border-radius: 5px; }
+    .requirements .choice { padding: 11px 14px; min-height: 50px; }
+    .requirements .choice + .choice { border-left: 0; border-top: 1px solid var(--line); }
+    .requirements .choice:has(input:checked) { box-shadow: inset 3px 0 var(--accent); }
+    .requirements .button, .draft button { border-radius: 5px; }
+    .requirements .button { width: 100%; }
+    .interactive .car-details { margin-top: 21px; }
+    .car-details label { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: .86rem; }
+    .car-details label span { color: var(--muted); }
+    .car-details label:not(:first-of-type) { margin-top: 10px; }
+    .car-details input, .car-details select, .draft textarea {
+      display: block; margin-top: 5px; width: 100%; max-width: 100%; min-width: 0; min-height: 46px;
+      font: inherit; font-size: max(1rem, 16px); color: var(--ink);
+      padding: 9px 10px; background: white; border: 1px solid var(--line); border-radius: 4px;
+    }
+    .car-details select:disabled { color: var(--muted); background-color: var(--paper); opacity: 1; }
+    .car-details input::placeholder { color: #536368; }
+    .result { margin-inline: clamp(14px, 3vw, 27px); margin-top: 0; }
+    .draft { padding: 20px clamp(14px, 3vw, 27px) 25px; }
+    .draft label { font-size: 1.06rem; font-weight: 650; }
+    .draft p { margin-top: 6px; }
+    .draft textarea { min-height: 8.5em; resize: vertical; }
+    .draft span { display: inline-block; font-size: .9rem; }
+    .draft span:not(:empty) { margin: 10px; }
+    @container sheet (min-width: 48rem) {
+      .worksheet { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 58px); }
+      .interactive { padding-block: 26px; }
+      .interactive .parts { border-right: 1px solid var(--line); padding-right: clamp(32px, 4vw, 58px); }
+    }
+    @container sheet (min-width: 31rem) and (max-width: 47.99rem) {
+      .requirements .choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .requirements .choice + .choice { border-top: 0; border-left: 1px solid var(--line); }
+      .requirements .choice:has(input:checked) { box-shadow: inset 0 -3px var(--accent); }
+    }
+    @container sheet (max-width: 25rem) {
+      .zone-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .zone-list label { padding: 6px; gap: 5px; font-size: .82rem; }
+      .zone-list span { width: 1.24rem; height: 1.24rem; }
+    }
+    @container sheet (max-width: 16rem) {
+      .zone-list { grid-template-columns: minmax(0,1fr); }
+      .car-details select, .car-details input { font-size: max(16px, .75rem); }
+    }
+    /* Keep oversized native menu text within the field in WebKit. */
+    .car-details select {
+      appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-size: 6px 6px; background-repeat: no-repeat;
+      background-position: right 19px center, right 13px center;
+    }
   </style>
 </head>
 <body id="top">
@@ -393,7 +497,7 @@
   <aside class="demo-bar" aria-label="О демонстрации">
     <div class="wrap demo-inner">
       <a class="demo-return" href="../../"><span aria-hidden="true">←</span> В портфолио</a>
-      <span>Авторский концепт</span>
+      <span>Демо сайта детейлинга</span>
     </div>
   </aside>
 
@@ -410,13 +514,13 @@
       <div class="hero-intro">
         <div class="hero-copy">
           <h1 id="page-title">Детейлинг кузова и салона</h1>
-          <p class="intro">Пятно на сиденье или царапины на лаке? Отметьте, что вас беспокоит. Подскажем, с каких ракурсов снять машину для оценки.</p>
+          <p class="intro">Пятно на сиденье или царапины на лаке? Отметьте участок на машине. Покажем, с каких ракурсов его снять для оценки.</p>
         </div>
         <div class="hero-car">
           <img class="hero-photo" src="hero.webp" alt="Тёмный автомобиль в студии детейлинга" width="1536" height="1024" fetchpriority="high">
           <div class="car-points" role="group" aria-label="Выбрать зону автомобиля" hidden>
-            <button type="button" class="inspection-point" data-need="protect" aria-label="Капот. Защитить кузов" aria-pressed="false">Капот</button>
-            <button type="button" class="inspection-point" data-need="polish" aria-label="Бампер. Восстановить блеск" aria-pressed="false">Бампер</button>
+            <button type="button" class="inspection-point" data-part="hood" data-need="protect" aria-label="Капот. Защитить кузов" aria-pressed="false">Капот</button>
+            <button type="button" class="inspection-point" data-part="bumper" data-need="polish" aria-label="Бампер. Восстановить блеск" aria-pressed="false">Бампер</button>
           </div>
         </div>
       </div>
@@ -424,30 +528,114 @@
       <section id="contact" class="inspection" aria-labelledby="care-title">
         <header class="inspection-head">
           <h2 id="care-title">Лист осмотра</h2>
+          <p>Подберём услугу и подготовим сообщение мастеру.</p>
         </header>
         <p id="form-fallback" class="form-fallback">Для подбора услуги включите JavaScript. Примеры услуг есть <a href="#work">ниже на странице</a>.</p>
 
         <form id="care-picker" class="interactive" hidden>
-          <fieldset>
-            <legend>Что нужно сделать?</legend>
-            <div class="choices">
-              <label class="choice">
-                <input type="radio" name="need" value="protect" required>
-                <span><strong>Защитить кузов</strong><small>Покрытие для лака</small></span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="need" value="interior">
-                <span><strong>Почистить салон</strong><small>Пятна или запах</small></span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="need" value="polish">
-                <span><strong>Восстановить блеск</strong><small>Тусклый лак и мелкие царапины</small></span>
-              </label>
+          <div class="worksheet">
+            <fieldset class="parts">
+              <legend>1. Где нужна работа?</legend>
+              <p class="diagram-hint">Нажмите на деталь или выберите её в списке.</p>
+              <div class="diagram">
+                <svg viewBox="0 0 530 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="steel" x2="0" y2="1">
+                      <stop stop-color="#90a5a9"/><stop offset=".13" stop-color="#eaf1f2"/>
+                      <stop offset=".65" stop-color="#d0dcde"/><stop offset=".9" stop-color="#f8fafa"/>
+                      <stop offset="1" stop-color="#90a5a9"/>
+                    </linearGradient>
+                    <linearGradient id="glass" x2=".28" y2="1">
+                      <stop stop-color="#627e84"/><stop offset=".5" stop-color="#294449"/><stop offset="1" stop-color="#183138"/>
+                    </linearGradient>
+                    <g id="profile">
+                      <path fill="#293d44" d="M75 26Q74 21 82 21H147Q153 21 153 26ZM378 26Q378 21 385 21H446Q454 21 454 26Z"/>
+                      <path d="M191 49 177 15Q184 6 196 8L201 25 203 48" fill="url(#steel)" stroke="#486369" stroke-width="2"/>
+                      <path d="M48 53Q38 58 33 94L52 76 74 51Z" fill="#eff3ed" stroke="#65818a" stroke-width="1.5"/>
+                      <path d="M492 49Q484 41 460 38L486 66 501 79" fill="#8f584f" stroke="#6b4c47" stroke-width="1.5"/>
+                      <path d="M181 50 245 39H353L427 58H350L256 56Z" fill="url(#glass)" stroke="#486369"/>
+                      <path d="M42 50 104 33H167M244 39 250 57M336 39 340 57M300 24V38M375 26 367 41" stroke="#708f95" stroke-width="1.5"/>
+                      <path d="M271 33H285M343 33H357" stroke="#456066" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <path id="side" d="M35 64Q43 30 92 26L419 24Q495 24 505 58L500 78 451 63 373 54H261L163 49 63 68Z"/>
+                  </defs>
+                  <path d="M8 122H523M269 10V235" stroke="#94abae" stroke-dasharray="3 5"/>
+                  <path d="M20 122Q19 37 74 30Q126 20 227 24H392Q475 21 495 43Q512 59 512 122T495 201Q475 223 392 220H227Q126 224 74 214Q19 207 20 122Z" fill="url(#steel)" stroke="#37585e" stroke-width="2.5"/>
+                  <g class="panels" stroke="#527176" stroke-width="1.6" stroke-linejoin="round">
+                    <use href="#side" data-zone="right"/>
+                    <use href="#side" data-zone="left" transform="translate(0 244) scale(1 -1)"/>
+                    <path data-zone="bumper" d="M36 58Q18 76 20 122Q18 168 36 186L70 179Q51 131 70 65Z"/>
+                    <path data-zone="hood" d="M70 65 166 48 200 65Q175 122 200 179L166 196 70 179Q51 131 70 65Z"/>
+                    <path data-zone="cabin" d="M166 48 253 54 376 54 428 60 446 122 428 184 376 190 253 190 166 196Q132 122 166 48Z"/>
+                    <path data-zone="trunk" d="M428 60 488 58 504 73Q520 122 504 171L488 186 428 184Q454 122 428 60Z"/>
+                  </g>
+                  <g class="ink-lines">
+                    <use href="#profile"/>
+                    <use href="#profile" transform="translate(0 244) scale(1 -1)"/>
+                    <path d="M172 50Q145 120 172 194L255 177Q242 122 255 67Z M372 67Q383 122 372 177L425 184Q450 122 425 60Z" fill="url(#glass)" stroke="#415f65" stroke-width="2"/>
+                    <path d="M76 78 139 60M76 166 139 184M450 76 475 69Q485 122 475 175L450 168M257 65H371M257 179H371M39 99V145" stroke="#59767b" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M202 81 173 110M216 81 173 124M419 92 394 117" stroke="#94b7bc" stroke-width="2"/>
+                    <path d="M28 103V141M502 103V141" stroke="#314c52" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                  <g class="pins" font-family="Golos, sans-serif" text-anchor="middle" font-size="18" font-weight="650">
+                    <g data-zone="bumper" transform="translate(40 122)"><circle r="19"/><text y="6">1</text></g>
+                    <g data-zone="hood" transform="translate(110 122)"><circle r="19"/><text y="6">2</text></g>
+                    <g data-zone="right" transform="translate(280 40)"><circle r="19"/><text y="6">3</text></g>
+                    <g data-zone="left" transform="translate(280 204)"><circle r="19"/><text y="6">4</text></g>
+                    <g data-zone="cabin" transform="translate(312 122)"><circle r="19"/><text y="6">5</text></g>
+                    <g data-zone="trunk" transform="translate(468 122)"><circle r="19"/><text y="6">6</text></g>
+                  </g>
+                </svg>
+              </div>
+              <div class="zone-list">
+                <label><input type="radio" name="part" value="bumper"><span>1</span>Бампер</label>
+                <label><input type="radio" name="part" value="hood"><span>2</span>Капот</label>
+                <label><input type="radio" name="part" value="right"><span>3</span>Правый борт</label>
+                <label><input type="radio" name="part" value="left"><span>4</span>Левый борт</label>
+                <label><input type="radio" name="part" value="cabin"><span>5</span>Салон</label>
+                <label><input type="radio" name="part" value="trunk"><span>6</span>Крышка багажника</label>
+                <label class="whole"><input type="radio" name="part" value="body" checked><span aria-hidden="true">✓</span>Весь кузов</label>
+              </div>
+            </fieldset>
+
+            <div class="requirements">
+              <fieldset>
+                <legend>2. Что нужно сделать?</legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="need" value="protect" required>
+                    <span><strong>Защитить кузов</strong><small>Покрытие для лака</small></span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="need" value="interior">
+                    <span><strong>Почистить салон</strong><small>Пятна или запах</small></span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="need" value="polish">
+                    <span><strong>Вернуть блеск</strong><small>Тусклый лак и мелкие царапины</small></span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="car-details">
+                <legend>3. Подробности для мастера</legend>
+                <label for="condition">Что вас беспокоит?</label>
+                <select id="condition" disabled><option>Сначала выберите задачу</option></select>
+                <label for="car-model">Модель и год <span>по желанию</span></label>
+                <input type="text" id="car-model" autocomplete="off" maxlength="70" placeholder="Например, Kia Rio, 2019">
+              </fieldset>
+              <button type="submit" class="button">Подобрать услугу</button>
             </div>
-          </fieldset>
-          <button type="submit" class="button">Подобрать услугу</button>
-          <div class="result" id="care-result" role="status" tabindex="-1" hidden></div>
+          </div>
         </form>
+
+        <div class="result" id="care-result" tabindex="-1" hidden></div>
+        <div class="draft" id="care-draft" hidden>
+          <label for="draft-body">Сообщение для мастера</label>
+          <textarea id="draft-body" rows="4" maxlength="500"></textarea>
+          <p>Текст можно поправить. В демо сообщение остаётся у вас.</p>
+          <button type="button" class="button" id="copy-draft">Скопировать текст</button>
+          <span id="copy-state" role="status"></span>
+        </div>
       </section>
     </section>
 
@@ -546,15 +734,92 @@
 
     const picker = document.querySelector('#care-picker');
     const result = document.querySelector('#care-result');
+    const draft = document.querySelector('#care-draft');
+    const message = document.querySelector('#draft-body');
+    const copyState = document.querySelector('#copy-state');
+    const condition = document.querySelector('#condition');
+    const model = document.querySelector('#car-model');
     const points = document.querySelector('.car-points');
     const pointButtons = points.querySelectorAll('button');
-    const photoTips = {
-      protect: ['Кузов целиком при дневном свете', 'Капот крупно, с отражением неба в лаке'],
-      interior: ['Весь ряд сидений или участок салона', 'Пятно крупно, чтобы была видна фактура обивки'],
-      polish: ['Деталь целиком, чтобы мастер понял масштаб', 'Царапины под углом к свету, без вспышки'],
+    const diagram = document.querySelector('.diagram');
+    const zones = [...diagram.querySelectorAll('[data-zone]')];
+    const parts = {
+      body: { name: 'весь кузов', need: 'protect', photo: 'Автомобиль целиком при дневном свете' },
+      bumper: { name: 'передний бампер', need: 'polish', photo: 'Передний бампер целиком, от фары до фары' },
+      hood: { name: 'капот', need: 'protect', photo: 'Весь капот со стороны лобового стекла' },
+      right: { name: 'правый борт', need: 'polish', photo: 'Правая сторона машины, от колеса до колеса' },
+      left: { name: 'левый борт', need: 'polish', photo: 'Левая сторона машины, от колеса до колеса' },
+      cabin: { name: 'салон', need: 'interior', photo: 'Весь ряд сидений или участок салона' },
+      trunk: { name: 'крышка багажника', need: 'protect', photo: 'Крышка багажника целиком, номер можно закрыть' },
     };
+    const services = {
+      protect: {
+        action: 'подобрать защитное покрытие',
+        details: [
+          ['Хочу защитить лак', 'Лак крупно, с отражением неба в нём'],
+          ['Капли воды перестали скатываться', 'Как вода собирается на поверхности'],
+          ['Остались следы от насекомых', 'Следы крупно при рассеянном свете'],
+        ],
+      },
+      interior: {
+        action: 'почистить салон',
+        details: [
+          ['Пятно на обивке', 'Пятно крупно, чтобы была видна фактура обивки'],
+          ['Запах в салоне', 'Обивка рядом с возможным источником запаха'],
+          ['Шерсть на сиденьях', 'Швы и стыки сидений крупным планом'],
+        ],
+      },
+      polish: {
+        action: 'вернуть блеск лаку',
+        details: [
+          ['Мелкие царапины', 'Царапины под углом к свету, без вспышки'],
+          ['Потускнел лак', 'Граница матового участка под боковым светом'],
+          ['Круговые следы после мойки', 'Отражение лампы в лаке крупным планом'],
+        ],
+      },
+    };
+    let lastExterior = 'body';
+    let copyId = 0;
 
-    function showGuide(need) {
+    function clearGuide() {
+      result.hidden = true;
+      draft.hidden = true;
+      copyState.textContent = '';
+      copyId++;
+    }
+
+    function updateSelection() {
+      clearGuide();
+      const need = picker.elements.need.value;
+      const part = picker.elements.part.value;
+      if (part !== 'cabin') lastExterior = part;
+      pointButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.part === part)));
+      zones.forEach(zone => zone.classList.toggle('selected', zone.dataset.zone === part));
+      if (need && condition.dataset.need !== need) {
+        condition.dataset.need = need;
+        condition.replaceChildren(...services[need].details.map(([title], i) => new Option(title, i)));
+        condition.disabled = false;
+      }
+    }
+
+    function selectPart(part) {
+      picker.elements.part.value = part;
+      picker.elements.need.value = parts[part].need;
+      updateSelection();
+    }
+
+    function selectNeed(need) {
+      picker.elements.need.value = need;
+      if (need === 'interior') picker.elements.part.value = 'cabin';
+      else if (picker.elements.part.value === 'cabin') picker.elements.part.value = lastExterior;
+      updateSelection();
+    }
+
+    function showGuide() {
+      const need = picker.elements.need.value;
+      const part = parts[picker.elements.part.value];
+      const service = services[need];
+      const [issue, tip] = service.details[Number(condition.value)];
       const card = cards.find(item => item.dataset.need === need);
       const photo = card.querySelector('img').cloneNode();
       photo.className = 'guide-photo';
@@ -564,49 +829,83 @@
       const label = document.createElement('p');
       label.textContent = 'Для оценки сделайте два кадра';
       const list = document.createElement('ol');
-      for (const tip of photoTips[need]) {
+      for (const instruction of [part.photo, tip]) {
         const item = document.createElement('li');
-        item.textContent = tip;
+        item.textContent = instruction;
         list.append(item);
       }
       text.append(heading, label, list);
       result.replaceChildren(photo, text);
+      const car = model.value.trim();
+      message.value = [
+        'Здравствуйте! Хочу ' + service.action + '.',
+        car && 'Машина — ' + car + '.',
+        'Зона — ' + part.name + '.',
+        issue + '.',
+        'Сколько это может стоить и когда можно подъехать?',
+      ].filter(Boolean).join(' ');
+      copyId++;
+      copyState.textContent = '';
       result.hidden = false;
+      draft.hidden = false;
       result.focus({ preventScroll: true });
       result.scrollIntoView({ block: 'center' });
     }
+
     picker.addEventListener('submit', event => {
       event.preventDefault();
-      showGuide(picker.elements.need.value);
+      showGuide();
+    });
+    picker.addEventListener('change', event => {
+      if (event.target.name === 'part') selectPart(event.target.value);
+      else if (event.target.name === 'need') selectNeed(event.target.value);
+    });
+    condition.addEventListener('change', clearGuide);
+    model.addEventListener('input', clearGuide);
+    message.addEventListener('input', () => { copyId++; copyState.textContent = ''; });
+    document.querySelector('#copy-draft').addEventListener('click', async () => {
+      const id = ++copyId;
+      if (!message.value.trim()) {
+        copyState.textContent = 'Напишите сообщение или снова подберите услугу.';
+        message.focus();
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(message.value);
+        if (id === copyId) copyState.textContent = 'Текст скопирован.';
+      } catch {
+        if (id !== copyId) return;
+        message.focus();
+        message.select();
+        copyState.textContent = 'Скопируйте выделенный текст.';
+      }
     });
 
     document.querySelector('#prepare-photos').addEventListener('click', () => {
       modal.close();
-      picker.elements.need.value = modal.dataset.need;
-      updateSelection();
-      showGuide(modal.dataset.need);
+      selectNeed(modal.dataset.need);
+      showGuide();
     });
     modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
-
-    function updateSelection() {
-      result.hidden = true;
-      pointButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.need === picker.elements.need.value)));
-    }
-
-    picker.addEventListener('change', updateSelection);
     pointButtons.forEach(button => button.addEventListener('click', () => {
-      picker.elements.need.value = button.dataset.need;
-      updateSelection();
-      const selected = picker.querySelector('input:checked');
+      selectPart(button.dataset.part);
+      const selected = picker.querySelector('input[name=need]:checked');
       selected.focus({ preventScroll: true });
       selected.scrollIntoView({ block: 'center' });
     }));
+    diagram.addEventListener('click', event => {
+      const zone = event.target.closest('[data-zone]');
+      if (zone) selectPart(zone.dataset.zone);
+    });
 
     document.querySelector('.filters').hidden = false;
     detailButtons.forEach(button => { button.hidden = false; });
     picker.hidden = false;
     points.hidden = false;
     document.querySelector('#form-fallback').hidden = true;
+    const requested = new URLSearchParams(location.search).get('part');
+    if (Object.prototype.hasOwnProperty.call(parts, requested)) selectPart(requested);
+    else updateSelection();
   </script>
 </body>
 </html>

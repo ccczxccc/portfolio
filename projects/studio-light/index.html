@@ -13,28 +13,28 @@
   <style>
     @font-face {
       font-family: "Golos Text";
-      src: url("fonts/GolosText-cyrillic.woff2") format("woff2");
+      src: url("../../assets/GolosText-cyrillic.woff2") format("woff2");
       font-weight: 400 900;
       font-display: swap;
       unicode-range: U+0400-052F,U+2116;
     }
     @font-face {
       font-family: "Golos Text";
-      src: url("fonts/GolosText-latin.woff2") format("woff2");
+      src: url("../../assets/GolosText-latin.woff2") format("woff2");
       font-weight: 400 900;
       font-display: swap;
       unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF;
     }
     @font-face {
       font-family: Prata;
-      src: url("fonts/Prata-cyrillic.woff2") format("woff2");
+      src: url("../../assets/Prata-cyrillic.woff2") format("woff2");
       font-weight: 400;
       font-display: swap;
       unicode-range: U+0400-052F,U+2116;
     }
     @font-face {
       font-family: Prata;
-      src: url("fonts/Prata-latin.woff2") format("woff2");
+      src: url("../../assets/Prata-latin.woff2") format("woff2");
       font-weight: 400;
       font-display: swap;
       unicode-range: U+0000-03FF,U+2000-206F,U+20AC;
@@ -80,6 +80,7 @@
       gap: 4px 12px;
       border-bottom: 1px solid var(--line);
     }
+    .demo-bar > * { min-width: 0; overflow-wrap: anywhere; }
     .demo-bar {
       min-height: 45px;
       color: var(--muted);
@@ -89,7 +90,7 @@
       display: inline-flex;
       align-items: center;
       min-height: 44px;
-      white-space: nowrap;
+      white-space: normal;
     }
     .demo-return {
       gap: 6px;
@@ -113,13 +114,14 @@
     }
     .nav a:hover, .nav a:focus-visible { text-decoration-color: currentColor; }
 
-    .exhibit { padding: clamp(24px, 3.5vw, 50px) 0 clamp(58px, 7vw, 105px); }
+    .exhibit { padding: clamp(20px, 2.4vw, 32px) 0 clamp(58px, 7vw, 105px); }
     .exhibit h1, .section h2, .footer-inner h2 {
       margin: 0;
       font: 400 clamp(2.15rem, 5.2vw, 4.65rem)/1.14 Prata, Georgia, serif;
       letter-spacing: -.04em;
     }
-    .exhibit h1 { text-wrap: balance; }
+    .exhibit h1 { text-wrap: balance; font-size: clamp(2.15rem, 4vw, 3.75rem); }
+    .exhibit { max-width: 1180px; }
     .intro, .scene-desc {
       margin: 10px 0 0;
       color: var(--muted);
@@ -162,7 +164,7 @@
     .scene-visual {
       position: relative;
       isolation: isolate;
-      aspect-ratio: 2.12;
+      aspect-ratio: 2.32;
       overflow: hidden;
       border-radius: 8px;
       background: #312820;
@@ -172,7 +174,7 @@
     .scene-visual:focus-visible { outline-color: #eacead; outline-offset: -5px; }
     .room {
       position: absolute;
-      top: 52%;
+      top: 46%;
       left: 50%;
       width: 100%;
       aspect-ratio: 3 / 2;
@@ -186,26 +188,35 @@
       opacity: 0;
       transition: opacity .46s cubic-bezier(.2, .65, .3, 1);
     }
+    .room { --lamp: 255 201 138; isolation: isolate; }
+    .room-photo { filter: brightness(.81); transition: filter .5s ease; }
+    .room::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(101deg, #fffbe5a6, #fdebc52e 55%, transparent 90%);
+      mix-blend-mode: screen; opacity: 0; transition: opacity .5s ease;
+    }
+    .room[data-time="day"] .room-photo { filter: brightness(1.38) saturate(.72); }
+    .room[data-time="day"]::before { opacity: 1; }
     .reading-light {
       mix-blend-mode: screen;
       background:
-        radial-gradient(ellipse 20% 5% at 51% 37.2%, #ffdba6a3 0%, transparent 85%),
-        radial-gradient(ellipse 23% 17% at 49% 79%, #ffe1a69b 0%, #c48e524a 55%, transparent 94%),
-        radial-gradient(ellipse 33% 48% at 50% 76%, #eac99462 0%, #bd8b492a 56%, transparent 93%);
+        radial-gradient(ellipse 15% 2.4% at 51% 37.2%, rgb(var(--lamp) / .97), transparent 84%),
+        radial-gradient(ellipse 26% 9% at 49% 79%, rgb(var(--lamp) / .59), transparent 94%),
+        radial-gradient(ellipse 33% 48% at 50% 76%, rgb(var(--lamp) / .47), transparent 93%);
     }
     .dinner-light {
       mix-blend-mode: screen;
       background:
-        radial-gradient(ellipse 19% 5% at 51% 37.2%, #f9bc72bd 0%, transparent 87%),
-        radial-gradient(ellipse 56% 48% at 54% 76%, #f4a14692 0%, #f1a05933 57%, transparent 91%),
-        radial-gradient(ellipse 34% 42% at 77% 55%, #c07e473a, transparent 80%);
+        radial-gradient(ellipse 16% 2.5% at 51% 37.2%, rgb(var(--lamp) / .97), transparent 86%),
+        radial-gradient(ellipse 56% 48% at 54% 76%, rgb(var(--lamp) / .71), transparent 91%),
+        radial-gradient(ellipse 34% 42% at 77% 55%, rgb(var(--lamp) / .2), transparent 80%);
     }
-    .evening-shadow { background: #1b1715a1; }
+    .evening-shadow { background: linear-gradient(135deg, #1612184d, transparent); }
     .evening-light {
       mix-blend-mode: screen;
       background:
-        radial-gradient(ellipse 12% 2.8% at 78.1% 49.75%, #ffcf8ee8, transparent 91%),
-        radial-gradient(ellipse 26% 40% at 77% 57%, #ffc17aab, #b5783c5a 40%, transparent 87%);
+        radial-gradient(ellipse 12% 2.8% at 78.1% 49.75%, rgb(var(--lamp) / .93), transparent 91%),
+        radial-gradient(ellipse 26% 40% at 77% 57%, rgb(var(--lamp) / .78), transparent 87%);
     }
     .scene-visual[data-mode="reading"] > .room > .reading-light,
     .scene-visual[data-mode="dinner"] > .room > .dinner-light,
@@ -228,39 +239,72 @@
     }
     .compare-room, #scene-split { position: absolute; inset: 0; width: 100%; height: 100%; }
     .compare-room { overflow: hidden; background: #312820; clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+    .compare-room[data-reference="dinner"] .dinner-light,
     .compare-room[data-reference="reading"] .reading-light,
-    .compare-room[data-reference="evening"] :is(.evening-shadow, .evening-light) { opacity: 1; }
+    .compare-room[data-reference="evening"] :is(.evening-shadow, .evening-light) { opacity: var(--reference-level, 1); }
     .reference-label { position: absolute; top: 12px; left: 12px; background: #30261f; color: white; border-radius: 4px; padding: 5px 9px; font-size: .75rem; }
     .split-line { position: absolute; z-index: 5; top: 0; bottom: 0; left: var(--split, 50%); border-left: 2px solid #fff9ee; pointer-events: none; }
     .split-line span { position: absolute; top: 50%; left: -1px; transform: translate(-50%, -50%); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff9ee; color: #38281d; }
     #scene-split { z-index: 6; margin: 0; opacity: 0; cursor: ew-resize; }
     .scene-visual:has(#scene-split:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
     .lighting-desk {
-      container: light-desk / inline-size;
-      display: flex; align-items: center; flex-wrap: wrap; gap: 8px clamp(16px, 3vw, 44px);
-      margin-top: 12px; padding: 6px clamp(12px, 2vw, 22px); border: 1px solid var(--line);
-      border-radius: 6px; background: #eee6d9;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      align-items: center; gap: 7px clamp(18px, 3.2vw, 46px);
+      margin-top: 20px;
     }
     .lighting-desk:has(.light-control[hidden]) { display: none; }
-    .lighting-desk .light-control { flex: 1 1 min(100%, 30rem); min-width: 0; max-width: none; border: 0; }
-    .lighting-desk .compare-toggle { margin: 0; }
-    @media (max-width: 600px) {
-      .lighting-desk { gap: 0; padding-block: 4px 10px; }
-      .lighting-desk .light-control { flex-basis: 100%; }
-    }
-    .compare-toggle { min-height: 44px; margin-top: 10px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 24px; color: var(--accent); background: transparent; }
-    .compare-toggle[aria-pressed="true"] { background: var(--accent); color: white; }
-    .scene-note {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: .81rem;
-    }
-    .light-control { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(125px, 2fr) max-content; align-items: center; gap: 12px; max-width: 570px; padding-block: 10px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .light-control { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 0 8px; }
     .light-control[hidden] { display: none; }
-    .light-control label { font-size: .87rem; font-weight: 650; }
-    .light-control input { min-width: 0; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
-    .light-control output { font-size: .86rem; font-variant-numeric: tabular-nums; text-align: right; }
-
+    .light-control label { font-size: .88rem; font-weight: 650; }
+    .light-control input { min-width: 0; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; grid-column: 1 / -1; }
+    .light-control output { font-size: .86rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+    #temperature { appearance: none; background: transparent; }
+    #temperature::-webkit-slider-runnable-track { height: 7px; border-radius: 12px; background: linear-gradient(90deg, #d5843c, #e1d4bc, #8ea8d0); }
+    #temperature::-webkit-slider-thumb {
+      appearance: none; margin-top: -5.5px; width: 18px; height: 18px;
+      border-radius: 50%; border: 2px solid var(--paper); background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    #temperature::-moz-range-thumb { border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+    .light-control input:focus-visible { outline-offset: -2px; }
+    #temperature::-moz-range-track { height: 7px; border-radius: 12px; background: linear-gradient(90deg, #d5843c, #e1d4bc, #8ea8d0); }
+    .compare-toggle { min-height: 44px; padding: 5px 16px; border: 1px solid var(--accent); border-radius: 24px; color: var(--accent); background: transparent; font-size: .91rem; }
+    .compare-toggle[aria-pressed="true"] { background: var(--accent); color: white; }
+    .scene-note { margin: 10px 0 0; color: var(--muted); font-size: .81rem; }
+    .day-switch:not([hidden]) {
+      display: flex; width: fit-content;
+      border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+    }
+    .day-switch button {
+      font-size: .9rem; display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+      padding: 5px 15px; min-height: 44px; color: var(--muted); border: none; background: transparent;
+    }
+    .day-switch [aria-pressed="true"] { background: #433228; color: white; }
+    .day-switch [aria-pressed="true"]:focus-visible { outline-color: white; }
+    .day-switch button:focus-visible { outline-offset: -4px; }
+    .day-switch svg { width: 17px; height: 17px; flex: none; }
+    .compare-with:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; }
+    .compare-with select {
+      font: inherit; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      max-width: 100%; min-height: 44px; border-radius: 4px; padding: 5px 10px;
+    }
+    @container light-page (max-width: 69rem) {
+      .scene-controls { gap: 10px; }
+      .scene-controls .scene-desc { order: 2; flex: 1 1 100%; min-height: 1.6lh; }
+    }
+    @container light-page (max-width: 52rem) {
+      .lighting-desk { grid-template-columns: repeat(2,minmax(0, 1fr)); }
+      .compare-toggle { grid-column: 1 / -1; justify-self: start; }
+    }
+    @container light-page (max-width: 43.75rem) {
+      .day-switch:not([hidden]) { margin-inline: auto; }
+      .scene-controls .scene-desc { order: 0; }
+    }
+    @container light-page (max-width: 34rem) {
+      .lighting-desk { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 14px; }
+      .compare-toggle { justify-self: stretch; margin-top: 5px; }
+    }
     .section { padding: clamp(48px, 7vw, 94px) 0; border-top: 1px solid var(--line); }
     .section h2, .footer-inner h2 { font-size: clamp(1.75rem, 3.5vw, 3.15rem); }
     .section-lead { color: var(--muted); max-width: 55ch; margin: 12px 0 25px; }
@@ -307,7 +351,7 @@
 
     @container light-page (max-width: 43.75rem) {
       .scene-controls { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 14px; }
-      .scene-controls .scene-desc { flex: auto; min-height: 3lh; }
+      .scene-controls .scene-desc { flex: auto; min-height: 2lh; }
       .scene-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .scene-tabs[hidden] { display: none; }
       .scene-tabs button { min-width: 0; padding-inline: 5px; }
@@ -316,18 +360,17 @@
       .principles { grid-template-columns: 1fr; }
     }
     @container light-page (max-width: 32rem) {
-      .site-head { align-items: start; flex-direction: column; gap: 0; padding-top: 12px; }
+      .site-head { gap: 0; min-height: 48px; }
+      .nav a[href="#contact"], .nav a[href="#approach"] { display: none; }
       .nav { gap: 8px 15px; }
       .nav a { font-size: .78rem; }
       .object-grid { grid-template-columns: 1fr; }
       .scene-controls .scene-desc { font-size: .85rem; }
     }
-    @container light-desk (max-width: 25rem) {
-      .light-control { grid-template-columns: minmax(0, 1fr) max-content; gap: 2px 9px; }
-      .light-control label { grid-column: 1 / -1; }
-    }
     @container light-page (max-width: 17rem) {
       .scene-tabs { grid-template-columns: 1fr; border-radius: 12px; }
+      .day-switch:not([hidden]) { flex-wrap: wrap; border-radius: 10px; }
+      .day-switch button { flex: 1 1 6rem; }
       .scene-tabs button + button { border-left: none; border-top: 1px solid var(--line); }
       .object { grid-template-columns: 1fr; }
       .object-copy { padding: 12px; }
@@ -337,9 +380,13 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
     @media (prefers-reduced-motion: no-preference) {
+      #scene-visual { view-transition-name: project-scene; }
+      ::view-transition-group(project-scene) { animation-duration: .35s; }
       @view-transition { navigation: auto; }
       ::view-transition-group(root) { animation-duration: .24s; }
     }
+    .day-switch button svg { color: inherit; }
+    .nav { row-gap: 0; }
     .scene-visual { --spill: #c99d68; }
     .scene-visual[data-mode="dinner"] { --spill: #bd7035; }
     .scene-visual[data-mode="evening"] { --spill: #9c764c; }
@@ -362,6 +409,16 @@
         .light-control label { grid-column: 1 / -1; }
       }
     }
+    @container light-page (min-width: 69rem) {
+      .scene-tabs { order: 2; }
+      .scene-controls .scene-desc { text-align: center; }
+    }
+    @container light-page (min-width: 43.76rem) and (max-width: 69rem) {
+      .scene-controls { justify-content: space-between; }
+    }
+    @container light-page (max-width: 32rem) {
+      .scene-tabs button, .day-switch button { font-size: .85rem; }
+    }
   </style>
 </head>
 <body id="top">
@@ -382,8 +439,15 @@
   <main id="main" tabindex="-1">
     <section class="exhibit" id="scenes" aria-labelledby="scene-title">
       <h1 id="scene-title">Свет над столом</h1>
-      <p class="intro">Подвес над столом и бра на стене. Переключите свет и посмотрите, где останется тень.</p>
       <div class="scene-controls">
+        <div class="day-switch" role="group" aria-label="Время суток" hidden>
+          <button type="button" id="daylight" data-time="day" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>День
+          </button>
+          <button type="button" id="nightfall" data-time="night" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Вечер
+          </button>
+        </div>
         <div class="scene-tabs" hidden role="tablist" aria-label="Сценарий освещения">
           <button type="button" role="tab" aria-selected="true" aria-controls="scene-visual" id="scene-reading" data-mode="reading">Читать</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="scene-visual" id="scene-dinner" data-mode="dinner" tabindex="-1">Ужин</button>
@@ -403,6 +467,7 @@
           <div class="room">
             <img class="room-photo" src="room.webp" alt="" width="1536" height="1024">
             <span class="room-light reading-light"></span>
+            <span class="room-light dinner-light"></span>
             <span class="room-light evening-shadow"></span>
             <span class="room-light evening-light"></span>
           </div>
@@ -415,11 +480,24 @@
       <div class="lighting-desk">
         <div class="light-control" id="light-control" hidden>
           <label for="light-level">Интенсивность света</label>
-          <input id="light-level" type="range" min="0" max="100" step="5" value="100">
           <output for="light-level" aria-hidden="true">100%</output>
+          <input id="light-level" type="range" min="0" max="100" step="5" value="100">
+        </div>
+        <div class="light-control" hidden>
+          <label for="temperature">Температура света</label>
+          <output for="temperature" aria-hidden="true">3 300 К</output>
+          <input id="temperature" type="range" min="2200" max="6500" step="100" value="3300">
         </div>
         <button type="button" class="compare-toggle" id="compare-scenes" aria-pressed="false" aria-controls="scene-visual" hidden>Сравнить два режима</button>
       </div>
+      <label class="compare-with" hidden>Слева на фото
+        <select id="comparison">
+          <option value="mode">Другой режим</option>
+          <option value="time">Другое время суток</option>
+          <option value="warm">Тёплый свет, 2 200 К</option>
+          <option value="cold">Холодный свет, 6 500 К</option>
+        </select>
+      </label>
       <p class="scene-note">Визуализация. Для расчёта освещения нужны размеры и план комнаты.</p>
       <p class="scene-note" id="scene-static-note">Показан свет для чтения. Для переключения включите JavaScript.</p>
     </section>
@@ -444,8 +522,8 @@
       <p class="section-lead">Сначала отмечаем на плане стол, кресло и полки. От их положения зависит, куда направить свет.</p>
       <div class="principles">
         <article><h3>Где нужен свет</h3><p>Отмечаем, где читают, готовят и принимают гостей.</p></article>
-        <article><h3>Куда упадёт тень</h3><p>Проверяем, куда падает свет и где остаются тени.</p></article>
-        <article><h3>Что включать вместе</h3><p>Подбираем светильники, которыми можно пользоваться вместе или по отдельности.</p></article>
+        <article><h3>Куда упадёт тень</h3><p>Если пишете правой рукой, направляем свет слева, чтобы рука не закрывала строку.</p></article>
+        <article><h3>Что включать вместе</h3><p>Выводим подвес и бра на разные клавиши. После ужина можно оставить только бра.</p></article>
       </div>
     </section>
   </main>
@@ -491,11 +569,35 @@
       const split = document.querySelector('#scene-split');
       const line = visual.querySelector('.split-line');
 
+      const scene = visual.querySelector('.room');
+      const other = reference.querySelector('.room');
+      const temperature = document.getElementById('temperature');
+      const kelvin = document.querySelector('output[for="temperature"]');
+      const daySwitch = document.querySelector('.day-switch');
+      const comparison = document.getElementById('comparison');
+      const presets = { reading: 3300, dinner: 2700, evening: 2400 };
+
+      // Interpolate the colour of the lamp layers only. Daylight keeps its own tone.
+      function lampColor(k) {
+        const warm = [255, 133, 38], white = [255, 229, 193], cool = [176, 217, 255];
+        const [from, to, mix] = k <= 4000 ? [warm, white, (k - 2200)/1800] : [white, cool, (k - 4000)/2500];
+        return from.map((v, i) => Math.round(v + (to[i] - v) * mix)).join(' ');
+      }
+
       function updateComparison() {
-        const mode = visual.dataset.mode === 'reading' ? 'evening' : 'reading';
+        const compareMode = comparison.value === 'mode';
+        const mode = compareMode ? (visual.dataset.mode === 'reading' ? 'evening' : 'reading') : visual.dataset.mode;
+        const isDay = scene.dataset.time === 'day';
+        const k = compareMode ? presets[mode] : ({ warm: 2200, cold: 6500 })[comparison.value] || temperature.valueAsNumber;
+        const left = {mode: copy[mode].label, time: isDay ? 'Вечер' : 'День', warm: '2 200 К', cold: '6 500 К'};
+        const right = {mode: label.textContent, time: isDay ? 'День' : 'Вечер', warm: kelvin.value, cold: kelvin.value};
         reference.dataset.reference = mode;
-        reference.querySelector('.reference-label').textContent = copy[mode].label;
-        split.setAttribute('aria-valuetext', `Слева ${copy[mode].label}, ${split.value}% кадра. Справа ${label.textContent}.`);
+        other.dataset.time = (comparison.value === 'time') !== isDay ? 'day' : 'night';
+        other.style.setProperty('--lamp', lampColor(k));
+        other.style.setProperty('--reference-level', compareMode ? 1 : range.valueAsNumber / 100);
+        reference.querySelector('.reference-label').textContent = left[comparison.value];
+        label.textContent = right[comparison.value];
+        split.setAttribute('aria-valuetext', `Слева ${left[comparison.value]}, ${split.value}% кадра. Справа ${label.textContent}.`);
         visual.style.setProperty('--split', split.value + '%');
       }
       split.addEventListener('input', updateComparison);
@@ -503,30 +605,48 @@
         const enable = split.hidden;
         compare.setAttribute('aria-pressed', String(enable));
         reference.hidden = line.hidden = split.hidden = !enable;
+        comparison.parentElement.hidden = !enable;
+        updateLevel();
         if (enable) {
-          updateComparison();
           split.focus({ preventScroll: true });
+          visual.scrollIntoView({block: 'center'});
         }
       });
       compare.hidden = false;
 
       function updateLevel() {
-        const scene = copy[visual.dataset.mode];
+        const active = copy[visual.dataset.mode];
+        const k = temperature.valueAsNumber;
+        scene.style.setProperty('--lamp', lampColor(k));
+        kelvin.value = Math.floor(k / 1000) + ' ' + String(k % 1000).padStart(3, '0') + ' К';
+        temperature.setAttribute('aria-valuetext', k + ' кельвинов');
+        range.setAttribute('aria-valuetext', range.value + '%');
         const lightsOff = range.valueAsNumber === 0;
         visual.style.setProperty('--light-level', range.valueAsNumber / 100);
         level.value = `${range.value}%`;
-        label.textContent = lightsOff ? 'Свет выключен' : scene.label;
+        label.textContent = lightsOff ? 'Свет выключен' : active.label;
         if (!split.hidden) updateComparison();
-        const text = lightsOff ? 'Оба светильника выключены. Видно только свет из окна.' : scene.text;
+        const tone = k < 3500 ? 'тёплый' : k < 5000 ? 'нейтральный' : 'холодный';
+        const text = lightsOff ? 'Оба светильника выключены. Видно только свет из окна.' : active.text.replace('тёплый', tone);
         if (description.textContent !== text) description.textContent = text;
       }
 
-      range.addEventListener('input', () => {
-        visual.classList.add('adjusting');
-        updateLevel();
+      [range, temperature].forEach(input => {
+        input.addEventListener('input', () => {
+          visual.classList.add('adjusting');
+          if (input === temperature && range.valueAsNumber === 0) range.value = '100';
+          updateLevel();
+        });
+        input.addEventListener('change', () => visual.classList.remove('adjusting'));
+        input.addEventListener('blur', () => visual.classList.remove('adjusting'));
       });
-      range.addEventListener('change', () => visual.classList.remove('adjusting'));
-      range.addEventListener('blur', () => visual.classList.remove('adjusting'));
+
+      comparison.addEventListener('change', updateLevel);
+      daySwitch.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+        daySwitch.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        scene.dataset.time = button.dataset.time;
+        updateLevel();
+      }));
 
       function select(tab) {
         tabs.forEach(item => {
@@ -536,6 +656,7 @@
         });
         const mode = tab.dataset.mode;
         visual.dataset.mode = mode;
+        temperature.value = presets[mode];
         visual.setAttribute('aria-labelledby', tab.id);
         if (range.valueAsNumber === 0) range.value = '100';
         updateLevel();
@@ -559,7 +680,9 @@
       visual.setAttribute('aria-labelledby', tabs[0].id);
       visual.tabIndex = 0;
       tablist.hidden = false;
-      control.hidden = false;
+      daySwitch.hidden = false;
+      temperature.parentElement.hidden = control.hidden = false;
+      updateLevel();
       document.getElementById('scene-static-note').hidden = true;
     })();
   </script>

@@ -9,15 +9,15 @@
   <meta name="site-kind" content="tech">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
-  <link rel="stylesheet" href="styles.css?v=20261212">
-  <script src="kit.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261212b">
+  <script src="kit.js?v=6" defer></script>
   <title>КАДР 24 — прокат кинотехники</title>
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
   <header class="top">
     <div class="wrap nav">
-      <a class="mark" href="#main">КАДР<span>24</span></a>
+      <a class="mark" href="#main"><svg class="mark-lens" aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="16" cy="16" r="13.5"/><path d="M4 10h15m-4-7 8 13m4-8-7 14m8 0H13m4 7L9 16m-4 8 8-14"/></g></svg>КАДР<span>24</span></a>
       <nav aria-label="Навигация">
         <a href="#kits">Комплекты</a>
         <a href="#rental">Условия</a>
@@ -30,9 +30,9 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Прокат кино&shy;техники</h1>
-        <p class="intro">Соберите комплект на съёмку. Выберите камеру, добавьте свет и звук — смету можно сразу переслать продюсеру.</p>
-        <p class="demo-note">Одна смена — 24 часа</p>
-        <a class="button primary" href="#kits">К комплектам</a>
+        <p class="intro">Подберите технику под съёмку и отправьте продюсеру смету или ссылку на комплект.</p>
+        <p class="demo-note">От 4 200 ₽ за смену · 24 часа</p>
+        <a class="button primary" href="#kits">Собрать комплект <span aria-hidden="true">↓</span></a>
       </div>
       <picture class="viewfinder">
         <source media="(max-width: 680px)" srcset="hero-mobile.webp">
@@ -42,8 +42,8 @@
 
     <section class="builder wrap" id="kits" aria-labelledby="kit-title">
       <header class="section-head">
-        <h2 id="kit-title">Комплекты</h2>
-        <p>Цены за одну смену. Выберите комплект, затем укажите срок аренды.</p>
+        <h2 id="kit-title">Соберите комплект</h2>
+        <p>Все цены за смену. Срок аренды можно поменять в смете.</p>
       </header>
       <a class="quote-jump" href="#quote" hidden>К расчёту <strong id="jump-total">4 200 ₽</strong><span aria-hidden="true">↓</span></a>
       <p class="noscript-note" id="kit-static-note">Ниже пример расчёта за одну смену. Для пересчёта включите JavaScript.</p>
@@ -51,6 +51,15 @@
         <legend class="visually-hidden">Калькулятор аренды</legend>
         <div class="builder-layout">
           <div class="kit-inputs">
+            <fieldset class="presets" hidden>
+              <legend>Что снимаете?</legend>
+              <div>
+                <button type="button" data-kit="4200" data-extras="1800" aria-pressed="false">Репортаж</button>
+                <button type="button" data-kit="7200" data-extras="1500,1200" aria-pressed="false">Интервью</button>
+                <button type="button" data-kit="9800" data-extras="1500" aria-pressed="false">Клип</button>
+              </div>
+              <p id="preset-info" role="status">Начните с готового набора или выберите технику сами.</p>
+            </fieldset>
             <fieldset class="kits">
               <legend class="visually-hidden">Комплект камеры</legend>
               <label class="kit-card">
@@ -60,24 +69,24 @@
               </label>
               <label class="kit-card">
                 <input type="radio" name="kit" value="7200" data-title="Постановка">
-                <img src="kit-interview.webp" width="512" height="640" alt="" loading="lazy" decoding="async">
+                <img src="kit-studio.webp" width="512" height="640" alt="" loading="lazy" decoding="async">
                 <span class="kit-copy"><strong>Постановка</strong><small>Камера, два фикса и монитор</small><span class="daily">7 200 ₽ / смена</span></span>
               </label>
               <label class="kit-card">
                 <input type="radio" name="kit" value="9800" data-title="Две камеры">
-                <img src="kit-studio.webp" width="512" height="640" alt="" loading="lazy" decoding="async">
+                <img src="kit-interview.webp" width="512" height="640" alt="" loading="lazy" decoding="async">
                 <span class="kit-copy"><strong>Две камеры</strong><small>Две камеры, объективы и штативы</small><span class="daily">9 800 ₽ / смена</span></span>
               </label>
             </fieldset>
             <fieldset class="extras">
-              <legend>Дополнить комплект</legend>
-              <label><input type="checkbox" name="extra" value="1500" data-title="Свет"> <span>Мягкий свет</span><span>+1 500 ₽</span></label>
-              <label><input type="checkbox" name="extra" value="1200" data-title="Радиопетлички"> <span>Две радиопетлички</span><span>+1 200 ₽</span></label>
-              <label><input type="checkbox" name="extra" value="1800" data-title="Стабилизатор"> <span>Стабилизатор</span><span>+1 800 ₽</span></label>
+              <legend>Свет, звук и стабилизация</legend>
+              <label><input type="checkbox" name="extra" value="1500" data-title="Свет"> <span class="extra-copy"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32"><path d="M9 5h14l4 9-4 8H9L5 14z M12 9h8l3 5-3 5h-8l-3-5z M16 22v8m-7 0 7-5 7 5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg><span>Мягкий свет<small>Софтбокс со стойкой</small></span></span><span>+1 500 ₽</span></label>
+              <label><input type="checkbox" name="extra" value="1200" data-title="Радиопетлички"> <span class="extra-copy"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32"><path d="M8 5a2 2 0 0 1 4 0v9a2 2 0 0 1-4 0z M5 10v4a5 5 0 0 0 10 0v-4 M10 19v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4 M19 9h10v15H19z M24 9V3 M22 13h4" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg><span>Две радиопетлички<small>Два микрофона и приёмник</small></span></span><span>+1 200 ₽</span></label>
+              <label><input type="checkbox" name="extra" value="1800" data-title="Стабилизатор"> <span class="extra-copy"><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32"><path d="M5 8h20v12H5z M9 8V5h6v3m2 6a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z M25 12h4v11H15v7m5-7v7 M20 11h2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg><span>Стабилизатор<small>Подвес с мотором</small></span></span><span>+1 800 ₽</span></label>
             </fieldset>
           </div>
           <aside class="quote" id="quote" tabindex="-1" aria-labelledby="quote-title">
-            <p class="print-brand">КАДР 24 / Прокат кинотехники</p>
+            <p class="print-brand"><span>КАДР <b>24</b></span> Прокат кинотехники</p>
             <h3 id="quote-title">Расчёт аренды</h3>
             <label class="duration">Смены
               <select id="shifts" name="shifts">
@@ -87,12 +96,17 @@
               </select>
             </label>
             <p class="print-shifts"></p>
+            <p class="quote-head"><span>Техника</span><span>Тариф × число смен</span><span>Стоимость</span></p>
             <ul class="quote-lines" id="quote-lines"><li><span>Компакт</span><span>4 200 ₽</span></li></ul>
             <div class="total"><span>Итого</span><output id="total" for="shifts" aria-live="polite">4 200 ₽</output></div>
-            <button class="button primary" type="button" id="copy-kit">Скопировать смету <span aria-hidden="true">↗</span></button>
-            <button type="button" class="print-kit" id="print-kit" hidden>Распечатать или сохранить PDF</button>
+            <button class="button primary" type="button" id="copy-kit">Скопировать смету <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></svg></button>
+            <div class="share-tools">
+              <button type="button" class="print-kit" id="share-kit" hidden>Ссылка на комплект</button>
+              <button type="button" class="print-kit" id="print-kit" hidden>Печать / PDF</button>
+            </div>
             <p class="feedback" id="copy-status" role="status"></p>
-            <p class="note">Цены демонстрационные. Свет, звук и стабилизатор тоже считаются по сменам.</p>
+            <div class="print-set"><h4>Состав комплекта</h4><p></p><h4>Срок аренды</h4>Смена длится 24 часа с момента выдачи. Стоимость каждой позиции рассчитана на весь срок.</div>
+            <p class="note">Пример сметы. Расчёт не бронирует технику.</p>
           </aside>
         </div>
       </fieldset>
@@ -102,9 +116,9 @@
       <div class="wrap rental-inner">
         <h2 id="rental-title">Что входит в смену</h2>
         <dl>
-          <div><dt>24 часа</dt><dd>Смена считается от выдачи до возврата комплекта.</dd></div>
+          <div><dt>24 часа</dt><dd>Если забрали технику в пятницу в 10:00, за одну смену её нужно вернуть до 10:00 субботы.</dd></div>
           <div><dt>Состав комплекта</dt><dd>Камера и оптика входят в базовый комплект. Свет, радиопетлички и стабилизатор добавляются отдельно.</dd></div>
-          <div><dt>Смета для продюсера</dt><dd>Скопируйте расчёт в переписку или сохраните смету в PDF через меню печати.</dd></div>
+          <div><dt>Смета для продюсера</dt><dd>По ссылке коллега сможет изменить набор и пересчитать бюджет. Чтобы зафиксировать сумму, сохраните PDF через меню печати.</dd></div>
         </dl>
         <figure class="equipment-photo">
           <img src="sony-fx3-soderlund.webp" alt="Камера Sony FX3 с объективом" width="960" height="656" loading="lazy" decoding="async">

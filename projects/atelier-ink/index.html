@@ -12,8 +12,8 @@
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <title>Тихий шум — концепт тату-студии</title>
   <style>
-    @font-face { font-family: Golos; src: url("fonts/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
-    @font-face { font-family: Golos; src: url("fonts/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
+    @font-face { font-family: Golos; src: url("../../assets/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
+    @font-face { font-family: Golos; src: url("../../assets/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
 
     :root {
       color-scheme: dark;
@@ -34,7 +34,8 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font: 16px/1.5 Golos, Arial, sans-serif;
+      font: 1rem/1.5 Golos, Arial, sans-serif;
+      overflow-wrap: anywhere;
     }
 
     [hidden] { display: none !important; }
@@ -339,7 +340,53 @@
     .detail-lens { position: relative; overflow: hidden; min-width: 0; align-self: stretch; padding: 0; border: 0; background: #171412; cursor: zoom-in; }
     .detail-lens img { display: block; transition: transform .32s ease; }
     .detail-lens[data-zoomed] { cursor: zoom-out; }
-    .detail-lens[data-zoomed] img { transform: scale(1.85); }
+    .detail-lens { touch-action: none; user-select: none; -webkit-touch-callout: none; }
+    .detail-lens img { pointer-events: none; }
+    .detail-lens.moving img { transition: none; }
+    .detail-lens.moving[data-zoomed] { cursor: grabbing; }
+    .modal-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); }
+    .expand-photo {
+      display: grid; place-items: center; flex: none; margin-left: auto;
+      width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink);
+    }
+    .dialog-tools .dialog-dismiss { margin-left: 0; }
+    .expand-photo svg { width: 22px; height: 22px; }
+    .expand-photo[aria-pressed=false] .shrink, .expand-photo[aria-pressed=true] .expand { display: none; }
+    dialog[data-full] {
+      position: fixed; inset: 0; margin: 0; width: 100%; max-width: 100%; height: 100vh; height: 100dvh;
+      max-height: none; background: #171412; padding-top: env(safe-area-inset-top); border: none;
+    }
+    dialog[data-full] .modal-copy { display: none; }
+    dialog[data-full] .modal-layout { display: flex; flex: 1; }
+    dialog[data-full] .modal-image { height: 100%; }
+    dialog[data-full] .detail-lens { width: 100%; height: 100%; }
+    dialog[data-full] .detail-lens span { bottom: max(10px, env(safe-area-inset-bottom)); }
+    dialog[data-full] .dialog-tools { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
+    .gallery-save {
+      position: absolute; top: 10px; right: 10px; width: 44px; height: 44px;
+      display: grid; place-items: center; background: #241e19e6; border: 0; border-radius: 50%; color: var(--ink);
+    }
+    .gallery-save[aria-pressed=true] { background: var(--action); color: var(--paper); }
+    .gallery-save svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .gallery-save[aria-pressed=true] svg { fill: currentColor; }
+    .gallery-save:focus-visible { outline-offset: -5px; }
+    .card:only-child .art { max-width: 600px; }
+    .catalogue-bar, .filters, .site-header, .nav, .demo-bar > div { flex-wrap: wrap; }
+    .catalogue-bar { scroll-margin-block: 12px; }
+    .gallery-note { color: var(--muted); margin: 1rem 0 0; }
+    .favorite-option input { width: 20px; height: 20px; margin: 0; accent-color: var(--action); flex: none; }
+    .interactive .favorite-option { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+    .interactive label span { min-width: 0; overflow-wrap: anywhere; }
+    .favorite-option #picked-names { color: var(--ink); }
+    #save-work[aria-pressed=true] { border-color: var(--action); color: var(--action); }
+    @media (max-width: 680px) {
+      .detail-lens { touch-action: pan-y; }
+      .detail-lens[data-zoomed], dialog[data-full] .detail-lens { touch-action: none; }
+    }
+    @media (max-width: 560px) {
+      .dialog-tools { padding-inline: 5px; gap: 4px; }
+      .work-navigation { gap: 6px; }
+    }
     .detail-lens:focus-visible { outline: 3px solid #fff; outline-offset: -4px; z-index: 1; }
     .detail-lens span { position: absolute; bottom: 10px; left: 10px; padding: 5px 10px; color: #fffaf1; background: #28221e; border-radius: 3px; font-size: .79rem; }
     .result { user-select: all; }
@@ -386,6 +433,8 @@
       .filter, .art img, .open > span { transition: none; }
     }
     @media (prefers-reduced-motion: no-preference) {
+      .intro-photo { view-transition-name: project-scene; }
+      ::view-transition-group(project-scene) { animation-duration: .35s; }
       @view-transition { navigation: auto; }
       ::view-transition-group(root) { animation-duration: .24s; }
       dialog[open] { animation: gallery-open .36s cubic-bezier(.2, .65, .3, 1); }
@@ -433,6 +482,23 @@
       .end h2, .card h3 { overflow-wrap: anywhere; }
     }
   @media (max-width: 420px) { .demo-bar > div { flex-wrap: wrap; gap: 2px 10px; } footer > span { min-width: 0; overflow-wrap: anywhere; } }
+    @container tattoo-card (max-width: 15rem) {
+      .open > span { padding: 4px 7px; }
+    }
+    @media (max-width: 520px) {
+      .modal-layout { grid-template-columns: minmax(0,1fr); }
+      .modal-image { height: clamp(124px, 44dvh, 360px); }
+    }
+    @media (max-width: 740px), (max-width: 970px) and (orientation: landscape) {
+      .intro h1 { font-size: min(13.5vw,4rem); }
+    }
+    /* Keep oversized native menu text within the field in WebKit. */
+    .interactive select {
+      appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;
+      background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-size: 6px 6px; background-repeat: no-repeat;
+      background-position: right 19px center, right 13px center;
+    }
   </style>
 </head>
 <body>
@@ -456,18 +522,20 @@
       <div class="intro">
         <div>
           <h1>Тихий шум</h1>
-          <p>Мотылёк на предплечье, ветка на запястье, листья в два цвета. Откройте рисунок, чтобы рассмотреть линии вблизи.</p>
+          <p>Откройте работу и приблизьте рисунок, чтобы рассмотреть штрихи. Понравившиеся примеры можно собрать для мастера.</p>
         </div>
         <img class="intro-photo" src="hero.webp" alt="Мастер наносит рисунок на предплечье" width="1536" height="1024" fetchpriority="high">
       </div>
-      <div class="catalogue-bar">
+      <div class="catalogue-bar" id="gallery">
         <h2 id="gallery-title">Три работы</h2>
         <div class="filters" hidden role="group" aria-label="Фильтр категорий">
           <button type="button" class="filter" data-filter="Все" aria-pressed="true">Все</button>
           <button type="button" class="filter" data-filter="Графика" aria-pressed="false">Графика</button>
           <button type="button" class="filter" data-filter="Минимализм" aria-pressed="false">Минимализм</button>
+          <button type="button" class="filter" data-filter="Избранное" aria-pressed="false">Избранное <span id="saved-count">0</span></button>
         </div>
       </div>
+      <p class="gallery-note" role="status" hidden>Нажмите на сердечко у работы, чтобы сохранить её в этой вкладке.</p>
       <div class="grid">
         <article class="card" data-category="Графика">
           <div class="card-info"><h3>Ботанический блэкворк</h3><small>Графика</small></div>
@@ -526,6 +594,10 @@
         <label class="wide">Что хотите изобразить <span>(необязательно)</span>
           <textarea name="idea" rows="3" maxlength="300" placeholder="Например, ветка полыни в тонких линиях"></textarea>
         </label>
+        <label class="wide favorite-option" hidden>
+          <input type="checkbox" name="references" checked>
+          <span>Упомянуть работы из избранного<br><span id="picked-names"></span></span>
+        </label>
         <button type="submit" class="button wide">Собрать описание</button>
         <p class="wide form-note">Описание появится на этой странице. Его можно скопировать.</p>
         <div class="wide result" id="brief-result" role="status" tabindex="-1" hidden></div>
@@ -546,6 +618,12 @@
         <span id="work-position" aria-live="polite"></span>
         <button type="button" id="work-next" aria-label="Следующая работа">→</button>
       </div>
+      <button class="expand-photo" type="button" aria-label="На весь экран" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path class="expand" d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/>
+          <path class="shrink" d="M3 9h6V3M15 3v6h6M21 15h-6v6M9 21v-6H3"/>
+        </svg>
+      </button>
       <button class="dialog-dismiss" id="close" type="button" aria-label="Закрыть" autofocus>×</button>
     </div>
     <div class="modal-layout">
@@ -559,11 +637,17 @@
 
         <div class="dialog-actions">
           <button class="button" type="button" id="select-work">Выбрать стиль</button>
+          <button class="button secondary" type="button" id="save-work" aria-pressed="false">В избранное</button>
         </div>
       </div>
     </div>
   </dialog>
 
+  <template id="save-template">
+    <button class="gallery-save" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C8 17.5 2 13.5 2 8a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 22 8c0 5.5-6 9.5-10 13Z"/></svg>
+    </button>
+  </template>
   <script>
     const filters = document.querySelectorAll('.filter');
     const cards = document.querySelectorAll('.card');
@@ -575,28 +659,108 @@
     const brief = document.querySelector('#tattoo-brief');
     const output = document.querySelector('#brief-result');
 
-    filters.forEach(button => button.addEventListener('click', () => {
-      filters.forEach(filter => filter.setAttribute('aria-pressed', filter === button));
-      cards.forEach(card => {
-        card.hidden = button.dataset.filter !== 'Все' && card.dataset.category !== button.dataset.filter;
-      });
-    }));
-
     const lens = modal.querySelector('.detail-lens');
     const navigation = modal.querySelector('.work-navigation');
     const position = modal.querySelector('#work-position');
+    const expand = modal.querySelector('.expand-photo');
+    const save = modal.querySelector('#save-work');
+    const favoriteFilter = document.querySelector('[data-filter="Избранное"]');
+    const sessionKey = 'atelier-ink:works';
     let selection = [];
     let current = 0;
+    let activeFilter = filters[0];
+    const saved = new Set();
 
-    function zoom(active) {
-      lens.toggleAttribute('data-zoomed', active);
-      lens.querySelector('span').textContent = active ? 'Весь рисунок −' : 'Крупный план ＋';
+    // Only keep names of public gallery items. The consultation text stays in the form.
+    try {
+      const previous = JSON.parse(sessionStorage.getItem(sessionKey));
+      if (Array.isArray(previous)) {
+        openers.forEach(button => {
+          if (previous.includes(button.dataset.title)) saved.add(button.dataset.title);
+        });
+      }
+    } catch { /* Storage can be blocked in a webview. */ }
+
+    function refreshGallery() {
+      const active = activeFilter.dataset.filter;
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === activeFilter)));
+      cards.forEach(card => {
+        const picked = saved.has(card.querySelector('.open').dataset.title);
+        card.querySelector('.gallery-save').setAttribute('aria-pressed', String(picked));
+        card.hidden = activeFilter === favoriteFilter ? !picked : active !== 'Все' && card.dataset.category !== active;
+      });
+      document.querySelector('#saved-count').textContent = saved.size;
+      document.querySelector('.gallery-note').hidden = activeFilter !== favoriteFilter || saved.size > 0;
+      document.querySelector('.favorite-option').hidden = saved.size === 0;
+      document.querySelector('#picked-names').textContent = savedNames();
     }
+    function savedNames() {
+      return [...saved].map(name => '«' + name + '»').join(', ');
+    }
+    function setSaveLabel() {
+      const liked = saved.has(title.textContent);
+      save.setAttribute('aria-pressed', String(liked));
+      save.textContent = liked ? 'Убрать из избранного' : 'В избранное';
+    }
+    function toggleSaved(name) {
+      if (saved.has(name)) saved.delete(name);
+      else saved.add(name);
+      try { sessionStorage.setItem(sessionKey, JSON.stringify([...saved])); }
+      catch { /* Keep the same interactions in memory. */ }
+      refreshGallery();
+      setSaveLabel();
+      output.hidden = true;
+    }
+    openers.forEach(button => {
+      const heart = document.querySelector('#save-template').content.firstElementChild.cloneNode(true);
+      heart.setAttribute('aria-label', 'Избранное, ' + button.dataset.title);
+      heart.addEventListener('click', () => {
+        toggleSaved(button.dataset.title);
+        if (button.closest('.card').hidden) favoriteFilter.focus();
+      });
+      button.after(heart);
+    });
+    filters.forEach(button => button.addEventListener('click', () => {
+      activeFilter = button;
+      refreshGallery();
+    }));
+    save.addEventListener('click', () => toggleSaved(title.textContent));
+    refreshGallery();
+
+    let zoom = 1, x = 0, y = 0;
+    function setView(scale = 1, dx = 0, dy = 0) {
+      zoom = Math.min(4, Math.max(1, scale));
+      const bound = (value, limit) => Math.min(limit, Math.max(-limit, value));
+      x = bound(dx, (zoom - 1) * enlarged.clientWidth / 2);
+      y = bound(dy, (zoom - 1) * enlarged.clientHeight / 2);
+      enlarged.style.transform = `translate(${x}px,${y}px) scale(${zoom})`;
+      lens.toggleAttribute('data-zoomed', zoom > 1);
+      lens.querySelector('span').textContent = zoom > 1 ? 'Весь рисунок −' : 'Крупный план ＋';
+    }
+    function fullView(full) {
+      modal.toggleAttribute('data-full', full);
+      expand.setAttribute('aria-pressed', String(full));
+      expand.setAttribute('aria-label', full ? 'Свернуть фото' : 'На весь экран');
+      setView();
+    }
+    expand.addEventListener('click', () => fullView(!modal.hasAttribute('data-full')));
+    modal.addEventListener('cancel', event => {
+      if (modal.hasAttribute('data-full')) {
+        event.preventDefault();
+        fullView(false);
+      }
+    });
+    modal.addEventListener('close', () => {
+      fullView(false);
+      if (activeFilter === favoriteFilter && document.activeElement === document.body) favoriteFilter.focus();
+    });
+    window.addEventListener('resize', () => { if (modal.open) setView(zoom, x, y); });
     function showWork(index) {
       current = (index + selection.length) % selection.length;
       const button = selection[current];
-      zoom(false);
+      setView();
       title.textContent = button.dataset.title;
+      setSaveLabel();
       copy.textContent = button.dataset.desc;
       const image = button.closest('.card').querySelector('img');
       enlarged.src = image.src;
@@ -605,16 +769,60 @@
       navigation.hidden = selection.length < 2;
       modal.querySelector('.modal-layout').scrollTop = 0;
     }
-    lens.addEventListener('click', event => {
-      const area = enlarged.getBoundingClientRect();
-      // Keyboard activation enlarges the centre. A tap enlarges the chosen detail.
-      const x = event.detail ? (event.clientX - area.left) / area.width : .5;
-      const y = event.detail ? (event.clientY - area.top) / area.height : .5;
-      if (!lens.hasAttribute('data-zoomed')) {
-        const clamp = value => Math.max(0, Math.min(1, value)) * 100 + '%';
-        enlarged.style.transformOrigin = `${clamp(x)} ${clamp(y)}`;
+    // One finger turns the page, or moves an enlarged view. Two fingers resize it.
+    const pointers = new Map();
+    let drag;
+    let suppressTap = false;
+    function gesture() {
+      const [a, b = a] = pointers.values();
+      const bounds = lens.getBoundingClientRect();
+      return {
+        cx: (a.x + b.x - bounds.left - bounds.right) / 2,
+        cy: (a.y + b.y - bounds.top - bounds.bottom) / 2,
+        distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y))
+      };
+    }
+    lens.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || pointers.size === 2) return;
+      lens.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+      suppressTap = pointers.size === 2;
+      drag = {...gesture(), zoom, x, y};
+    });
+    lens.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+      const {cx, cy, distance} = gesture();
+      if (Math.hypot(cx - drag.cx, cy - drag.cy) > 8) suppressTap = true;
+      if (!suppressTap || (drag.zoom === 1 && pointers.size < 2)) return;
+      const scale = Math.min(4, Math.max(1, drag.zoom * distance / drag.distance));
+      lens.classList.add('moving');
+      setView(scale, cx - (drag.cx - drag.x) * scale / drag.zoom, cy - (drag.cy - drag.y) * scale / drag.zoom);
+    });
+    function finishGesture(event) {
+      if (!pointers.has(event.pointerId)) return;
+      const {cx, cy} = gesture();
+      const dx = cx - drag.cx;
+      const swipe = pointers.size === 1 && !drag.pinched && drag.zoom === 1 &&
+        Math.abs(dx) > 42 && Math.abs(dx) > 1.5 * Math.abs(cy - drag.cy);
+      pointers.delete(event.pointerId);
+      if (pointers.size) {
+        drag = {...gesture(), zoom, x, y, pinched: true};
+      } else {
+        lens.classList.remove('moving');
+        if (event.type === 'pointerup' && swipe && selection.length > 1) showWork(current + (dx > 0 ? -1 : 1));
       }
-      zoom(!lens.hasAttribute('data-zoomed'));
+    }
+    lens.addEventListener('pointerup', finishGesture);
+    lens.addEventListener('pointercancel', finishGesture);
+    lens.addEventListener('lostpointercapture', finishGesture);
+    lens.addEventListener('click', event => {
+      if (event.detail && suppressTap) return;
+      if (zoom > 1) return setView();
+      const area = lens.getBoundingClientRect();
+      const dx = event.detail ? area.left + area.width / 2 - event.clientX : 0;
+      const dy = event.detail ? area.top + area.height / 2 - event.clientY : 0;
+      setView(2, dx, dy);
     });
     modal.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || selection.length < 2) return;
@@ -652,6 +860,7 @@
         'Стиль: ' + style.value,
         'Расположение: ' + placement.value,
       ];
+      if (saved.size && brief.elements.references.checked) lines.push('Примеры из галереи: ' + savedNames());
       if (idea.value.trim()) lines.push('Идея: ' + idea.value.trim());
       output.hidden = false;
       output.textContent = lines.join('\n');

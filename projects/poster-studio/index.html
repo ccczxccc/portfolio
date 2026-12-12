@@ -9,8 +9,8 @@
   <meta name="description" content="Авторский демонстрационный каталог постеров ризографии с фильтрами и деталями печати.">
   <title>РИСО · каталог постеров</title>
   <style>
-    @font-face { font-family: Golos; src: url("fonts/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
-    @font-face { font-family: Golos; src: url("fonts/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
+    @font-face { font-family: Golos; src: url("../../assets/GolosText-cyrillic.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0400-052F,U+2116; }
+    @font-face { font-family: Golos; src: url("../../assets/GolosText-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-03FF,U+2000-206F,U+20AC,U+20BD,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF; }
     :root {
       --paper: #faf4e9;
       --ink: #302521;
@@ -33,13 +33,13 @@
     .skip:focus { top: 10px; }
     .wrap { width: min(1320px, calc(100% - var(--gutter) * 2)); margin-inline: auto; }
     .head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 26px; border-bottom: 1px solid var(--line); padding-block: 10px; }
-    .logo { color: var(--rubric); font-size: clamp(1.65rem, 3vw, 2.4rem); font-weight: 850; line-height: 1; letter-spacing: -.075em; text-decoration: none; }
+    .logo { color: var(--rubric); font-size: clamp(1.65rem, 3vw, 2.4rem); font-weight: 850; line-height: 1; letter-spacing: -.04em; text-decoration: none; }
     .head nav { display: flex; flex-wrap: wrap; column-gap: 22px; }
     .head nav a, .demo-return { display: inline-flex; min-height: 44px; align-items: center; font-size: .88rem; font-weight: 650; }
     .demo-return { color: var(--muted); }
     .catalog { display: grid; grid-template-columns: minmax(15rem, .95fr) minmax(0, 3fr); gap: clamp(22px, 4vw, 64px); padding-block: clamp(26px, 5vw, 84px); }
     .catalog-rail { align-self: start; border-top: 3px solid var(--rubric); padding-top: clamp(16px, 2.6vw, 36px); }
-    .catalog h1 { overflow-wrap: anywhere; font-size: clamp(1.95rem, 3.28vw, 3.2rem); line-height: 1.06; letter-spacing: -.052em; }
+    .catalog-rail h2 { overflow-wrap: anywhere; font-size: clamp(1.95rem, 3.28vw, 3.2rem); line-height: 1.06; letter-spacing: -.052em; }
     .catalog-rail > p { margin-top: 15px; color: var(--muted); }
     .catalog-rail .gallery-count { margin-top: 12px; font-size: .79rem; }
     .filters { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 19px; }
@@ -69,41 +69,66 @@
     .poster-preview:enabled:hover { border-color: var(--rubric); }
     .poster-preview:disabled { cursor: default; opacity: 1; }
     .poster-info { border-bottom: 1px solid var(--line); padding-block: 13px 10px; }
-    .poster-info h2 { font-size: clamp(1rem, 1.65vw, 1.5rem); line-height: 1.18; letter-spacing: -.022em; }
+    .poster-info h3 { font-size: clamp(1rem, 1.65vw, 1.5rem); line-height: 1.18; letter-spacing: -.022em; }
     .poster-info p { margin-top: 6px; color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
     .method { border-top: 1px solid var(--line); padding-block: clamp(30px, 6vw, 84px); }
     .method h2 { font-size: clamp(2rem, 4vw, 4rem); line-height: 1; letter-spacing: -.035em; }
-    .ink-lab { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); gap: clamp(14px, 4vw, 56px); align-items: center; padding: clamp(14px, 3vw, 38px); margin-block: 26px 34px; background: #f0e2cf; border: 1px solid var(--line); }
-    .ink-controls { min-width: 0; padding: 0; border: 0; margin: 0; }
-    .ink-controls legend { padding: 0; font-weight: 750; font-size: clamp(1.1rem, 2.2vw, 1.55rem); }
-    .ink-controls p { max-width: 33ch; margin: 7px 0 12px; color: var(--muted); }
-    .ink-controls label { display: flex; align-items: center; gap: 10px; min-height: 44px; width: fit-content; cursor: pointer; }
-    .ink-controls input { width: 19px; height: 19px; margin: 0; accent-color: var(--rubric); }
-    .ink-sheet { position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; min-height: clamp(142px, 23vw, 250px); background: linear-gradient(145deg, #fff8e4, #f3e5c9); border: 1px solid #d6c1a8; box-shadow: 0 5px 13px #65452414; }
-    .ink-layer { grid-area: 1 / 1; width: clamp(69px, 15vw, 155px); aspect-ratio: 1; mix-blend-mode: multiply; transition: translate .36s ease, opacity .28s ease; }
-    .ink-blue { border: clamp(12px, 2.2vw, 23px) solid #3c65a2; border-radius: 50% 50% 10% 10%; translate: -21% -4%; }
-    .ink-red { background-color: #db715e; border-radius: 50%; translate: 25% 7%; }
-    .ink-lab:has(#ink-blue:not(:checked)) .ink-blue { opacity: 0; translate: -40% -4%; }
-    .ink-lab:has(#ink-red:not(:checked)) .ink-red { opacity: 0; translate: 44% 7%; }
-    .register-control { margin-top: 13px; padding-top: 10px; border-top: 1px solid var(--line); max-width: 20rem; }
-    .register-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .register-control label { min-height: 26px; font-size: .89rem; font-weight: 650; }
-    .register-control output { white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .register-control input { width: 100%; height: 42px; cursor: ew-resize; }
-    .register-control:has(:disabled) { color: var(--muted); }
-    .ink-red { transform: translateX(var(--offset, 0px)); }
-    .ink-sheet { background-image: url("grain.svg"), linear-gradient(145deg, #fff8e4, #f3e5c9); }
-    .ink-sheet::before, .ink-sheet::after {
-      content: ""; position: absolute; top: 14px; left: 32px;
-      width: 20px; height: 20px; border: 1px solid; border-radius: 50%;
-      background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-        linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-      mix-blend-mode: multiply;
+    .ink-lab {
+      display: grid;
+      gap: 20px clamp(36px, 5vw, 82px);
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      grid-template-areas: "title print" "controls print";
+      grid-template-rows: 1fr auto;
+      padding-block: clamp(24px, 4.8vw, 68px);
+      border-bottom: 1px solid var(--line);
     }
-    .ink-sheet::before { color: #3c65a2; }
-    .ink-sheet::after { color: #db715e; transform: translateX(var(--offset, 0px)); }
-    .ink-lab:has(#ink-red:not(:checked)) .ink-sheet::after,
-    .ink-lab:has(#ink-blue:not(:checked)) .ink-sheet::before { opacity: 0; }
+    .ink-intro { grid-area: title; align-self: center; }
+    .ink-intro h1 {
+      font-size: min(5.45vw, 4.86rem); line-height: .99; letter-spacing: -.041em;
+      font-weight: 765; text-wrap: balance;
+    }
+    .ink-intro p { margin-top: 15px; max-width: 39ch; color: var(--muted); text-wrap: pretty; }
+    .ink-controls { grid-area: controls; min-width: 0; padding: 0; border: 0; margin: 0; }
+    .ink-switches { display: flex; flex-wrap: wrap; gap: 6px clamp(12px, 2.4vw, 38px); }
+    .ink-controls label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 650; font-size: .92rem; }
+    .ink-switches input { margin: 0; width: 21px; height: 21px; accent-color: #244e96; flex: none; }
+    .ink-switches #ink-red { accent-color: #b12f22; }
+    .register-control { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .register-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .register-control label { min-height: 26px; }
+    .register-control output { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--rubric); font-weight: 650; }
+    .register-control input { margin: 0; width: 100%; height: 44px; cursor: ew-resize; accent-color: var(--rubric); }
+    .register-control:has(:disabled) { color: var(--muted); }
+    .register-control input:disabled { cursor: default; }
+    .ink-board {
+      display: grid; place-items: center; grid-area: print; padding: clamp(15px, 3.2vw, 48px);
+      background: #e8d8bc url("grain.svg"); overflow: hidden;
+    }
+    .ink-sheet {
+      position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 620 / 442;
+      transform: rotate(-2.2deg); background: #fff3d8;
+      box-shadow: 0 2px 3px #553c2533, 0 8px 18px -5px #5b44285c;
+    }
+    .ink-sheet.draggable { touch-action: pan-y pinch-zoom; cursor: ew-resize; }
+    .ink-layer { position: absolute; inset: 0; width: 100%; mix-blend-mode: multiply; transition: opacity .25s ease; }
+    .ink-red { transform: translateX(var(--offset, 0%)); }
+    .ink-lab:has(#ink-blue:not(:checked)) .ink-blue,
+    .ink-lab:has(#ink-red:not(:checked)) .ink-red { opacity: 0; }
+    .ink-sheet::after { content: ""; position: absolute; inset: 0; background: url("grain.svg"); mix-blend-mode: hard-light; }
+    @container posters (max-width: 50rem) {
+      .ink-lab { grid-template-columns: minmax(0,1fr); grid-template-areas: "title" "print" "controls"; row-gap: 14px; }
+      .ink-intro h1 { font-size: min(13.3vw, 4.3rem); }
+      .ink-board { padding: clamp(16px,5vw,42px); }
+      .ink-sheet { max-width: 480px; }
+      .ink-intro p { margin-top: 10px; }
+      .ink-switches { justify-content: space-between; }
+    }
+    @container posters (max-width: 24rem) {
+      .ink-switches label { font-size: .84rem; }
+    }
+    @container posters (max-width: 21rem) {
+      .ink-switches label { font-size: .79rem; }
+    }
     .method-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: clamp(16px, 3vw, 42px); }
     .method-grid article { border-top: 2px solid var(--rubric); padding-top: 12px; }
     .method-grid p { margin-top: 7px; color: var(--muted); }
@@ -139,6 +164,21 @@
     .dialog-copy h2 { font-size: clamp(1.85rem, 4.5vw, 3rem); line-height: 1; text-wrap: balance; }
     .dialog-copy p { color: var(--muted); }
     .dialog-spec { border-top: 1px solid var(--line); padding-top: 12px; font-weight: 700; }
+    .room-toggle {
+      color: var(--paper); background: var(--rubric); border: 1px solid var(--rubric);
+      min-height: 46px; padding: 8px 12px; font-size: .94rem; font-weight: 650;
+    }
+    .room-toggle[aria-pressed="true"] { color: var(--rubric); background: transparent; }
+    .dialog-art.on-wall { overflow: hidden; grid-template-columns: minmax(0, 1fr); padding: 0; background: #2f2418; }
+    .dialog-art.on-wall .mat {
+      position: relative; min-width: 0; max-width: 100%; width: 100%; max-height: 62vh; aspect-ratio: 4 / 5;
+      background: var(--wall) left center / auto 100% no-repeat;
+    }
+    .dialog-art.on-wall :is(img, svg) {
+      position: absolute; top: 20%; left: 29%; width: 33%; max-height: none;
+      padding: 2%; background: #e7d9bf; border: 3px solid #2e231b; box-shadow: 3px 4px 8px #2c1e19a8;
+      filter: brightness(.87) sepia(.12);
+    }
     .dialog-close, .dialog-pagination button { border: 1px solid var(--line); background: transparent; color: var(--rubric); min-width: 44px; min-height: 44px; }
     .dialog-close { align-self: flex-end; font-size: 1.6rem; line-height: 1; }
     .dialog-pagination { display: flex; align-items: center; gap: 8px; margin-top: auto; }
@@ -146,11 +186,11 @@
     @media (max-width: 900px) {
       .catalog { grid-template-columns: 1fr; }
       .catalog-rail { border-bottom: 1px solid var(--line); padding: 12px 0 17px; }
-      .catalog h1 { font-size: min(15vw, clamp(2.4rem, 7vw, 3.8rem)); }
+      .catalog-rail h2 { font-size: min(15vw, clamp(2.4rem, 7vw, 3.8rem)); }
     }
     @media (max-width: 550px) {
       .poster-grid, .method-grid, .dialog-body { grid-template-columns: 1fr; }
-      .ink-lab { grid-template-columns: 1fr; }
+      .dialog-art.on-wall .mat { width: min(100%, 37.6vh); }
       .poster-grid { row-gap: 26px; }
       .poster-preview { max-width: 420px; }
       .head nav { column-gap: 15px; }
@@ -165,6 +205,8 @@
       dialog[open] { animation: none; }
     }
     @media (prefers-reduced-motion: no-preference) {
+      .ink-board { view-transition-name: project-scene; }
+      ::view-transition-group(project-scene) { animation-duration: .35s; }
       @view-transition { navigation: auto; }
       ::view-transition-group(root) { animation-duration: .24s; }
     }
@@ -185,52 +227,95 @@
     .filters button { min-width: 44px; }
     @media (max-width: 900px) { .catalog { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 550px) {
-      .ink-lab, .method-grid, .dialog-body { grid-template-columns: minmax(0, 1fr); }
-      .catalog h1, .method h2 { overflow-wrap: anywhere; }
+      .method-grid, .dialog-body { grid-template-columns: minmax(0, 1fr); }
+      .catalog-rail h2, .method h2 { overflow-wrap: anywhere; }
     }
   @media (max-width: 420px) { footer > p { min-width: 0; overflow-wrap: anywhere; } }
   @media (pointer: coarse) { .logo { display: inline-flex; align-items: center; min-height: 44px; } }
+    body { overflow-wrap: anywhere; }
+    .poster-grid { align-items: start; }
+    @container posters (max-width: 39rem) {
+      .poster-grid { grid-template-columns: minmax(0,1fr); }
+      .poster-preview { max-width: 430px; margin-inline: auto; }
+    }
+    @media (min-width: 551px) {
+      .dialog-art.on-wall .mat { max-width: 49.6vh; }
+    }
   </style>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
   <header class="head wrap">
     <a href="#top" class="logo" aria-label="РИСО, наверх">РИСО</a>
-    <nav aria-label="Основная навигация"><a href="#works">Каталог</a><a href="#method">Как печатают</a></nav>
+    <nav aria-label="Основная навигация"><a href="#works">Каталог</a><a href="#process">Как печатают</a></nav>
     <a class="demo-return" href="../../"><span aria-hidden="true">←</span>&nbsp; В портфолио</a>
   </header>
   <main id="main" tabindex="-1">
+    <section class="ink-lab wrap" id="method" aria-labelledby="method-title">
+      <div class="ink-intro">
+        <h1 id="method-title">Постеры с ризографа</h1>
+        <p>Сдвиньте красный слой. Там, где краски пересекутся, получится тёмный фиолетовый.</p>
+      </div>
+      <div class="ink-board" role="img" aria-label="Пробный оттиск с красным солнцем над синими волнами">
+        <div class="ink-sheet" aria-hidden="true">
+          <svg class="ink-layer ink-blue" viewBox="0 0 620 442" fill="#2256bf">
+            <defs>
+              <path id="wave" d="M34 271 C115 300 158 130 271 194 S387 260 454 212 S556 193 598 237" fill="none" stroke="#2256bf" stroke-width="21"/>
+              <g id="mark" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle r="8"/><path d="M0 -14V14M-14 0H14"/>
+              </g>
+              <clipPath id="frame"><path d="M56 46H564V373H56Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#frame)">
+              <use href="#wave"/>
+              <use href="#wave" y="34"/>
+              <use href="#wave" y="68"/>
+              <use href="#wave" y="102"/>
+              <use href="#wave" y="136"/>
+              <use href="#wave" y="170"/>
+              <use href="#wave" y="204"/>
+              <g fill="none" stroke="#2256bf" stroke-width="5">
+                <path d="M77 91q23 -16 42 3q18 -25 44 -12M159 130q16 -12 30 1q14 -21 36 -11"/>
+              </g>
+            </g>
+            <use href="#mark" x="85" y="34" color="#2256bf"/>
+            <use href="#mark" x="535" y="408" color="#2256bf"/>
+            <text x="54" y="412" font-family="Golos, sans-serif" font-size="24" font-weight="830" letter-spacing="-1">ПРИЛИВ</text>
+          </svg>
+          <svg class="ink-layer ink-red" viewBox="0 0 620 442" fill="#ff503c">
+            <circle cx="380" cy="168" r="118"/>
+            <use href="#mark" x="85" y="34" color="#ff503c"/>
+            <use href="#mark" x="535" y="408" color="#ff503c"/>
+            <text x="54" y="412" font-family="Golos, sans-serif" font-size="24" font-weight="830" letter-spacing="-1">ПРИЛИВ</text>
+          </svg>
+        </div>
+      </div>
+      <fieldset class="ink-controls" aria-label="Проба печати">
+        <div class="ink-switches">
+          <label><input id="ink-blue" type="checkbox" checked> Синяя краска</label>
+          <label><input id="ink-red" type="checkbox" checked> Красная краска</label>
+        </div>
+        <div class="register-control" hidden>
+          <div class="register-label"><label for="register-offset">Сдвиг красного слоя</label><output for="register-offset" aria-hidden="true">0 мм</output></div>
+          <input id="register-offset" type="range" min="-4" max="4" value="0" step="1">
+        </div>
+      </fieldset>
+    </section>
     <section class="catalog wrap" id="works" aria-labelledby="works-title">
       <div class="catalog-rail">
-        <h1 id="works-title">Постеры с ризографа</h1>
-        <p>Три рисунка, по две краски на каждом листе. Внизу можно попробовать печать самому.</p>
+        <h2 id="works-title">Три постера</h2>
+        <p>Откройте любой оттиск, чтобы рассмотреть его вблизи или примерить на стену.</p>
         <div class="filters" hidden role="group" aria-label="Фильтр постеров"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="shape" aria-pressed="false">Форма</button><button type="button" data-filter="type" aria-pressed="false">Типографика</button></div>
         <p class="gallery-count" id="gallery-count" aria-live="polite">Показаны все 3 постера</p>
       </div>
       <div class="poster-grid">
-        <article class="poster-card" data-category="shape" data-tone="blue" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Красный диск уходит за арку. Белые полосы внизу — отражение на воде."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h2>После дождя</h2><p>A3 · два цвета · 1 400 ₽</p></div></article>
-        <article class="poster-card" data-category="type" data-tone="red" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Красные буквы сдвинуты относительно синих. Там, где краски совпали, получилась тёмная полоса."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h2>Здесь и сейчас</h2><p>A3 · два цвета · 1 600 ₽</p></div></article>
-        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два листа напечатаны разными красками. Тёмная зелень в середине — место, где они наложились."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="44" y="507" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h2>Сад внутри</h2><p>A3 · два цвета · 1 800 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="blue" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Красный диск уходит за арку. Белые полосы внизу — отражение на воде."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h3>После дождя</h3><p>A3 · два цвета · 1 400 ₽</p></div></article>
+        <article class="poster-card" data-category="type" data-tone="red" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Красные буквы сдвинуты относительно синих. Там, где краски совпали, получилась тёмная полоса."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h3>Здесь и сейчас</h3><p>A3 · два цвета · 1 600 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два листа напечатаны разными красками. Тёмная зелень в середине — место, где они наложились."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="44" y="507" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h3>Сад внутри</h3><p>A3 · два цвета · 1 800 ₽</p></div></article>
       </div>
     </section>
-    <section class="method wrap" id="method" aria-labelledby="method-title">
-      <h2 id="method-title">Как печатают в два цвета</h2>
-      <div class="ink-lab">
-        <fieldset class="ink-controls">
-          <legend>Два слоя на одном листе</legend>
-          <p>Уберите одну краску или сдвиньте красный слой. Метки в углу покажут, насколько точно легла печать.</p>
-          <label><input id="ink-blue" type="checkbox" checked> Синяя краска</label>
-          <label><input id="ink-red" type="checkbox" checked> Красная краска</label>
-          <div class="register-control" hidden>
-            <div class="register-label"><label for="register-offset">Сдвиг красного слоя</label><output for="register-offset" aria-hidden="true">0 мм</output></div>
-            <input id="register-offset" type="range" min="-4" max="4" value="0" step="1">
-          </div>
-        </fieldset>
-        <div class="ink-sheet" aria-hidden="true">
-          <span class="ink-layer ink-blue"></span>
-          <span class="ink-layer ink-red"></span>
-        </div>
-      </div>
+    <section class="method wrap" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">Как печатают в два цвета</h2>
       <div class="method-grid">
         <article><h3>Разделяют рисунок</h3><p>Для каждой краски готовят отдельный слой.</p></article>
         <article><h3>Печатают слоями</h3><p>Лист проходит через машину дважды. На пересечении красок получается третий оттенок.</p></article>
@@ -258,6 +343,7 @@
         <h2 id="dialog-title">Постер</h2>
         <p id="dialog-description"></p>
         <p class="dialog-spec" id="dialog-spec"></p>
+        <button type="button" class="room-toggle" aria-pressed="false" aria-controls="dialog-art">Примерить на стену</button>
       </div>
     </div>
   </dialog>
@@ -266,18 +352,41 @@
       const register = document.querySelector('.register-control');
       const offset = document.querySelector('#register-offset');
       const red = document.querySelector('#ink-red');
+      const board = document.querySelector('.ink-board');
+      const sheet = board.querySelector('.ink-sheet');
+      const blue = document.querySelector('#ink-blue');
       function alignInk() {
         const amount = offset.valueAsNumber;
-        document.querySelector('.ink-sheet').style.setProperty('--offset', amount * 5 + 'px');
+        sheet.style.setProperty('--offset', amount * 1.9 + '%');
         const label = (amount > 0 ? '+' : '') + amount + ' мм';
         register.querySelector('output').value = label;
         offset.setAttribute('aria-valuetext', label);
         offset.disabled = !red.checked;
+        sheet.classList.toggle('draggable', red.checked);
+        const layers = [blue.checked && 'синие волны', red.checked && 'красное солнце'].filter(Boolean);
+        board.setAttribute('aria-label', layers.length ? 'Пробный оттиск, ' + layers.join(' и ') : 'Чистая бумага');
       }
       offset.addEventListener('input', alignInk);
       red.addEventListener('change', alignInk);
+      blue.addEventListener('change', alignInk);
       alignInk();
       register.hidden = false;
+
+      // Dragging the print and using the range input share the same registration scale.
+      let start = null;
+      sheet.addEventListener('pointerdown', event => {
+        if (offset.disabled || event.button !== 0 || !event.isPrimary) return;
+        sheet.setPointerCapture(event.pointerId);
+        start = {id: event.pointerId, x: event.clientX, mm: offset.valueAsNumber};
+      });
+      sheet.addEventListener('pointermove', event => {
+        if (start?.id !== event.pointerId) return;
+        offset.valueAsNumber = Math.round(start.mm + (event.clientX - start.x) / (.019 * sheet.clientWidth));
+        alignInk();
+      });
+      sheet.addEventListener('lostpointercapture', event => {
+        if (start?.id === event.pointerId) start = null;
+      });
 
       const filters = [...document.querySelectorAll('[data-filter]')];
       const cards = [...document.querySelectorAll('.poster-card')];
@@ -288,6 +397,29 @@
       const description = document.getElementById('dialog-description');
       const spec = document.getElementById('dialog-spec');
       const position = document.getElementById('dialog-position');
+      const wallButton = dialog.querySelector('.room-toggle');
+      const roomFolder = location.pathname.split('/').includes('riso-print') ? 'luch-light' : 'studio-light';
+      function showArt(card) {
+        const image = card.querySelector('.poster-preview').firstElementChild.cloneNode(true);
+        const wall = wallButton.getAttribute('aria-pressed') === 'true';
+        art.classList.toggle('on-wall', wall);
+        if (wall) {
+          const wallScene = document.createElement('div');
+          wallScene.className = 'mat';
+          wallScene.style.setProperty('--wall', 'url("../' + roomFolder + '/room.webp")');
+          wallScene.append(image);
+          art.replaceChildren(wallScene);
+        } else {
+          art.replaceChildren(image);
+        }
+      }
+      wallButton.addEventListener('click', () => {
+        const wall = wallButton.getAttribute('aria-pressed') !== 'true';
+        wallButton.setAttribute('aria-pressed', String(wall));
+        wallButton.textContent = wall ? 'Вернуть крупный план' : 'Примерить на стену';
+        showArt(visibleCards()[active]);
+        dialog.querySelector('.dialog-body').scrollTop = 0;
+      });
       const navigation = dialog.querySelector('.dialog-pagination');
       const close = dialog.querySelector('.dialog-close');
       let active = 0;
@@ -298,7 +430,7 @@
         active = (index + visible.length) % visible.length;
         const card = visible[active];
         art.dataset.tone = card.dataset.tone;
-        art.replaceChildren(card.querySelector('.poster-preview').firstElementChild.cloneNode(true));
+        showArt(card);
         title.textContent = card.dataset.title;
         description.textContent = card.dataset.description;
         spec.textContent = card.dataset.spec;
