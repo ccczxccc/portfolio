@@ -300,13 +300,13 @@ h1 {font-size:clamp(2rem,5.65vw,5.45rem);margin-block:clamp(24px,2.4vw,40px) 20p
 @supports (mask-image:linear-gradient(black,transparent)) {
   .new {clip-path:none;--fade:min(14px,var(--divide),100% - var(--divide));mask-image:linear-gradient(90deg,transparent calc(var(--divide) - var(--fade)),black calc(var(--divide) + var(--fade)))}
 }
-.divider {left:clamp(22px,var(--divide),100% - 22px);width:0;pointer-events:none}
-.divider:before {content:"";position:absolute;inset:0 auto;width:1px;background:linear-gradient(transparent,#fffc 20% 80%,transparent);box-shadow:0 0 9px #fff9}
+.divider {pointer-events:none}
+.divider:before {content:"";position:absolute;inset:0 auto 0 var(--divide);width:1px;background:linear-gradient(transparent,#fffc 20% 80%,transparent);box-shadow:0 0 9px #fff9}
 .split[data-edge] .divider:before {opacity:0}
 .split input {appearance:none;-webkit-appearance:none;padding:0}
 .split input::-webkit-slider-thumb {-webkit-appearance:none;width:1px;height:100%}
 .split input::-moz-range-thumb {width:1px;height:100%;border:0}
-.divider:after {content:"← →";white-space:nowrap;position:absolute;left:0;transform:translateX(-50%);font-size:16px;border-radius:50%;box-shadow:0 6px 20px #0003;background:white;color:#402537;display:grid;place-items:center;width:42px;height:42px}
+.divider svg {position:absolute;top:50%;left:clamp(22px,var(--divide),100% - 22px);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 6px 20px #0003;background:white;color:#402537;width:44px;height:44px;padding:11px}
 /* Each comparison shows the same job with its new layout. */
 .mock>div {width:83%;height:80%;padding:4cqw;font-size:3.3cqw;gap:2.1cqw}
 .new>div {position:relative;isolation:isolate;text-align:right}

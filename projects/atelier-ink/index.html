@@ -365,7 +365,9 @@
     .detail-lens[data-zoomed] { cursor: zoom-out; }
     .detail-lens { touch-action: none; user-select: none; -webkit-touch-callout: none; }
     .detail-lens img { pointer-events: none; }
-    .detail-lens.moving img { transition: none; }
+    .detail-lens[data-loading] { background: #171412 var(--preview) center / contain no-repeat; }
+    .detail-lens[data-loading] img { visibility: hidden; }
+    .detail-lens.moving img, .detail-lens[data-loading] img { transition: none; }
     .detail-lens.moving[data-zoomed] { cursor: grabbing; }
     .modal-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); }
     .expand-photo {
@@ -608,7 +610,7 @@
       .sheet-legend { font-size:.75rem; }
     }
   </style>
-  <script defer src="../../return.js?v=261212h"></script>
+  <script defer src="../../return.js?v=261213a"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
@@ -1015,6 +1017,7 @@
     filters.forEach(button => button.addEventListener('click', () => {
       activeFilter = button;
       refreshGallery();
+      document.querySelectorAll('.card:not([hidden]) .art').forEach((art, i) => develop(art, i * 45));
     }));
     save.addEventListener('click', () => toggleSaved(title.textContent));
     refreshGallery();
@@ -1055,7 +1058,11 @@
       enlarged.style.maxHeight = (enlarged.naturalHeight || 1448) + 'px';
       setView(zoom, x, y);
     }
-    enlarged.addEventListener('load', fitNative);
+    enlarged.addEventListener('load', () => {
+      lens.removeAttribute('data-loading');
+      lens.style.removeProperty('--preview');
+      fitNative();
+    });
     enlarged.addEventListener('error', () => {
       if (enlarged.src.endsWith('-hd.webp')) enlarged.src = enlarged.src.replace('-hd.webp', '.webp');
     });
@@ -1088,8 +1095,14 @@
       setSaveLabel();
       copy.textContent = button.dataset.desc;
       const image = button.closest('.card').querySelector('img');
-      enlarged.src = image.src.replace('.webp', '-hd.webp');
-      enlarged.loading = 'eager';
+      const high = image.src.replace('.webp', '-hd.webp');
+      if (enlarged.src !== high || (enlarged.complete && !enlarged.naturalWidth)) {
+        // While HD loads show the current card, never the previous tattoo.
+        lens.style.setProperty('--preview', 'url("' + image.src + '")');
+        lens.setAttribute('data-loading', '');
+        enlarged.loading = 'eager';
+        enlarged.src = high;
+      }
       enlarged.alt = image.alt;
       position.textContent = `${current + 1} / ${selection.length}`;
       navigation.hidden = selection.length < 2;
@@ -1113,7 +1126,7 @@
       lens.setPointerCapture(event.pointerId);
       pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
       suppressTap = pointers.size === 2;
-      drag = {...gesture(), zoom, x, y};
+      drag = {...gesture(), zoom, x, y, label: event.target.id === 'lens-action'};
     });
     lens.addEventListener('pointermove', event => {
       if (!pointers.has(event.pointerId)) return;
@@ -1136,21 +1149,30 @@
         drag = {...gesture(), zoom, x, y, pinched: true};
       } else {
         lens.classList.remove('moving');
-        if (event.type === 'pointerup' && swipe && selection.length > 1) showWork(current + (dx > 0 ? -1 : 1));
+        if (event.type !== 'pointerup') return;
+        if (swipe && selection.length > 1) showWork(current + (dx > 0 ? -1 : 1));
+        // A tap immediately after a pinch may have no synthesized click.
+        // Handle it here and consume the optional click only for this gesture.
+        if (event.pointerType === 'touch' && !suppressTap && !drag.pinched) {
+          suppressTap = true;
+          toggleView(event, !drag.label);
+        }
       }
     }
     lens.addEventListener('pointerup', finishGesture);
     lens.addEventListener('pointercancel', finishGesture);
     lens.addEventListener('lostpointercapture', finishGesture);
-    lens.addEventListener('click', event => {
-      if (event.detail && suppressTap) return;
+    function toggleView(event, anchored) {
       if (zoom > 1) return setView();
       const area = lens.getBoundingClientRect();
-      const dx = event.detail ? area.left + area.width / 2 - event.clientX : 0;
-      const dy = event.detail ? area.top + area.height / 2 - event.clientY : 0;
+      const dx = anchored ? area.left + area.width / 2 - event.clientX : 0;
+      const dy = anchored ? area.top + area.height / 2 - event.clientY : 0;
       const scale = Math.min(2, photoMetrics().max);
-      const anchored = event.target.id !== 'lens-action';
-      setView(scale, anchored ? dx * (scale - 1) : 0, anchored ? dy * (scale - 1) : 0);
+      setView(scale, dx * (scale - 1), dy * (scale - 1));
+    }
+    lens.addEventListener('click', event => {
+      if (event.detail && suppressTap) return;
+      toggleView(event, event.detail && event.target.id !== 'lens-action');
     });
     modal.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || selection.length < 2) return;
@@ -1223,10 +1245,11 @@
       height.setAttribute('aria-valuetext', size);
       flash.querySelector('#sketch-cm').value = size;
     }
-    function develop(element) {
+    function develop(element, delay = 0) {
       if (quiet.matches || !element.animate) return;
+      element.getAnimations?.().filter(a => a.id === 'ink-in').forEach(a => a.cancel());
       element.animate([{opacity:.55, transform:'translateY(7px)'},{opacity:1,transform:'none'}],
-        {duration:420, easing:'ease-out'});
+        {id:'ink-in', duration:420, delay, easing:'ease-out', fill:'backwards'});
     }
     motifs.forEach((button, index) => {
       button.disabled = false;
@@ -1275,7 +1298,7 @@
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(items => {
         for (const entry of items) {
-          if (entry.isIntersecting) develop(entry.target);
+          if (entry.isIntersecting && !entry.target.getAnimations?.().some(a => a.id === 'ink-in')) develop(entry.target);
         }
       }, {threshold:.2});
       [...document.querySelectorAll('.art, .study, .brief-aside')].forEach(el => observer.observe(el));

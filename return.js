@@ -9,7 +9,15 @@
     const url=new URL(entry.href);
     const home=new URL('../../',location.href);
     if (url.origin!==home.origin || new URL('.',url).pathname!==home.pathname) return;
-    history.replaceState({...history.state,portfolio:entry},'');
+    // A native fragment link creates a fresh history entry. Keep the return
+    // target there too, so refreshing a deep section does not lose it.
+    function remember() {
+      if (history.state?.portfolio?.time===entry.time) return;
+      try { history.replaceState({...history.state,portfolio:entry},''); } catch {}
+    }
+    remember();
+    window.addEventListener('hashchange',remember);
+    window.addEventListener('popstate',remember);
     for (const link of document.querySelectorAll('a[href="../../"]')) {
       link.href=url.href;
       link.addEventListener('click',e=>{

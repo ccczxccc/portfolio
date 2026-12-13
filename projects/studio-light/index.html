@@ -237,9 +237,11 @@
     .compare-room[data-reference="reading"] .reading-light,
     .compare-room[data-reference="evening"] :is(.evening-shadow, .evening-light) { opacity: var(--reference-level, 1); }
     .reference-label { position: absolute; top: 12px; left: 12px; background: #30261f; color: white; border-radius: 4px; padding: 5px 9px; font-size: .75rem; }
-    .split-line { position: absolute; z-index: 5; top: 0; bottom: 0; left: var(--split, 50%); border-left: 2px solid #fff9ee; pointer-events: none; }
-    .split-line span { position: absolute; top: 50%; left: -1px; transform: translate(-50%, -50%); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff9ee; color: #38281d; }
-    #scene-split { z-index: 6; margin: 0; opacity: 0; cursor: ew-resize; }
+    .split-line { position:absolute; inset:0; z-index:5; pointer-events:none; }
+    .split-line svg { position:absolute; top:50%; left:clamp(22px,var(--split,50%),100% - 22px); transform:translate(-50%,-50%); width:44px; height:44px; padding:11px; border-radius:50%; background:#fff9ee; color:#38281d; box-shadow:0 5px 16px #2c160c44; }
+    #scene-split { z-index:6; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; appearance:none; -webkit-appearance:none; padding:0; }
+    #scene-split::-webkit-slider-thumb { -webkit-appearance:none; width:1px; height:100%; }
+    #scene-split::-moz-range-thumb { width:1px; height:100%; border:0; }
     .scene-visual:has(#scene-split:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
     .lighting-desk {
       display: grid;
@@ -473,9 +475,9 @@
         mask-image:linear-gradient(90deg,black calc(var(--split,50%) - var(--fade)),transparent calc(var(--split,50%) + var(--fade)));
       }
     }
-    .split-line { left:clamp(19px,var(--split,50%),100% - 19px); border:none; width:1px; background:linear-gradient(transparent,#fff9eeaa 18% 82%,transparent); box-shadow:0 0 10px #ffedcba3; }
+    .split-line::before { content:""; position:absolute; inset:0 auto 0 var(--split,50%); width:1px; background:linear-gradient(transparent,#fff9eeaa 18% 82%,transparent); box-shadow:0 0 10px #ffedcba3; }
   </style>
-  <script defer src="../../return.js?v=261212h"></script>
+  <script defer src="../../return.js?v=261213a"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -527,7 +529,7 @@
           </div>
           <span class="reference-label"></span>
         </div>
-        <div class="split-line" aria-hidden="true" hidden><span>↔︎</span></div>
+        <div class="split-line" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6"/></svg></div>
         <input id="scene-split" type="range" min="0" max="100" value="50" aria-label="Граница сравнения сцен" hidden>
         <div class="scene-caption" aria-hidden="true"><span class="scene-label" id="scene-label">Чтение</span></div>
       </div>
@@ -702,6 +704,19 @@
         return from.map((v, i) => Math.round(v + (to[i] - v) * mix)).join(' ');
       }
 
+      split.step = '0.1';
+      split.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        if (event.key === 'ArrowRight' || event.key === 'ArrowUp') split.stepUp(10);
+        else split.stepDown(10);
+        split.dispatchEvent(new Event('input', {bubbles:true}));
+      });
+      const leftLabel = reference.querySelector('.reference-label');
+      function moveDivider() {
+        visual.style.setProperty('--split', split.value + '%');
+        split.setAttribute('aria-valuetext', `Слева ${leftLabel.textContent}, ${Math.round(split.valueAsNumber)}% кадра. Справа ${label.textContent}.`);
+      }
       function updateComparison() {
         const compareMode = comparison.value === 'mode';
         const mode = compareMode ? (visual.dataset.mode === 'reading' ? 'evening' : 'reading') : visual.dataset.mode;
@@ -714,12 +729,11 @@
         other.dataset.extra = compareMode ? '' : scene.dataset.extra || '';
         other.style.setProperty('--lamp', lampColor(k));
         other.style.setProperty('--reference-level', compareMode ? 1 : range.valueAsNumber / 100);
-        reference.querySelector('.reference-label').textContent = left[comparison.value];
+        leftLabel.textContent = left[comparison.value];
         label.textContent = right[comparison.value];
-        split.setAttribute('aria-valuetext', `Слева ${left[comparison.value]}, ${split.value}% кадра. Справа ${label.textContent}.`);
-        visual.style.setProperty('--split', split.value + '%');
+        moveDivider();
       }
-      split.addEventListener('input', updateComparison);
+      split.addEventListener('input', moveDivider);
       compare.addEventListener('click', () => {
         const enable = split.hidden;
         compare.setAttribute('aria-pressed', String(enable));

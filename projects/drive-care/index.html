@@ -762,7 +762,7 @@
     }
     .edge { width:1px; background:linear-gradient(transparent,#efffffaa 20% 80%,transparent); box-shadow:0 0 10px #ddffffa3; }
   </style>
-  <script defer src="../../return.js?v=261212h"></script>
+  <script defer src="../../return.js?v=261213a"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -1029,7 +1029,17 @@
     filters.forEach(button => button.addEventListener('click', () => {
       const category = button.dataset.filter;
       filters.forEach(filter => filter.setAttribute('aria-pressed', filter === button));
-      cards.forEach(card => { card.hidden = category !== 'Все' && card.dataset.category !== category; });
+      const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let order = 0;
+      cards.forEach(card => {
+        card.hidden = category !== 'Все' && card.dataset.category !== category;
+        if (!card.animate || !card.getAnimations) return;
+        card.getAnimations().filter(a => a.id === 'service-in').forEach(a => a.cancel());
+        if (!quiet && !card.hidden) {
+          card.animate([{opacity:.55, transform:'translateY(8px)'}, {opacity:1, transform:'none'}],
+            {id:'service-in', duration:340, delay:order++ * 45, easing:'ease-out', fill:'backwards'});
+        }
+      });
     }));
 
     detailButtons.forEach(button => button.addEventListener('click', () => {
@@ -1293,9 +1303,18 @@
         ctx.stroke();
       }
     }
+    split.step = '0.1';
+    split.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'ArrowRight' || event.key === 'ArrowUp') split.stepUp(10);
+      else split.stepDown(10);
+      split.dispatchEvent(new Event('input', {bubbles:true}));
+    });
     function divide() {
       compare.style.setProperty('--divide', split.value + '%');
-      split.setAttribute('aria-valuetext', 'До полировки ' + split.value + '%, после ' + (100 - split.value) + '%');
+      const before = Math.round(split.valueAsNumber);
+      split.setAttribute('aria-valuetext', 'До полировки ' + before + '%, после ' + (100 - before) + '%');
     }
     split.addEventListener('input', divide);
     lampSwitches.forEach(button => button.addEventListener('click', () => {

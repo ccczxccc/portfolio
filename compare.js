@@ -25,9 +25,18 @@
   const range = block.querySelector('input');
   const split = block.querySelector('.split');
   const choices = block.querySelectorAll('.modes button');
+  range.step = '0.1';
+  range.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') range.stepUp(10);
+    else range.stepDown(10);
+    range.dispatchEvent(new Event('input', {bubbles:true}));
+  });
   function slide(value) {
     range.value = value;
-    range.setAttribute('aria-valuetext','До '+value+'%, после '+(100-value)+'%');
+    const before = Math.round(range.valueAsNumber);
+    range.setAttribute('aria-valuetext','До '+before+'%, после '+(100-before)+'%');
     split.style.setProperty('--divide',value+'%');
     if (+value===0 || +value===100) split.dataset.edge=+value ? 'before' : 'after';
     else delete split.dataset.edge;

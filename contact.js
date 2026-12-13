@@ -113,9 +113,11 @@
   }
   handle.addEventListener('pointerup',drop);
   handle.addEventListener('pointercancel',drop);
+  handle.addEventListener('lostpointercapture',drop);
   dialog.onclose=()=>{
     drag=undefined;
     dialog.style.removeProperty('translate');
+    if (dialog.open) return;
     document.getElementById('form-place').append(form);
     document.documentElement.classList.remove('writing');
     viewportChanged();

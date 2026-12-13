@@ -325,7 +325,7 @@
       .logo:hover:before { box-shadow:.38em 0 var(--b); }
     }
   </style>
-  <script defer src="../../return.js?v=261212h"></script>
+  <script defer src="../../return.js?v=261213a"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -620,6 +620,8 @@
         const layers = [blue.checked && waves, red.checked && sun].filter(Boolean);
         board.setAttribute('aria-label', layers.length ? 'Пробный оттиск, ' + layers.join(' и ') : 'Чистая бумага');
       }
+      const initialOffset = new URLSearchParams(location.search).get('offset');
+      if (/^-?[0-4]$/.test(initialOffset)) offset.value = initialOffset;
       offset.addEventListener('input', alignInk);
       red.addEventListener('change', alignInk);
       blue.addEventListener('change', alignInk);
