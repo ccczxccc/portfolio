@@ -9,10 +9,11 @@
   <meta name="site-kind" content="tech">
   <meta name="robots" content="noindex">
   <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
-  <link rel="stylesheet" href="styles.css?v=20261212d">
-  <script src="kit.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=261227b">
+  <script src="kit.js?v=9" defer></script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <title>КАДР 24 — прокат кинотехники</title>
-  <script defer src="../../return.js?v=261213a"></script>
+  <script defer src="../../return.js?v=261227b"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
@@ -49,8 +50,8 @@
         <h2 id="kit-title">Соберите комплект</h2>
         <p>Выберите срок в смете. Смена длится 24 часа с момента выдачи.</p>
       </header>
-      <a class="quote-jump" href="#quote" hidden>К расчёту <strong id="jump-total">4 200 ₽</strong><span aria-hidden="true">↓</span></a>
-      <p class="noscript-note" id="kit-static-note">Ниже пример расчёта за одну смену. Для пересчёта включите JavaScript.</p>
+      <a class="quote-jump" href="#quote" hidden>К расчёту <strong id="jump-total"></strong><span aria-hidden="true">↓</span></a>
+      <noscript><p class="noscript-note" id="kit-static-note">Пример для комплекта «Компакт» на одну смену. Для пересчёта включите JavaScript.</p></noscript>
       <fieldset id="kit-form" disabled>
         <legend class="visually-hidden">Калькулятор аренды</legend>
         <div class="builder-layout">
@@ -101,8 +102,8 @@
             </label>
             <p class="print-shifts"></p>
             <p class="quote-head"><span>Техника</span><span>Тариф × число смен</span><span>Стоимость</span></p>
-            <ul class="quote-lines" id="quote-lines"><li><span>Компакт</span><span>4 200 ₽</span></li></ul>
-            <div class="total"><span>Итого</span><output id="total" for="shifts" aria-live="polite">4 200 ₽</output></div>
+            <ul class="quote-lines" id="quote-lines"></ul>
+            <div class="total"><span>Итого</span><output id="total" for="shifts" aria-live="polite"></output><noscript><output>4 200 ₽</output></noscript></div>
             <button class="button primary" type="button" id="copy-kit">Скопировать смету <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></svg></button>
             <div class="share-tools">
               <button type="button" class="print-kit" id="share-kit" hidden>Ссылка на комплект</button>

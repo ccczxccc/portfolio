@@ -2,6 +2,7 @@
 <html lang="ru" data-type="place">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#211d1b">
   <meta name="description" content="Демонстрационный сайт тату-студии. Галерея работ и форма для подготовки описания.">
@@ -40,7 +41,7 @@
 
     [hidden] { display: none !important; }
     a { color: inherit; text-underline-offset: .22em; }
-    button, select, textarea { font: inherit; }
+    button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
 
     :focus-visible {
@@ -280,7 +281,7 @@
     .interactive label { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 5px; font-size: .91rem; }
     .interactive label span, .end .form-note { color: var(--muted); font-size: .85rem; }
 
-    .interactive select, .interactive textarea {
+    .interactive select, .interactive textarea, .interactive input[type=text] {
       min-width: 0;
       width: 100%;
       min-height: 44px;
@@ -398,6 +399,7 @@
     .card:only-child .art { max-width: 600px; }
     .catalogue-bar, .filters, .site-header, .nav { flex-wrap: wrap; }
     .catalogue-bar { scroll-margin-block: 12px; }
+    #show-all { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: var(--action); text-decoration: underline; text-underline-offset: 4px; }
     .gallery-note { color: var(--muted); margin: 1rem 0 0; }
     .favorite-option input { width: 20px; height: 20px; margin: 0; accent-color: var(--action); flex: none; }
     .interactive .favorite-option { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
@@ -458,7 +460,7 @@
       dialog[open] { animation: gallery-open .36s cubic-bezier(.2, .65, .3, 1); }
       @keyframes gallery-open { from { opacity: 0; transform: translateY(10px) scale(.99); } }
     }
-    .interactive :is(select, textarea) { font-size: 1rem; }
+    .interactive :is(select, textarea, input[type=text]) { font-size: 1rem; }
 
     @container tattoo-card (max-width: 15rem) {
       .card-info { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
@@ -610,7 +612,7 @@
       .sheet-legend { font-size:.75rem; }
     }
   </style>
-  <script defer src="../../return.js?v=261213a"></script>
+  <script defer src="../../return.js?v=261227b"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
@@ -642,7 +644,7 @@
           <button type="button" class="filter" data-filter="Избранное" aria-pressed="false">Избранное <span id="saved-count">0</span></button>
         </div>
       </div>
-      <p class="gallery-note" role="status" hidden>Нажмите на сердечко у работы, чтобы сохранить её в этой вкладке.</p>
+      <p class="gallery-note" role="status" hidden>Здесь пока пусто. Чтобы сохранить работу, нажмите на сердечко у фото. <button type="button" id="show-all">Показать все работы</button></p>
       <div class="grid">
         <article class="card" data-category="Графика">
           <div class="card-info"><h3>Ботанический блэкворк</h3><small>Графика</small></div>
@@ -874,6 +876,9 @@
             <option>Другое место</option>
           </select>
         </label>
+        <label class="wide" hidden>Где будет татуировка?
+          <input type="text" name="otherPlacement" disabled required maxlength="60" pattern=".*\S.*" placeholder="Например, на правой лопатке">
+        </label>
         <label class="wide">Что хотите изобразить <span>(необязательно)</span>
           <textarea name="idea" rows="3" maxlength="300" placeholder="Например, ветка полыни в тонких линиях"></textarea>
         </label>
@@ -886,7 +891,7 @@
           <span>Упомянуть работы из избранного<br><span id="picked-names"></span></span>
         </label>
         <button type="submit" class="button wide">Собрать описание</button>
-        <p class="wide form-note">Текст останется на этой странице. Мастеру он не отправится.</p>
+        <p class="wide form-note">Описание останется у вас. Мастеру оно не отправится.</p>
       </form>
         <div class="wide result-tools-wrap" id="brief-result" tabindex="-1" hidden>
           <div class="result" id="brief-text" role="status"></div>
@@ -938,7 +943,7 @@
   </dialog>
 
   <template id="save-template">
-    <button class="gallery-save" type="button" aria-pressed="false">
+    <button class="gallery-save" type="button" aria-pressed="false" aria-label="Сохранить работу">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C8 17.5 2 13.5 2 8a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 22 8c0 5.5-6 9.5-10 13Z"/></svg>
     </button>
   </template>
@@ -1017,9 +1022,23 @@
     filters.forEach(button => button.addEventListener('click', () => {
       activeFilter = button;
       refreshGallery();
-      document.querySelectorAll('.card:not([hidden]) .art').forEach((art, i) => develop(art, i * 45));
+      document.querySelectorAll('.card:not([hidden]) .art').forEach((art, i) => develop(art, i * 28));
     }));
-    save.addEventListener('click', () => toggleSaved(title.textContent));
+    document.querySelector('#show-all').addEventListener('click', () => {
+      filters[0].click();
+      filters[0].focus();
+    });
+    save.addEventListener('click', () => {
+      toggleSaved(title.textContent);
+      if (activeFilter !== favoriteFilter) return;
+      selection = selection.filter(item => saved.has(item.dataset.title));
+      if (selection.length) {
+        showWork(Math.min(current, selection.length - 1));
+      } else {
+        modal.close();
+        favoriteFilter.focus();
+      }
+    });
     refreshGallery();
 
     let zoom = 1, x = 0, y = 0;
@@ -1084,7 +1103,8 @@
     });
     modal.addEventListener('close', () => {
       fullView(false);
-      if (activeFilter === favoriteFilter && document.activeElement === document.body) favoriteFilter.focus();
+      if (activeFilter === favoriteFilter && (document.activeElement === document.body ||
+          document.activeElement.closest('.card[hidden]'))) favoriteFilter.focus();
     });
     window.addEventListener('resize', () => { if (modal.open) fitNative(); });
     function showWork(index) {
@@ -1194,7 +1214,10 @@
     document.querySelector('#close').addEventListener('click', () => modal.close());
     modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
 
+    let suggestedStyle = '';
+    brief.elements.style.addEventListener('change', () => { suggestedStyle = ''; });
     document.querySelector('#select-work').addEventListener('click', () => {
+      suggestedStyle = '';
       const style = brief.elements.style;
       style.value = title.textContent;
       output.hidden = true;
@@ -1249,7 +1272,7 @@
       if (quiet.matches || !element.animate) return;
       element.getAnimations?.().filter(a => a.id === 'ink-in').forEach(a => a.cancel());
       element.animate([{opacity:.55, transform:'translateY(7px)'},{opacity:1,transform:'none'}],
-        {id:'ink-in', duration:420, delay, easing:'ease-out', fill:'backwards'});
+        {id:'ink-in', duration:330, delay, easing:'ease-out', fill:'backwards'});
     }
     motifs.forEach((button, index) => {
       button.disabled = false;
@@ -1279,15 +1302,27 @@
     for (const action of ['change', 'blur', 'pointercancel']) {
       height.addEventListener(action, () => sample.classList.remove('adjusting'));
     }
+    function updatePlacement() {
+      const field = brief.elements.otherPlacement;
+      field.disabled = field.closest('label').hidden = brief.elements.placement.value !== 'Другое место';
+    }
+    brief.elements.placement.addEventListener('change', updatePlacement);
+
+    function setSketch(line) {
+      brief.elements.sketch.value = line;
+      brief.querySelector('.sketch-option').hidden = !line;
+      brief.querySelector('#sketch-label').textContent = line;
+    }
     flash.querySelector('#use-sketch').addEventListener('click', () => {
       const sketch = sketches[motif.dataset.id];
       const line = '«' + sketch.name + '», ' + height.value + ' см' + (pressed(mirror) ? ', зеркально' : '');
-      brief.elements.style.value = sketch.style;
-      brief.elements.placement.value = 'Предплечье';
+      if (!brief.elements.style.value || brief.elements.style.value === suggestedStyle) {
+        brief.elements.style.value = suggestedStyle = sketch.style;
+      }
+      if (!brief.elements.placement.value) brief.elements.placement.value = 'Предплечье';
+      updatePlacement();
       brief.elements.sketch.checked = true;
-      brief.elements.sketch.value = line;
-      brief.querySelector('.sketch-option').hidden = false;
-      brief.querySelector('#sketch-label').textContent = line;
+      setSketch(line);
       output.hidden = true;
       brief.elements.style.focus({preventScroll:true});
       brief.scrollIntoView({block:'center'});
@@ -1298,7 +1333,9 @@
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(items => {
         for (const entry of items) {
-          if (entry.isIntersecting && !entry.target.getAnimations?.().some(a => a.id === 'ink-in')) develop(entry.target);
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          if (!entry.target.getAnimations?.().some(a => a.id === 'ink-in')) develop(entry.target);
         }
       }, {threshold:.2});
       [...document.querySelectorAll('.art, .study, .brief-aside')].forEach(el => observer.observe(el));
@@ -1321,13 +1358,12 @@
       }
     });
 
-    brief.addEventListener('submit', event => {
-      event.preventDefault();
-      const { style, placement, idea } = brief.elements;
+    function renderBrief() {
+      const { style, placement, otherPlacement, idea } = brief.elements;
       const lines = [
         'Описание для консультации',
         'Стиль: ' + style.value,
-        'Расположение: ' + placement.value,
+        'Расположение: ' + (otherPlacement.disabled ? placement.value : otherPlacement.value.trim()),
       ];
       if (brief.elements.sketch.checked) lines.push('Эскиз из альбома — ' + brief.elements.sketch.value);
       if (saved.size && brief.elements.references.checked) lines.push('Примеры из галереи: ' + savedNames());
@@ -1335,11 +1371,64 @@
       output.hidden = false;
       draft.textContent = lines.join('\n');
       copied.textContent = '';
+    }
+    brief.addEventListener('submit', event => {
+      event.preventDefault();
+      renderBrief();
       output.focus({ preventScroll: true });
       output.scrollIntoView({ block: 'center' });
     });
 
     brief.addEventListener('input', () => { output.hidden = true; });
+
+    // Keep free text out of URLs and history. A fresh visit gets a fresh key,
+    // while reload and Back can recover the brief for this tab and entry.
+    const briefKey = history.state?.briefKey || 'atelier-ink:brief:' + Date.now();
+    function bindBrief() {
+      try { history.replaceState({...history.state, briefKey}, ''); } catch {}
+    }
+    bindBrief();
+    window.addEventListener('hashchange', bindBrief);
+    function rememberBrief() {
+      const {style, placement, otherPlacement, idea, references, sketch} = brief.elements;
+      const record = {
+        style:style.value, suggestedStyle, placement:placement.value, otherPlacement:otherPlacement.value,
+        idea:idea.value, references:references.checked, sketch:sketch.value, include:sketch.checked,
+        ready:!output.hidden, filter:activeFilter.dataset.filter, motif:motif.dataset.id,
+        cm:height.value, arm:pressed(trial), mirrored:pressed(mirror)
+      };
+      try { sessionStorage.setItem(briefKey, JSON.stringify(record)); } catch {}
+    }
+    function restoreBrief() {
+      let record;
+      try { record = JSON.parse(sessionStorage.getItem(briefKey)); } catch {}
+      if (record) {
+        activeFilter = [...filters].find(button => button.dataset.filter === record.filter) || filters[0];
+        refreshGallery();
+        const {style, placement, otherPlacement, idea, references, sketch} = brief.elements;
+        style.value = record.style;
+        suggestedStyle = record.suggestedStyle || '';
+        placement.value = record.placement;
+        otherPlacement.value = record.otherPlacement;
+        idea.value = record.idea;
+        references.checked = record.references;
+        setSketch(record.sketch);
+        sketch.checked = record.include;
+        height.value = record.cm;
+        mirror.setAttribute('aria-pressed', String(record.mirrored));
+        const selected = motifs.find(button => button.dataset.id === record.motif);
+        if (selected && selected !== motif) selected.click();
+      }
+      preview(record?.arm ?? pressed(trial));
+      updatePlacement();
+      if (record?.ready && brief.checkValidity()) renderBrief();
+    }
+    restoreBrief();
+    window.addEventListener('pagehide', rememberBrief);
+    window.addEventListener('pageshow', () => setTimeout(restoreBrief, 0));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) rememberBrief();
+    });
 
     document.querySelector('.filters').hidden = false;
     openers.forEach(button => { button.hidden = false; });

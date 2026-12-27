@@ -5,54 +5,115 @@
   const projectNote=document.getElementById('contact-project');
   const serviceNote=document.getElementById('contact-service');
   const clear=document.getElementById('clear-context');
+  const attach=document.getElementById('attach-budget');
+  const count=document.getElementById('message-count');
+  count.hidden=false;
   const draft=document.getElementById('draft-text');
   const panel=document.querySelector('.quick');
   const params=new URLSearchParams(location.search);
   const projects=[...document.querySelectorAll('.project')];
-  let service='';
-  let project='';
-  function choose(slug) {
-    project=projects.find(item=>item.id==='work-'+slug)?.querySelector('h3').textContent || '';
-  }
+  const pricing=portfolioPricing;
+  const key='levvxff:message';
+  const resumeKey='lv:privacy-return';
+  let context={};
+  let service='',project='';
   function message() {
     const greeting=project?'Здравствуйте, Лев! Хочу обсудить сайт по примеру «'+project+'».':'Здравствуйте, Лев! Хочу обсудить проект.';
     return [greeting,service,text.value.trim()].filter(Boolean).join('\n\n');
   }
   function refresh() {
+    project=projects.find(item=>item.id==='work-'+context.project)?.querySelector('h3').textContent || '';
+    service=context.quote ? pricing.calculate() : pricing.updateTariff(context.tariff);
     projectNote.textContent=project?'Вы выбрали пример «'+project+'»':'';
     projectNote.hidden=!project;
     serviceNote.textContent=service;
     serviceNote.hidden=!service;
     clear.hidden=!service && !project;
+    attach.hidden=!project || !pricing.snapshot().dirty;
+    attach.textContent=context.quote?'Убрать расчёт':'Приложить мой расчёт';
+    clear.textContent=project && service?'Убрать пример':'Убрать выбранное';
+    count.textContent=text.value.length+' / '+text.maxLength;
     draft.textContent=message();
   }
-  // The text stays in this tab, including on a refresh. Never put it in a portfolio URL.
-  const key='levvxff:message';
-  try {
-    text.value=(sessionStorage.getItem(key)||'').slice(0,400);
-  } catch {}
-  choose(params.get('work')||params.get('show')||document.body.dataset.show);
-  form.querySelector('details').hidden=false;
-  clear.onclick=()=>{
-    service=project='';
+  function snapshot() {
+    return {budget:pricing.snapshot(),context:{...context}};
+  }
+  function remember() {
+    try {history.replaceState({...history.state,inquiry:snapshot()},'');} catch {}
+  }
+  function restore(state) {
+    pricing.restore(state?.budget);
+    context={...state?.context};
     refresh();
-    text.focus();
+    remember();
+  }
+  // Only an explicit request to discuss a work sets it as the subject. The
+  // carousel's initial cover (data-show) describes the link, not the visitor.
+  function initialState() {
+    if(history.state?.inquiry)return history.state.inquiry;
+    if(params.has('resume')) {
+      try {
+        const saved=JSON.parse(sessionStorage.getItem(resumeKey));
+        sessionStorage.removeItem(resumeKey);
+        if(saved && Date.now()-saved.time<3600000)return saved;
+      } catch {}
+    }
+    const job=params.get('quote');
+    if(pricing.hasQuote(job))return {budget:{job,options:params.getAll('plus'),dirty:true},context:{quote:true}};
+    return {context:{project:params.get('work')}};
+  }
+  try { text.value=(sessionStorage.getItem(key)||'').slice(0,text.maxLength); } catch {}
+  form.querySelector('details').hidden=false;
+  restore(initialState());
+  // Some browsers fill controls after pageshow without firing change. Repeat
+  // the restoration after that step, using the latest entry rather than defaults.
+  window.addEventListener('pageshow',()=>{
+    setTimeout(()=>{
+      if(history.state?.inquiry)restore(history.state.inquiry);
+      else refresh();
+    },0);
+  });
+  window.addEventListener('hashchange',remember);
+  document.querySelector('.pricing').addEventListener('change',e=>{
+    if(e.target.closest('#estimate') && context.quote)delete context.quote;
+    if(e.target.closest('.price-extra') && context.tariff)delete context.tariff;
+    refresh();
+    remember();
+  });
+  document.querySelectorAll('a[href="privacy.html"]').forEach(link=>link.addEventListener('click',()=>{
+    remember();
+    try {sessionStorage.setItem(resumeKey,JSON.stringify({...snapshot(),time:Date.now()}));} catch {}
+  }));
+  clear.onclick=()=>{
+    if(project && service)delete context.project;
+    else context={};
+    refresh();remember();text.focus();
+  };
+  attach.onclick=()=>{
+    context.quote=!context.quote;
+    refresh();remember();
   };
   text.oninput=()=>{
     try {
-      if(text.value) sessionStorage.setItem(key,text.value);
+      if(text.value)sessionStorage.setItem(key,text.value);
       else sessionStorage.removeItem(key);
     } catch {}
-    refresh();
+    count.textContent=text.value.length+' / '+text.maxLength;
+    draft.textContent=message();
   };
-  form.addEventListener('formdata',e=>e.formData.set('text',message()));
-  refresh();
+  form.addEventListener('formdata',e=>{
+    refresh();
+    e.formData.set('text',message());
+  });
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href="#contact"],a[data-example],a[data-service]');
-    if (!a || e.defaultPrevented || e.button!==0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (a.dataset.example) choose(a.dataset.example);
-    if (a.dataset.service) service=a.dataset.service;
+    if(!a || e.defaultPrevented || e.button!==0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return;
+    if(a.dataset.example)context={project:a.dataset.example};
+    else if(a.id==='estimate-talk')context={quote:true};
+    else if(a.classList.contains('button-price'))context={tariff:a.closest('.price-item').id};
+    else context={};
     refresh();
+    remember();
     if (typeof dialog.showModal!=='function') {
       e.preventDefault();
       location.hash='contact';

@@ -285,6 +285,7 @@
     }
     @container posters (max-width:24rem) {
       .palettes { gap:2px; }
+      .palettes [data-pair] { min-width:46px; padding-inline:1px; }
       .palettes .reprint { font-size:.8rem; }
     }
     @media (prefers-reduced-motion:no-preference) {
@@ -325,7 +326,7 @@
       .logo:hover:before { box-shadow:.38em 0 var(--b); }
     }
   </style>
-  <script defer src="../../return.js?v=261213a"></script>
+  <script defer src="../../return.js?v=261227b"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -375,11 +376,12 @@
         </div>
       </div>
       <fieldset class="ink-controls" aria-label="Проба печати">
+        <legend hidden>Проба печати</legend>
         <div class="palettes" role="group" aria-label="Пары красок" hidden>
           <button type="button" data-pair="0" aria-label="Синяя и красная" aria-pressed="true" style="--a:#2256bf;--b:#ff503c"></button>
           <button type="button" data-pair="1" aria-label="Зелёная и жёлтая" aria-pressed="false" style="--a:#078776;--b:#ffb600"></button>
           <button type="button" data-pair="2" aria-label="Лиловая и розовая" aria-pressed="false" style="--a:#7748bd;--b:#ff5587"></button>
-          <button type="button" class="reprint">↻ Ещё оттиск</button>
+          <button type="button" class="reprint">↻ Повторить печать</button>
         </div>
         <div class="ink-switches">
           <label><input id="ink-blue" type="checkbox" checked><span>Синяя краска</span></label>
@@ -399,11 +401,11 @@
         <p class="gallery-count" id="gallery-count" aria-live="polite">В каталоге 6 постеров</p>
       </div>
       <div class="poster-grid">
-        <article class="poster-card" data-category="shape" data-tone="blue" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Красный диск уходит за арку. Белые полосы внизу — отражение на воде."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h3>После дождя</h3><p>A3 · два цвета · 1 400 ₽</p></div></article>
-        <article class="poster-card" data-category="type" data-tone="red" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Красные буквы сдвинуты относительно синих. Там, где краски совпали, получилась тёмная полоса."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h3>Здесь и сейчас</h3><p>A3 · два цвета · 1 600 ₽</p></div></article>
-        <article class="poster-card" data-category="shape" data-tone="green" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два листа напечатаны разными красками. Тёмная зелень в середине — место, где они наложились."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="135" y="504" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h3>Сад внутри</h3><p>A3 · два цвета · 1 800 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="blue" data-poster="after-rain" data-title="После дождя" data-spec="A3 · два цвета · 1 400 ₽" data-description="Красный диск уходит за арку. Белые полосы внизу — отражение на воде."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «После дождя»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с синими арками и красным кругом"><rect width="420" height="550" fill="#eee9d9"/><rect x="42" y="45" width="335" height="462" fill="#28509c"/><circle cx="253" cy="232" r="124" fill="#e85840" style="mix-blend-mode:multiply"/><path d="M79 355V208a127 127 0 0 1 254 0v147" fill="none" stroke="#eee9d9" stroke-width="28"/><path d="M89 395c65-36 110-36 163 0s73 39 120 0M69 441c65-36 110-36 163 0s73 39 120 0" fill="none" stroke="#eee9d9" stroke-width="13"/><text x="54" y="492" fill="#eee9d9" font-family="Arial" font-size="28" font-weight="900">ПОСЛЕ ДОЖДЯ</text></svg></button><div class="poster-info"><h3>После дождя</h3><p>A3 · два цвета · 1 400 ₽</p></div></article>
+        <article class="poster-card" data-category="type" data-tone="red" data-poster="here-now" data-title="Здесь и сейчас" data-spec="A3 · два цвета · 1 600 ₽" data-description="Красные буквы сдвинуты относительно синих. Там, где краски совпали, получилась тёмная полоса."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Здесь и сейчас»"><img src="poster-type.svg" alt="" width="420" height="550" loading="lazy" decoding="async"></button><div class="poster-info"><h3>Здесь и сейчас</h3><p>A3 · два цвета · 1 600 ₽</p></div></article>
+        <article class="poster-card" data-category="shape" data-tone="green" data-poster="garden" data-title="Сад внутри" data-spec="A3 · два цвета · 1 800 ₽" data-description="Два листа напечатаны разными красками. Тёмная зелень в середине — место, где они наложились."><button class="poster-preview" type="button" disabled aria-label="Открыть постер «Сад внутри»"><svg viewBox="0 0 420 550" role="img" aria-label="Абстрактный постер с зелёными и синими листьями"><rect width="420" height="550" fill="#e8e8d8"/><path d="M81 515C49 347 90 148 299 66c51 176-51 351-218 449Z" fill="#306991"/><path d="M115 480C93 299 173 109 380 52c16 212-77 347-265 428Z" fill="#789981" style="mix-blend-mode:multiply"/><path d="M38 469c69-138 152-229 302-326" stroke="#e8e8d8" stroke-width="11" fill="none"/><path d="M97 414 50 273m91 72 4-169m45 130 108-145m-85 127 136-10" stroke="#e8e8d8" stroke-width="7" fill="none"/><rect x="24" y="21" width="372" height="508" fill="none" stroke="#2a4489" stroke-width="3"/><text x="135" y="504" font-family="Arial" font-size="37" font-weight="900" letter-spacing="-2" fill="#28458f">САД ВНУТРИ</text></svg></button><div class="poster-info"><h3>Сад внутри</h3><p>A3 · два цвета · 1 800 ₽</p></div></article>
 
-        <article class="poster-card" data-category="route" data-tone="red" data-title="Снег в июле" data-spec="A3 · два цвета · 1 700 ₽" data-description="Чем ближе к вершине, тем больше видно самой бумаги. Снег здесь не закрашен.">
+        <article class="poster-card" data-category="route" data-tone="red" data-poster="july-snow" data-title="Снег в июле" data-spec="A3 · два цвета · 1 700 ₽" data-description="Чем ближе к вершине, тем больше видно самой бумаги. Снег здесь не закрашен.">
           <button class="poster-preview" type="button" disabled aria-label="Открыть постер «Снег в июле»">
             <svg viewBox="0 0 420 550" role="img" aria-label="Оранжевое небо над снежным пиком и тёмные ели у подножия" font-family="Golos, sans-serif">
               <rect width="420" height="550" fill="#ffefc9"/>
@@ -427,7 +429,7 @@
           </button>
           <div class="poster-info"><h3>Снег в июле</h3><p>A3 · два цвета · 1 700 ₽</p></div>
         </article>
-        <article class="poster-card" data-category="route" data-tone="blue" data-title="До конечной" data-spec="A3 · два цвета · 1 500 ₽" data-description="Трамвай уже скрылся за углом. Провода гудят, а кот всё смотрит на птицу.">
+        <article class="poster-card" data-category="route" data-tone="blue" data-poster="last-stop" data-title="До конечной" data-spec="A3 · два цвета · 1 500 ₽" data-description="Трамвай уже скрылся за углом. Провода гудят, а кот всё смотрит на птицу.">
           <button class="poster-preview" type="button" disabled aria-label="Открыть постер «До конечной»">
             <svg viewBox="0 0 420 550" role="img" aria-label="Чёрный кот на фоне городских крыш, проводов и розовой луны" font-family="Golos, sans-serif">
               <rect width="420" height="550" fill="#ffe4cf"/>
@@ -452,7 +454,7 @@
           </button>
           <div class="poster-info"><h3>До конечной</h3><p>A3 · два цвета · 1 500 ₽</p></div>
         </article>
-        <article class="poster-card" data-category="route" data-tone="green" data-title="Девятый причал" data-spec="A3 · два цвета · 1 900 ₽" data-description="Два треугольника, мачта и полоска борта. Если смотреть издалека, лодка идёт прямо на нас.">
+        <article class="poster-card" data-category="route" data-tone="green" data-poster="pier-nine" data-title="Девятый причал" data-spec="A3 · два цвета · 1 900 ₽" data-description="Два треугольника, мачта и полоска борта. Если смотреть издалека, лодка идёт прямо на нас.">
           <button class="poster-preview" type="button" disabled aria-label="Открыть постер «Девятый причал»">
             <svg viewBox="0 0 420 550" role="img" aria-label="Морская афиша с белой яхтой под парусами и жёлтым солнцем" font-family="Golos, sans-serif">
               <rect width="420" height="550" fill="#fff5db"/>
@@ -488,10 +490,10 @@
           <select id="subject"></select>
           <label for="format">Бумага</label>
           <select id="format">
-            <option value="38">А3, 160 г/м²</option>
-            <option value="53">А3, 220 г/м²</option>
-            <option value="20">А4, 160 г/м²</option>
-            <option value="28">А4, 220 г/м²</option>
+            <option value="38" data-paper="a3-160">А3, 160 г/м²</option>
+            <option value="53" data-paper="a3-220">А3, 220 г/м²</option>
+            <option value="20" data-paper="a4-160">А4, 160 г/м²</option>
+            <option value="28" data-paper="a4-220">А4, 220 г/м²</option>
           </select>
           <div class="quantity">
             <label for="copies">Тираж</label>
@@ -592,8 +594,16 @@
             { id: 'roll', duration: 550, delay: i && blue.checked ? 340 : 0, easing: 'ease-out', fill: 'backwards' });
         });
       }
+      function updateMotion() {
+        reprint.hidden = quiet.matches || !sheet.animate;
+        if (quiet.matches && sheet.getAnimations) {
+          for (const effect of sheet.getAnimations({subtree:true})) if (effect.id === 'roll') effect.cancel();
+        }
+      }
+      quiet.addEventListener('change', updateMotion);
+      updateMotion();
       reprint.addEventListener('click', roll);
-      palettes.forEach(item => item.addEventListener('click', () => {
+      function setPalette(item) {
         palettes.forEach(el => el.setAttribute('aria-pressed', String(el === item)));
         const [waves, sun, table] = pairs[item.dataset.pair];
         for (const key of ['--a', '--b']) document.body.style.setProperty(key, item.style.getPropertyValue(key));
@@ -601,8 +611,12 @@
         document.body.dataset.ink = item.dataset.pair;
         blue.nextElementSibling.textContent = waves + ' краска';
         red.nextElementSibling.textContent = sun + ' краска';
+      }
+      palettes.forEach(item => item.addEventListener('click', () => {
+        setPalette(item);
         if (!blue.checked && !red.checked) red.checked = blue.checked = true;
         alignInk();
+        rememberPrint();
         roll();
       }));
       lab.querySelector('.palettes').hidden = false;
@@ -620,12 +634,10 @@
         const layers = [blue.checked && waves, red.checked && sun].filter(Boolean);
         board.setAttribute('aria-label', layers.length ? 'Пробный оттиск, ' + layers.join(' и ') : 'Чистая бумага');
       }
-      const initialOffset = new URLSearchParams(location.search).get('offset');
-      if (/^-?[0-4]$/.test(initialOffset)) offset.value = initialOffset;
       offset.addEventListener('input', alignInk);
       red.addEventListener('change', alignInk);
       blue.addEventListener('change', alignInk);
-      alignInk();
+      lab.addEventListener('change', () => rememberPrint());
       register.hidden = false;
 
       // Dragging the print and using the range input share the same registration scale.
@@ -641,7 +653,9 @@
         alignInk();
       });
       sheet.addEventListener('lostpointercapture', event => {
-        if (start?.id === event.pointerId) start = null;
+        if (start?.id !== event.pointerId) return;
+        start = null;
+        rememberPrint();
       });
 
       const filters = [...document.querySelectorAll('[data-filter]')];
@@ -653,7 +667,6 @@
       const copies = edition.querySelector('#copies');
       const stack = edition.querySelector('.leaves');
       cards.forEach((card, index) => subject.add(new Option(card.dataset.title, index)));
-      subject.value = '3';
       function updateEstimate() {
         const amount = copies.valueAsNumber;
         const sheets = amount * Number(format.value);
@@ -662,42 +675,38 @@
         stack.style.setProperty('--depth', (7 + amount / 22) + 'px');
         stack.style.setProperty('--scale', format.selectedIndex < 2 ? '1' : '.71');
         edition.querySelector('#sheets').value = amount + ' шт.';
+        copies.setAttribute('aria-valuetext', amount + ' шт.');
         edition.querySelector('#total').textContent = price(total);
         edition.querySelector('#per-copy').textContent = price(total / amount) + ' за лист';
         edition.querySelector('#sum-parts').textContent = 'Два трафарета — ' + price(1200) + ', бумага и печать — ' + price(sheets) + '.';
       }
-      function displayEdition() {
+      function displayEdition(animate = true) {
         const print = cards[subject.value].querySelector('.poster-preview').firstElementChild.cloneNode(true);
         stack.replaceChildren(print);
-        if (!quiet.matches && print.animate) print.animate([{transform:'translate(2%, -4%) rotate(5deg)'},{ transform:'none' }], {duration:350, easing:'ease-out'});
+        if (animate && !quiet.matches && print.animate) print.animate([{transform:'translate(2%, -4%) rotate(5deg)'},{ transform:'none' }], {duration:350, easing:'ease-out'});
         updateEstimate();
       }
-      subject.addEventListener('change', displayEdition);
+      subject.addEventListener('change', () => displayEdition());
       copies.addEventListener('input', updateEstimate);
       format.addEventListener('change', updateEstimate);
+      edition.addEventListener('change', () => rememberPrint('edit'));
       edition.hidden = document.querySelector('.to-edition').hidden = false;
-      displayEdition();
       function reveal(node, index = 0) {
         if (quiet.matches || !node.animate) return;
         for (const effect of node.getAnimations()) if (effect.id === 'print-in') effect.cancel();
-        node.animate([{transform:'translateY(15px)',opacity:.46}, {transform:'none',opacity:1}],
-          {id:'print-in',duration:430,delay:index*42,fill:'backwards',easing:'cubic-bezier(.18,.73,.23,1)'});
+        node.animate([{transform:'translateY(7px)',opacity:.72}, {transform:'none',opacity:1}],
+          {id:'print-in',duration:330,delay:index*28,fill:'backwards',easing:'cubic-bezier(.18,.73,.23,1)'});
       }
       if ('IntersectionObserver' in window) {
-        let seenPrint = false;
         const observe = new IntersectionObserver(entries => {
-          if (quiet.matches) return;
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
             const node = entry.target;
-            if (node === sheet) {
-              if (seenPrint) roll();
-              seenPrint = true;
-            }
-            else if (!node.getAnimations?.().some(a=>a.id==='print-in')) reveal(node);
+            observe.unobserve(node);
+            if (!quiet.matches && !node.getAnimations?.().some(a=>a.id==='print-in')) reveal(node);
           }
         }, { threshold: .12 });
-        [sheet, ...cards, ...document.querySelectorAll('.method-grid svg')].forEach(node => observe.observe(node));
+        [...cards, ...document.querySelectorAll('.method-grid svg')].forEach(node => observe.observe(node));
       }
       const dialog = document.getElementById('poster-dialog');
       const art = document.getElementById('dialog-art');
@@ -746,14 +755,67 @@
         navigation.hidden = visible.length < 2;
         dialog.querySelector('.dialog-body').scrollTop = 0;
       }
-      filters.forEach(button => button.addEventListener('click', () => {
+      function applyFilter(button, animate = true) {
         filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
         cards.forEach(card => card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter);
         const visible = visibleCards();
-        visible.forEach(reveal);
+        if (animate) visible.forEach(reveal);
         const n = visible.length;
         count.textContent = n === 1 ? 'Показан 1 постер' : `Показаны ${n} ${n > 4 ? 'постеров' : 'постера'}`;
+      }
+      filters.forEach(button => button.addEventListener('click', () => {
+        applyFilter(button);
+        rememberPrint();
       }));
+
+      // The public link identifies a print and its run. Ink and gallery controls
+      // belong to the history entry, alongside the portfolio return target.
+      function rememberPrint(action) {
+        const riso = {
+          poster: cards[subject.value].dataset.poster,
+          paper: format.selectedOptions[0].dataset.paper, copies: copies.value,
+          pair: document.body.dataset.ink, blue: blue.checked, red: red.checked, offset: offset.value,
+          filter: filters.find(item => item.getAttribute('aria-pressed') === 'true').dataset.filter
+        };
+        const url = new URL(location.href);
+        if (url.searchParams.has('offset')) url.searchParams.set('offset', riso.offset);
+        if (action) {
+          url.hash = 'edition';
+          for (const key of ['poster', 'paper', 'copies']) url.searchParams.set(key, riso[key]);
+        }
+        const state = {...history.state, riso};
+        try {
+          if (action === 'pick') history.pushState(state, '', url);
+          else history.replaceState(state, '', url);
+        } catch {}
+      }
+      function restorePrint() {
+        const saved = history.state?.riso ?? Object.fromEntries(new URLSearchParams(location.search));
+        const index = cards.findIndex(card => card.dataset.poster === saved.poster);
+        subject.selectedIndex = index >= 0 ? index : 3;
+        format.value = ([...format.options].find(item => item.dataset.paper === saved.paper) || format.options[0]).value;
+        copies.value = /^(?:[1-9]|1\d|20)0$/.test(saved.copies) ? saved.copies : copies.defaultValue;
+        offset.value = /^-?[0-4]$/.test(saved.offset) ? saved.offset : offset.defaultValue;
+        const local = history.state?.riso;
+        blue.checked = local?.blue ?? true;
+        red.checked = local?.red ?? true;
+        setPalette([...palettes].find(item => item.dataset.pair === local?.pair) || palettes[0]);
+        applyFilter(filters.find(item => item.dataset.filter === local?.filter) || filters[0], false);
+        alignInk();
+        displayEdition(false);
+      }
+      restorePrint();
+      if (!history.state?.riso) rememberPrint();
+      // Reapply after the browser finishes restoring native fields.
+      window.addEventListener('pageshow', () => setTimeout(restorePrint, 0));
+      window.addEventListener('popstate', () => {
+        if (dialog.open) {
+          opener = null;
+          dialog.close();
+        }
+        if (history.state?.riso) setTimeout(restorePrint, 0);
+        else rememberPrint();
+      });
       cards.forEach(card => {
         const button = card.querySelector('.poster-preview');
         button.addEventListener('click', () => {
@@ -779,6 +841,7 @@
         displayEdition();
         opener = null;
         dialog.close();
+        rememberPrint('pick');
         edition.querySelector('h2').focus({preventScroll:true});
         edition.scrollIntoView();
       });

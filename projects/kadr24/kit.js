@@ -66,6 +66,7 @@ function renderQuote() {
 
 function updateQuote() {
   renderQuote();
+  rememberKit();
   if (!reduceMotion.matches && total.animate) {
     totalAnimation?.cancel();
     totalAnimation = total.animate(
@@ -122,13 +123,8 @@ shareKit.addEventListener('click', () => {
   copy(url.href, 'Ссылка на комплект', 'Ссылка скопирована. По ней откроется ваш набор.');
 });
 
-const params = new URLSearchParams(location.search);
-if (/^[1-7]$/.test(params.get('shifts'))) shiftsSelect.value = params.get('shifts');
-applySet(params.get('kit'), (params.get('extras') || '').split(','));
-renderQuote();
 calculator.disabled = false;
 document.querySelector('.presets').hidden = false;
-document.querySelector('#kit-static-note').hidden = true;
 jumpTotal.closest('a').hidden = false;
 shareKit.hidden = false;
 const printKit = document.querySelector('#print-kit');
@@ -176,16 +172,46 @@ play.addEventListener('click', () => {
 });
 optics.disabled = false;
 exposure.disabled = false;
-optics.addEventListener('change', frame);
+optics.addEventListener('change', () => { frame(); rememberKit(); });
+exposure.addEventListener('change', rememberKit);
 exposure.addEventListener('input', expose);
 reduceMotion.addEventListener('change', motion);
-frame();
-expose();
+// Keep the selection on this history entry, alongside the portfolio return target.
+function rememberKit() {
+  const {kit, shifts, extras} = getQuote();
+  const kadr24 = {kit, shifts, extras, lens: optics.querySelector(':checked').value, ev: exposure.value};
+  try { history.replaceState({...history.state, kadr24}, ''); } catch {}
+}
+function restoreKit() {
+  const saved = history.state?.kadr24;
+  const params = new URLSearchParams(location.search);
+  const shifts = saved?.shifts ?? params.get('shifts');
+  if (/^[1-7]$/.test(shifts)) shiftsSelect.value = String(shifts);
+  applySet(saved?.kit ?? params.get('kit'), (saved?.extras ?? params.get('extras') ?? '').split(','));
+  if (saved) {
+    const lens = [...optics.querySelectorAll('input')].find(input => input.value === saved.lens);
+    if (lens) lens.checked = true;
+    exposure.value = saved.ev;
+  }
+  renderQuote();
+  frame();
+  expose();
+}
+restoreKit();
+// Browser form restoration can finish after pageshow/popstate without a change event.
+window.addEventListener('pageshow', () => setTimeout(restoreKit, 0));
+window.addEventListener('popstate', () => {
+  if (history.state?.kadr24) setTimeout(restoreKit, 0);
+  else rememberKit();
+});
 motion();
+window.addEventListener('beforeprint', renderQuote);
 
 if ('IntersectionObserver' in window) {
   const replay = new IntersectionObserver(([entry]) => {
-    entry.target.classList.toggle('replay', entry.isIntersecting);
+    if (!entry.isIntersecting) return;
+    replay.unobserve(entry.target);
+    if (!reduceMotion.matches) entry.target.classList.add('replay');
   });
   replay.observe(document.querySelector('.hero'));
 }

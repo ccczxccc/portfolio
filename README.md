@@ -2,6 +2,8 @@
 
 [Открыть портфолио](https://ccczxccc.github.io/portfolio/) · [Запись через бота](https://ccczxccc.github.io/portfolio/#bot-demo) · [Рассчитать бюджет](https://ccczxccc.github.io/portfolio/#prices)
 
+[Последние проекты](https://ccczxccc.github.io/portfolio/#recent) · [уроки-с-друзьями.рф](https://xn-----llcmbeivltgjuj0lzb.xn--p1ai/) · [Backpack Agency](https://t.me/bkp_project)
+
 Пять интерактивных примеров. Каждый открывается на главной со своей обложкой.
 
 | Проект | Что можно попробовать |

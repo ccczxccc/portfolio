@@ -26,6 +26,12 @@
       media:['kadr','print','light','ink','auto'][index]};
   });
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  motion.addEventListener('change',()=>{
+    if (!motion.matches) return;
+    for (const effect of document.getAnimations?.() || []) {
+      if (effect.id==='entrance' || effect.id==='switch-cover') effect.finish();
+    }
+  });
   let selected = 0, shifts = 1, part = '';
   function updateLink() {
     const project = projects[selected];
@@ -95,9 +101,9 @@
     art.style.setProperty('--detail',scale);
   }
   function playDetail(index) {
-    animate(head,[{opacity:.42,transform:'translateY(7px)'},{opacity:1,transform:'none'}],410);
-    animate(widgets[index],[{opacity:.42,transform:'translateY(9px)'},{opacity:1,transform:'none'}],410,45);
-    if (index===1) animate(art.querySelector('.ink-red'),[{clipPath:'inset(0 0 100%)'},{clipPath:'inset(0)'}],630,50);
+    animate(head,[{opacity:.42,transform:'translateY(7px)'},{opacity:1,transform:'none'}],300);
+    animate(widgets[index],[{opacity:.42,transform:'translateY(9px)'},{opacity:1,transform:'none'}],300,25);
+    if (index===1) animate(art.querySelector('.ink-red'),[{clipPath:'inset(0 0 100%)'},{clipPath:'inset(0)'}],440,30);
   }
   // The actual responsive pictures are prepared off-screen, then moved into
   // the scene. A decoded frame never passes through a thumbnail a second time.
@@ -201,7 +207,7 @@
       const effect=picture.animate([
         {opacity:ready ? 1 : .35,transform:'translateX('+direction*.8+'%) scale(1.034)'},
         {opacity:1,transform:'none'}
-      ],{duration:380,easing:ease});
+      ],{duration:300,easing:ease,id:'switch-cover'});
       effect.onfinish=clear;
     }
     if (!ready) photo.onload=()=>{
@@ -334,21 +340,23 @@
   if ('IntersectionObserver' in window) {
     const observer=new IntersectionObserver(entries=>{
       for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting || motion.matches) continue;
+        if (!isIntersecting) continue;
+        // Decorate each section once. Keep the small signature replay on return.
+        if (target!==hero) observer.unobserve(target);
+        if (motion.matches) continue;
         if (target===hero) {
-          animate(underline,[{strokeDashoffset:1},{strokeDashoffset:0}],940,150);
-          playDetail(selected);
+          animate(underline,[{strokeDashoffset:1},{strokeDashoffset:0}],660,70);
         } else if (target.matches('.kit-container,.project-preview')) {
-          animate(target,[{clipPath:'inset(5% 0 5% 0 round 18px)',opacity:.68},{clipPath:'inset(0 round 14px)',opacity:1}],690);
+          animate(target,[{transform:'translateY(8px)',opacity:.8},{transform:'none',opacity:1}],380);
           if (target.matches('.kit-container')) {
-            animate(target.querySelector('.receipt'),[{transform:'translate(8%,12%) rotate(9deg)'},{transform:'rotate(4deg)'}],790);
+            animate(target.querySelector('.receipt'),[{transform:'translate(3%,5%) rotate(6deg)'},{transform:'rotate(4deg)'}],420);
           }
         } else {
-          animate(target,[{opacity:.68,transform:'translateY(12px)'},{opacity:1,transform:'none'}],560);
+          animate(target,[{opacity:.8,transform:'translateY(6px)'},{opacity:1,transform:'none'}],320);
         }
       }
     },{threshold:.035});
-    document.querySelectorAll('.hero,.section-head,.project-preview:not(.kit-container a),.kit-container,.project-copy,.service-list,.comparison-copy,.chat,.estimate-total,.price-group,.steps li,.questions .display,.contact-inner>div').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.hero,.section-head,.project-preview:not(.kit-container a),.kit-container,.steps li').forEach(el=>observer.observe(el));
   }
   strip.hidden=controls.hidden=frame.querySelector('.live').hidden=false;
   const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
@@ -364,20 +372,23 @@
   const restored = resume?.viewer || (returning && history.state?.viewer);
   const requested = restored?.slug || new URLSearchParams(location.search).get('show') || document.body.dataset.show;
   document.addEventListener('click',event=>{
-    const a=event.target.closest('.example-preview,.project-preview,.project-name,.kit-container .preview-action');
+    const a=event.target.closest('.example-preview,.project-preview,.project-name,.kit-container .preview-action,.compare-go[href^="./projects/"]');
     if (!a || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button!==0) return;
     const viewer={
       slug:projects[selected].slug,shifts,part,ink:offset.valueAsNumber,
       lit:frame.classList.contains('lit'),zoom:frame.classList.contains('zoomed'),
       aim:art.style.getPropertyValue('--aim')
     };
-    const card=a.closest('.project') || frame;
+    const card=a.closest('.project, .comparison') || frame;
+    if(card.id==='compare') {
+      viewer.comparison={mode:card.querySelector('.split').dataset.mode, split:card.querySelector('input').value};
+    }
     try {
       history.replaceState({...history.state,viewer},'');
       sessionStorage.setItem('lv:demo',JSON.stringify({
         href:location.href,path:a.pathname,time:Date.now(),viewer,y:scrollY,width:innerWidth,
-        card:card.id, height:innerHeight,
-        target:a.matches('.project-name')?'title':a.matches('.preview-action')?'calculator':'cover'
+        card:card.id, height:innerHeight, inquiry:history.state?.inquiry,
+        target:a.matches('.compare-go')?'compare':a.matches('.project-name')?'title':a.matches('.preview-action')?'calculator':'cover'
       }));
     } catch {}
   });
@@ -392,9 +403,20 @@
     }
     if (['hood','bumper'].includes(restored.part)) setPart(restored.part);
   }
+  if (restored?.comparison) {
+    const block=document.getElementById('compare');
+    block.querySelectorAll('.modes button')[Number(restored.comparison.mode)]?.click();
+    const slider=block.querySelector('input');
+    slider.value=restored.comparison.split;
+    slider.dispatchEvent(new Event('input'));
+  }
   if (resume) {
+    // Restore the calculator on an explicit demo return, before contact.js initializes.
+    if(resume.inquiry) {
+      try { history.replaceState({...history.state,inquiry:resume.inquiry},''); } catch {}
+    }
     const card=document.getElementById(resume.card);
-    const target=resume.target==='title' ? '.project-name' :
+    const target=resume.target==='compare' ? '.compare-go' : resume.target==='title' ? '.project-name' :
       resume.target==='calculator' ? '.preview-action' : '.project-preview';
     const focusTarget=card?.querySelector(target) || link;
     const anchor=card ? focusTarget : scene;

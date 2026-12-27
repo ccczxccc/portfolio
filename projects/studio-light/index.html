@@ -477,7 +477,7 @@
     }
     .split-line::before { content:""; position:absolute; inset:0 auto 0 var(--split,50%); width:1px; background:linear-gradient(transparent,#fff9eeaa 18% 82%,transparent); box-shadow:0 0 10px #ffedcba3; }
   </style>
-  <script defer src="../../return.js?v=261213a"></script>
+  <script defer src="../../return.js?v=261227b"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -556,8 +556,8 @@
       </label>
       <div class="scenes-extra">
         <button type="button" aria-pressed="false" id="second-source" hidden>Добавить бра</button>
-        <button type="button" id="keep-scene" hidden>Скопировать ссылку на настройки</button>
-        <input id="scene-url" aria-label="Ссылка на настройки света" readonly hidden>
+        <button type="button" id="keep-scene" hidden>Скопировать ссылку на освещение</button>
+        <input type="text" id="scene-url" aria-label="Ссылка на настройки света" readonly hidden>
       </div>
       <p class="scene-note">Визуализация. Для расчёта освещения нужны размеры и план комнаты.</p>
       <p class="scene-note" id="scene-static-note">Показан свет для чтения. Для переключения включите JavaScript.</p>
@@ -734,11 +734,14 @@
         moveDivider();
       }
       split.addEventListener('input', moveDivider);
-      compare.addEventListener('click', () => {
-        const enable = split.hidden;
+      function toggleComparison(enable) {
         compare.setAttribute('aria-pressed', String(enable));
         reference.hidden = line.hidden = split.hidden = !enable;
         comparison.parentElement.hidden = !enable;
+      }
+      compare.addEventListener('click', () => {
+        const enable = split.hidden;
+        toggleComparison(enable);
         updateLevel();
         if (enable) {
           split.focus({ preventScroll: true });
@@ -747,9 +750,22 @@
       });
       compare.hidden = false;
 
+      const save = document.querySelector('#keep-scene');
+      const output = document.querySelector('#scene-url');
+      const saveLabel = save.textContent;
+      let copyId = 0;
+      let reset;
+
+      function clearCopy() {
+        copyId++;
+        clearTimeout(reset);
+        if (save.textContent !== saveLabel) save.textContent = saveLabel;
+        output.hidden = true;
+      }
+      split.addEventListener('input', clearCopy);
       function updateLevel() {
         const active = copy[visual.dataset.mode];
-        document.getElementById('scene-url').hidden = true;
+        clearCopy();
         extra.setAttribute('aria-pressed',String(!!scene.dataset.extra));
         extra.textContent = (scene.dataset.extra ? 'Убрать ' : 'Добавить ') + (visual.dataset.mode === 'evening' ? 'подвес' : 'бра');
         const k = temperature.valueAsNumber;
@@ -765,14 +781,13 @@
         label.textContent = lightsOff ? 'Свет выключен' : scene.dataset.extra ? 'Подвес и бра' : active.label;
         if (!split.hidden) updateComparison();
         const tone = k < 3500 ? 'тёплый' : k < 5000 ? 'нейтральный' : 'холодный';
-        const text = lightsOff ? 'Оба светильника выключены. Видно только свет из окна.' : scene.dataset.extra ? 'Включены оба светильника. Свет ' + tone + '.' : active.text.replace('тёплый', tone);
+        const text = lightsOff ? 'Оба светильника выключены. Увеличьте яркость, чтобы увидеть свет.' : scene.dataset.extra ? 'Включены оба светильника. Свет ' + tone + '.' : active.text.replace('тёплый', tone);
         if (description.textContent !== text) description.textContent = text;
       }
 
       [range, temperature].forEach(input => {
         input.addEventListener('input', () => {
           visual.classList.add('adjusting');
-          if (input === temperature && range.valueAsNumber === 0) range.value = '100';
           updateLevel();
         });
         input.addEventListener('change', () => visual.classList.remove('adjusting'));
@@ -797,7 +812,6 @@
         visual.dataset.mode = mode;
         temperature.value = presets[mode];
         visual.setAttribute('aria-labelledby', tab.id);
-        if (range.valueAsNumber === 0) range.value = '100';
         updateLevel();
       }
 
@@ -824,14 +838,10 @@
       updateLevel();
       document.getElementById('scene-static-note').hidden = true;
       const settings = new URLSearchParams(location.search);
-      const save = document.querySelector('#keep-scene');
-      const output = document.querySelector('#scene-url');
-      let reset;
       save.hidden = extra.hidden = false;
       extra.addEventListener('click', () => {
         if (scene.dataset.extra) delete scene.dataset.extra;
         else scene.dataset.extra = visual.dataset.mode === 'evening' ? 'table' : 'wall';
-        if (range.valueAsNumber === 0) range.value = '100';
         updateLevel();
       });
       const requested = tabs.find(item => item.dataset.mode === settings.get('scene'));
@@ -850,19 +860,23 @@
           scene:visual.dataset.mode, time:scene.dataset.time || 'night',
           light:range.value, kelvin:temperature.value, both:scene.dataset.extra ? '1' : '0'
         });
+        const id = ++copyId;
         try {
           await navigator.clipboard.writeText(url.href);
+          if (id !== copyId) return;
           save.textContent = 'Ссылка скопирована';
           clearTimeout(reset);
-          reset = setTimeout(() => { save.textContent = 'Скопировать ссылку на настройки'; }, 2400);
+          reset = setTimeout(() => { save.textContent = saveLabel; }, 2400);
         } catch {
+          if (id !== copyId) return;
           output.value = url.href;
           output.hidden = false;
           output.select();
         }
       });
       document.querySelectorAll('[data-preset]').forEach(a => a.addEventListener('click', () => {
-        if (!split.hidden) compare.click();
+        toggleComparison(false);
+        if (range.valueAsNumber === 0) range.value = '100';
         select(tabs.find(tab => tab.dataset.mode === a.dataset.preset));
         visual.focus({preventScroll:true});
       }));
@@ -874,6 +888,7 @@
       const byId = id => document.getElementById(id);
       const position = (id, value) => byId(id).setAttribute('transform', value);
       function dimension() {
+        clearCopy();
         const [ceiling, length, gap] = sliders.map(input => {
           const label = input.value + ' см';
           sketch.querySelector('output[for="'+input.id+'"]').value = label;
@@ -910,13 +925,53 @@
       sketch.hidden = false;
       document.querySelector('a[href="#installation"]').hidden = false;
       dimension();
+      // Keep the scene and drawing together in this history entry. A new share
+      // URL has no snapshot, so its own lighting parameters still win.
+      const fields = [range, temperature, split, comparison, ...sliders];
+      function rememberLight() {
+        const light = {
+          mode: visual.dataset.mode, time: scene.dataset.time || 'night',
+          extra: scene.dataset.extra || '', comparing: !split.hidden,
+          values: Object.fromEntries(fields.map(field => [field.id, field.value]))
+        };
+        try { history.replaceState({...history.state, light}, ''); } catch {}
+      }
+      function restoreLight() {
+        const saved = history.state?.light;
+        const tab = tabs.find(item => item.dataset.mode === saved?.mode);
+        if (tab && saved.values) {
+          select(tab);
+          scene.dataset.time = saved.time;
+          daySwitch.querySelectorAll('button').forEach(item =>
+            item.setAttribute('aria-pressed', String(item.dataset.time === saved.time)));
+          scene.dataset.extra = saved.extra;
+          for (const field of fields) {
+            if (saved.values[field.id] != null) field.value = saved.values[field.id];
+          }
+          toggleComparison(saved.comparing);
+        }
+        updateLevel();
+        dimension();
+      }
+      // The browser may silently restore controls after pageshow.
+      if (history.state?.light) restoreLight();
+      window.addEventListener('pageshow', () => setTimeout(restoreLight, 0));
+      window.addEventListener('hashchange', rememberLight);
+      document.addEventListener('change', rememberLight);
+      document.addEventListener('click', event => {
+        if (event.target.closest('#scenes button, [data-preset]')) rememberLight();
+      });
+      tablist.addEventListener('keydown', rememberLight);
+      split.addEventListener('keydown', rememberLight);
       const quiet = matchMedia('(prefers-reduced-motion: reduce)');
       if ('IntersectionObserver' in window) {
         const reveal = new IntersectionObserver(entries => {
           for (const {target, isIntersecting} of entries) {
-            if (isIntersecting && !quiet.matches && target.animate) target.animate(
-              [{opacity:.6, transform:'translateY(14px)'}, {opacity:1,transform:'none'}],
-              {duration:640,easing:'cubic-bezier(.15,.64,.29,1)'});
+            if (!isIntersecting) continue;
+            reveal.unobserve(target);
+            if (!quiet.matches && target.animate) target.animate(
+              [{opacity:.76, transform:'translateY(7px)'}, {opacity:1,transform:'none'}],
+              {id:'light-in',duration:360,easing:'cubic-bezier(.15,.64,.29,1)'});
           }
         }, {threshold:.08});
         document.querySelectorAll('.object, .room-note, #approach .plate, .plan').forEach(el => reveal.observe(el));

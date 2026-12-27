@@ -2,6 +2,7 @@
 <html lang="ru" data-type="service">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ФОРМА — демо сайта детейлинга с подбором услуги по состоянию автомобиля.">
   <meta name="theme-color" content="#ebeeee">
@@ -453,7 +454,15 @@
     .result { margin-inline: clamp(14px, 3vw, 27px); margin-top: 0; }
     .draft { padding: 20px clamp(14px, 3vw, 27px) 25px; }
     .draft label { font-size: 1.06rem; font-weight: 650; }
-    .draft p { margin-top: 6px; }
+    .draft p, #zone-note:not(:empty) { margin-top: 6px; }
+    #zone-note { color: var(--muted); font-size: .9rem; }
+    .draft-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .draft-actions button { margin-top: 0; }
+    #update-draft { background: transparent; color: var(--accent); }
+    #update-draft:hover { background: var(--checked); }
+    @container sheet (max-width: 32rem) {
+      .draft-actions button { width: 100%; }
+    }
     .draft textarea { min-height: 8.5em; resize: vertical; }
     .draft span { display: inline-block; font-size: .9rem; }
     .draft span:not(:empty) { margin: 10px; }
@@ -704,9 +713,9 @@
       .compare .door, .glint::before, .glint::after, .haze canvas {
         transition: opacity .55s ease, filter .55s ease;
       }
-      .haze { transition: backdrop-filter .5s ease, background-color .5s ease; }
+      .haze { transition: background-color .25s ease; }
       .lamp-switch button, #polish-check, .grip, .open, .filter { transition: color .22s ease, background-color .22s ease, border-color .22s ease; }
-      .hero-car.illuminated::before { animation: bodywork-reflection 1.65s .2s ease-out; }
+      .hero-car.illuminated::before { animation: bodywork-reflection 1.05s .12s ease-out; }
       .compare.illuminated .glint::before { animation: charging .8s cubic-bezier(.15,.55,.3,1); }
       @keyframes charging { from { opacity: 0; } }
       .pins .selected { transform-box: fill-box; transform-origin: center; }
@@ -762,7 +771,7 @@
     }
     .edge { width:1px; background:linear-gradient(transparent,#efffffaa 20% 80%,transparent); box-shadow:0 0 10px #ddffffa3; }
   </style>
-  <script defer src="../../return.js?v=261213a"></script>
+  <script defer src="../../return.js?v=261227b"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -883,10 +892,11 @@
                   </label>
                 </div>
               </fieldset>
+              <p id="zone-note" role="status"></p>
               <fieldset class="car-details">
                 <legend>3. Подробности для мастера</legend>
                 <label for="condition">Что вас беспокоит?</label>
-                <select id="condition" disabled><option>Сначала выберите задачу</option></select>
+                <select id="condition" disabled><option value="">Сначала выберите задачу</option></select>
                 <label for="car-model">Модель и год <span>по желанию</span></label>
                 <input type="text" id="car-model" autocomplete="off" maxlength="70" placeholder="Например, Kia Rio, 2019">
               </fieldset>
@@ -899,8 +909,11 @@
         <div class="draft" id="care-draft" hidden>
           <label for="draft-body">Сообщение для мастера</label>
           <textarea id="draft-body" rows="4" maxlength="500"></textarea>
-          <p>Текст можно поправить. В демо сообщение остаётся у вас.</p>
-          <button type="button" class="button" id="copy-draft">Скопировать текст</button>
+          <p id="draft-note" role="status">Текст можно поправить. В демо сообщение остаётся у вас.</p>
+          <div class="draft-actions">
+            <button type="button" class="button" id="update-draft" hidden>Обновить по ответам</button>
+            <button type="button" class="button" id="copy-draft">Скопировать текст</button>
+          </div>
           <span id="copy-state" role="status"></span>
         </div>
       </section>
@@ -1089,6 +1102,7 @@
           'Проверим, нет ли разводов, и скажем, когда можно на мойку.',
         ],
         action: 'подобрать защитное покрытие',
+        tip: 'Лак крупно при рассеянном свете',
         details: [
           ['Хочу защитить лак', 'Лак крупно, с отражением неба в нём'],
           ['Капли воды перестали скатываться', 'Как вода собирается на поверхности'],
@@ -1102,6 +1116,7 @@
           'Удалим остатки средства и просушим обивку.',
         ],
         action: 'почистить салон',
+        tip: 'Обивка и швы крупным планом при дневном свете',
         details: [
           ['Пятно на обивке', 'Пятно крупно, чтобы была видна фактура обивки'],
           ['Запах в салоне', 'Обивка рядом с возможным источником запаха'],
@@ -1115,6 +1130,7 @@
           'Отполируем деталь и сверим блеск под разными углами.',
         ],
         action: 'вернуть блеск лаку',
+        tip: 'Отражение источника света на лаке крупным планом',
         details: [
           ['Мелкие царапины', 'Царапины под углом к свету, без вспышки'],
           ['Потускнел лак', 'Граница матового участка под боковым светом'],
@@ -1122,33 +1138,58 @@
         ],
       },
     };
+    const note = document.querySelector('#draft-note');
+    const draftHint = note.textContent;
+    const updateDraft = document.querySelector('#update-draft');
+    const zoneNote = document.querySelector('#zone-note');
     let lastExterior = 'body';
     let copyId = 0;
+    let generated = '';
+    let undo = null;
+
+    function describeDraft() {
+      copyId++;
+      copyState.textContent = '';
+      if (draft.hidden) return;
+      const stale = generated !== buildText();
+      const edited = message.value !== generated;
+      updateDraft.hidden = !stale && !edited && !undo;
+      updateDraft.textContent = undo ? 'Вернуть прежний текст' : 'Обновить по ответам';
+      note.textContent = stale ? 'Ответы изменились. Проверьте прежний текст перед копированием.'
+        : edited ? 'Ваши правки сохранены. Можно вернуть текст по ответам.' : draftHint;
+    }
 
     function clearGuide() {
       result.hidden = true;
-      draft.hidden = true;
-      copyState.textContent = '';
-      copyId++;
+      undo = null;
+      describeDraft();
     }
 
     function updateSelection() {
-      clearGuide();
       const need = picker.elements.need.value;
       const part = picker.elements.part.value;
       if (part !== 'cabin') lastExterior = part;
-      pointButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.part === part)));
+      pointButtons.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.part === part));
+        const goal = need && need !== 'interior' ? need : parts[button.dataset.part].need;
+        button.setAttribute('aria-label', button.textContent + '. ' +
+          (goal === 'protect' ? 'Защитить кузов' : 'Восстановить блеск'));
+      });
       zones.forEach(zone => zone.classList.toggle('selected', zone.dataset.zone === part));
       if (need && condition.dataset.need !== need) {
         condition.dataset.need = need;
-        condition.replaceChildren(...services[need].details.map(([title], i) => new Option(title, i)));
+        condition.replaceChildren(new Option('Пока не уверен', ''),
+          ...services[need].details.map(([title], i) => new Option(title, i)));
         condition.disabled = false;
       }
+      zoneNote.textContent = part === 'cabin' ? 'Для салона подходит химчистка. Полировка и защита нужны кузову.' : '';
+      clearGuide();
     }
 
     function selectPart(part) {
       picker.elements.part.value = part;
-      picker.elements.need.value = parts[part].need;
+      const need = picker.elements.need.value;
+      if (!need || part === 'cabin' || need === 'interior') picker.elements.need.value = parts[part].need;
       updateSelection();
     }
 
@@ -1159,11 +1200,26 @@
       updateSelection();
     }
 
-    function showGuide() {
+    function buildText() {
+      const need = picker.elements.need.value;
+      const service = services[need];
+      if (!service) return '';
+      const issue = service.details[condition.value]?.[0];
+      const car = model.value.trim();
+      return [
+        'Здравствуйте! Хочу ' + service.action + '.',
+        car && 'Машина — ' + car + '.',
+        'Зона — ' + parts[picker.elements.part.value].name + '.',
+        issue && issue !== 'Хочу защитить лак' && issue + '.',
+        'Сколько это может стоить и когда можно подъехать?',
+      ].filter(Boolean).join(' ');
+    }
+
+    function renderGuide() {
       const need = picker.elements.need.value;
       const part = parts[picker.elements.part.value];
       const service = services[need];
-      const [issue, tip] = service.details[Number(condition.value)];
+      const tip = service.details[condition.value]?.[1] || service.tip;
       const card = cards.find(item => item.dataset.need === need);
       const photo = card.querySelector('img').cloneNode();
       photo.className = 'guide-photo';
@@ -1180,21 +1236,34 @@
       }
       text.append(heading, label, list);
       result.replaceChildren(photo, text);
-      const car = model.value.trim();
-      message.value = [
-        'Здравствуйте! Хочу ' + service.action + '.',
-        car && 'Машина — ' + car + '.',
-        'Зона — ' + part.name + '.',
-        issue + '.',
-        'Сколько это может стоить и когда можно подъехать?',
-      ].filter(Boolean).join(' ');
-      copyId++;
-      copyState.textContent = '';
       result.hidden = false;
-      draft.hidden = false;
+    }
+
+    function showGuide(photosOnly = false) {
+      renderGuide();
+      if (draft.hidden || (!photosOnly && message.value === generated)) {
+        message.value = generated = buildText();
+        draft.hidden = false;
+        undo = null;
+      }
+      describeDraft();
       result.focus({ preventScroll: true });
       result.scrollIntoView({ block: 'center' });
     }
+
+    updateDraft.addEventListener('click', () => {
+      if (undo) {
+        message.value = undo.text;
+        generated = undo.generated;
+        undo = null;
+      } else {
+        undo = {text: message.value, generated};
+        message.value = generated = buildText();
+        renderGuide();
+      }
+      describeDraft();
+      message.focus();
+    });
 
     picker.addEventListener('submit', event => {
       event.preventDefault();
@@ -1205,12 +1274,12 @@
       else if (event.target.name === 'need') selectNeed(event.target.value);
     });
     condition.addEventListener('change', clearGuide);
-    model.addEventListener('input', clearGuide);
-    message.addEventListener('input', () => { copyId++; copyState.textContent = ''; });
+    model.addEventListener('input', () => { undo = null; describeDraft(); });
+    message.addEventListener('input', () => { undo = null; describeDraft(); });
     document.querySelector('#copy-draft').addEventListener('click', async () => {
       const id = ++copyId;
       if (!message.value.trim()) {
-        copyState.textContent = 'Напишите сообщение или снова подберите услугу.';
+        copyState.textContent = 'Напишите сообщение или обновите его по ответам.';
         message.focus();
         return;
       }
@@ -1228,7 +1297,7 @@
     document.querySelector('#prepare-photos').addEventListener('click', () => {
       modal.close();
       selectNeed(modal.dataset.need);
-      showGuide();
+      showGuide(true);
     });
     modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
     pointButtons.forEach(button => button.addEventListener('click', () => {
@@ -1326,18 +1395,69 @@
     }));
     document.querySelector('#polish-check').addEventListener('click', () => {
       selectNeed('polish');
-      condition.selectedIndex = services.polish.details.findIndex(([title]) => title === lightInfo[compare.dataset.lamp].issue);
+      condition.value = String(services.polish.details.findIndex(([title]) => title === lightInfo[compare.dataset.lamp].issue));
+      clearGuide();
       condition.focus({ preventScroll: true });
       condition.scrollIntoView({ block: 'center' });
     });
     paint.hidden = false;
     document.querySelector('a[href="#paint"]').hidden = false;
     divide();
+
+    // A link describes a starting point. Only a return to this visit should
+    // restore edits, and neither the model nor the message belongs in the URL.
+    const careKey = history.state?.careKey || 'drive-care:brief:' + Date.now();
+    function bindCare() {
+      try { history.replaceState({...history.state, careKey}, ''); } catch {}
+    }
+    bindCare();
+    window.addEventListener('hashchange', bindCare);
+    function rememberCare() {
+      const record = {
+        part:picker.elements.part.value, lastExterior, need:picker.elements.need.value,
+        issue:condition.selectedOptions[0]?.textContent, model:model.value,
+        guide:!result.hidden, draft:!draft.hidden, text:message.value, generated, undo,
+        lamp:compare.dataset.lamp, split:split.value,
+      };
+      try { sessionStorage.setItem(careKey, JSON.stringify(record)); } catch {}
+    }
+    function restoreCare() {
+      let record;
+      try { record = JSON.parse(sessionStorage.getItem(careKey)); } catch {}
+      if (record && Object.hasOwn(parts, record.part) && (!record.need || Object.hasOwn(services, record.need))) {
+        lastExterior = Object.hasOwn(parts, record.lastExterior) ? record.lastExterior : 'body';
+        picker.elements.part.value = record.part;
+        picker.elements.need.value = record.need;
+        model.value = record.model;
+        updateSelection();
+        const option = [...condition.options].find(option => option.textContent === record.issue);
+        condition.value = option?.value || '';
+        message.value = record.text;
+        generated = record.generated;
+        undo = record.undo;
+        draft.hidden = !record.draft;
+        if (record.guide && record.need) renderGuide();
+        split.value = record.split;
+        lampSwitches.find(button => button.dataset.light === record.lamp)?.click();
+      } else if (picker.elements.need.value && (condition.disabled || condition.dataset.need !== picker.elements.need.value)) {
+        updateSelection();
+      }
+      describeDraft();
+      divide();
+    }
+    restoreCare();
+    window.addEventListener('pagehide', rememberCare);
+    window.addEventListener('pageshow', () => setTimeout(restoreCare, 0));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) rememberCare();
+    });
     if ('IntersectionObserver' in window) {
       const reflection = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          entry.target.classList.toggle('illuminated', entry.isIntersecting);
-          if (entry.isIntersecting && entry.target === compare && !compare.dataset.drawn) {
+          if (!entry.isIntersecting) continue;
+          reflection.unobserve(entry.target);
+          entry.target.classList.add('illuminated');
+          if (entry.target === compare && !compare.dataset.drawn) {
             abrasion(compare.querySelector('canvas'));
             compare.dataset.drawn = 'true';
           }

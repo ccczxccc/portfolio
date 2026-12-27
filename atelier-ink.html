@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action https://t.me">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="other">
-  <meta name="description" content="Портфолио Льва. Сайты, доработки и Telegram-боты для бизнеса. Пять интерактивных демо и цены.">
+  <meta name="description" content="Портфолио Льва. Сайты, доработки и Telegram-боты для бизнеса. Проекты для клиентов, пять интерактивных демо и цены.">
   <link rel="canonical" href="https://ccczxccc.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -26,12 +26,12 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=lv5">
   <link rel="preload" href="assets/onest-ru.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=261213a">
-  <script src="showcase.js?v=261213a" defer></script>
-  <script src="pricing.js?v=261213a" defer></script>
-  <script src="contact.js?v=261213a" defer></script>
-  <script src="bot-demo.js?v=261213a" defer></script>
-  <script src="compare.js?v=261213a" defer></script>
+  <link rel="stylesheet" href="styles.css?v=261227b">
+  <script src="pricing.js?v=261227b" defer></script>
+  <script src="compare.js?v=261227b" defer></script>
+  <script src="showcase.js?v=261227b" defer></script>
+  <script src="contact.js?v=261227b" defer></script>
+  <script src="bot-demo.js?v=261227b" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"ProfilePage","url":"https://ccczxccc.github.io/portfolio/","mainEntity":{"@type":"Person","name":"Лев","alternateName":"levvxff","jobTitle":"Веб-разработчик","sameAs":["https://t.me/levvxff"],"knowsAbout":["Разработка сайтов","Telegram-боты","Веб-дизайн"]}}
   </script>
@@ -44,7 +44,7 @@
     <div class="shell header-inner">
       <a class="wordmark" href="#top" aria-label="levvxff, в начало"><img class="monogram" src="assets/favicon.svg?v=lv5" width="38" height="38" alt=""><img src="assets/wordmark.svg" width="104" height="31" alt="levvxff"></a>
       <nav aria-label="Основная навигация">
-        <a href="#works">Работы</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#questions">Вопросы</a>
+        <a href="#works">Работы</a><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#recent">Клиенты</a><a href="#questions">Вопросы</a>
       </nav>
       <a class="nav-contact" href="#contact">Написать <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M21.7 3.1c.6-.2 1.2.3 1 1L19 20.2c-.2.9-.9 1.2-1.6.7L11 16.3c-.7-.5-.8-.9-.2-1.5l7-7c.4-.4.1-.6-.3-.3L8 13.6c-.5.3-1 .4-1.6.2l-5-1.6c-.8-.3-.7-1 .1-1.3z"/></svg></a>
     </div>
@@ -54,7 +54,7 @@
       <div class="hero-copy">
         <p class="intro-label">Лев, веб-разработчик</p>
         <h1 id="hero-title">Сайты и боты<br><span class="signature">для бизнеса<svg aria-hidden="true" viewBox="0 0 460 25" preserveAspectRatio="none"><path pathLength="1" d="M4 20Q173 -4 370 10Q416 13 453 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg></span></h1>
-        <p class="hero-subtitle">Соберу сайт с нуля, доработаю ваш или настрою запись в Telegram.</p>
+        <p class="hero-subtitle">Соберу или доработаю сайт, где клиент выберет услугу и узнает цену. Настрою запись в Telegram.</p>
         <div class="hero-actions">
           <a class="button primary" href="#works">Смотреть работы <span aria-hidden="true">↓</span></a>
           <a class="text-link bot-link" href="#bot-demo" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v11a1.5 1.5 0 0 1-1.5 1.5H9L3 21V5A1.5 1.5 0 0 1 4.5 3.5Z M8 8.5h8 M8 12.5h5"/></svg>Демо бота</a>
@@ -99,10 +99,10 @@
           </div>
           <div class="live" hidden>
             <div class="widget rental">
-              <div><small>Аренда комплекта</small><output id="rent-total">4 200 ₽</output></div>
+              <div><small>Демо проката</small><output id="rent-total">4 200 ₽</output></div>
               <div class="counter"><button type="button" aria-label="Убрать смену" disabled>−</button><span>1 смена</span><button type="button" aria-label="Добавить смену">+</button></div>
             </div>
-            <label class="widget inks" hidden>Сдвиг краски<input type="range" min="-4" max="4" value="0" aria-label="Сдвиг краски"><output>0 мм</output></label>
+            <div class="widget inks" hidden><label for="ink-offset">Сдвиг краски</label><input id="ink-offset" type="range" min="-4" max="4" value="0"><output for="ink-offset">0 мм</output></div>
             <div class="widget lamps" hidden><span>Свет в комнате</span><button type="button" aria-pressed="false">Включить</button></div>
             <div class="widget lens" hidden><span>Детали рисунка</span><button type="button" aria-pressed="false">Приблизить</button></div>
             <div class="widget parts" hidden><button type="button" aria-pressed="false">Капот</button><button type="button" aria-pressed="false">Бампер</button></div>
@@ -119,7 +119,7 @@
     <section class="works shell" id="works" aria-labelledby="works-title">
       <header class="section-head">
         <h2 id="works-title">Избранные работы</h2>
-        <p>Каждый из пяти сайтов можно открыть и попробовать. Рядом я указал, сколько стоит разработка похожего проекта.</p>
+        <p>Собрал пять демо для разных задач бизнеса. Под каждым — цена разработки похожего сайта и ссылка на общий прайс.<br><a class="text-link recent-jump" href="#recent">Проекты для клиентов ↓</a></p>
       </header>
       <div class="project-list">
         <article class="project project-kadr" id="work-kadr24">
@@ -129,13 +129,13 @@
               <div class="receipt"><b>Смета аренды</b><div>Две камеры <span>9 800 ₽</span></div><div>Мягкий свет <span>1 500 ₽</span></div><div>Смен <span>3</span></div><strong>33 900 ₽</strong></div>
             </div>
             <a class="project-preview" data-cover="projects/kadr24/hero.webp" href="projects/kadr24/" aria-label="Открыть сайт «Кадр 24»"></a>
-            <a class="preview-action" href="projects/kadr24/#kits">Открыть калькулятор <span aria-hidden="true">↗</span></a>
+            <a class="preview-action" href="projects/kadr24/?kit=9800&amp;extras=1500&amp;shifts=3#kits">Открыть смету <span aria-hidden="true">↗</span></a>
           </div>
           <div class="project-copy">
             <div class="folio"><span>01 / 05</span><p class="category">Прокат кинотехники</p></div>
             <a class="project-name" href="projects/kadr24/"><h3>Кадр 24</h3></a>
-            <p>Какой объектив взять, чтобы в кадр вошёл весь трамвай? Проверьте на одной сцене, затем соберите комплект на съёмку. Сметой можно поделиться по ссылке или сохранить её в PDF.</p>
-            <p class="project-cost">Сайт с расчётом <strong>18–32 тыс. ₽</strong></p>
+            <p>Выберите камеру, свет и число смен. Прокат посчитает аренду, а смету можно отправить продюсеру по ссылке или сохранить в PDF. В «Пробе оптики» сравните четыре объектива на одном кадре.</p>
+            <p class="project-cost">Сайт с расчётом <strong><a href="#price-catalog" aria-label="Сравнить с общим прайсом, пример — 18–32 тыс. ₽">18–32 тыс. ₽ <span aria-hidden="true">↓</span></a></strong></p>
             <a class="text-link discuss" data-example="kadr24" href="?work=kadr24#contact">Обсудить похожий сайт <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -151,7 +151,7 @@
             <div class="folio"><span>02 / 05</span><p class="category">Каталог постеров</p></div>
             <a class="project-name" href="projects/poster-studio/"><h3>РИСО</h3></a>
             <p>Сдвиньте один слой краски и посмотрите, как изменится оттиск. В каталоге можно примерить постер на стену и посчитать стоимость тиража.</p>
-            <p class="project-cost">Каталог с фильтрами <strong>18–32 тыс. ₽</strong></p>
+            <p class="project-cost">Каталог с фильтрами <strong><a href="#price-catalog" aria-label="Сравнить с общим прайсом, пример — 18–32 тыс. ₽">18–32 тыс. ₽ <span aria-hidden="true">↓</span></a></strong></p>
             <a class="text-link discuss" data-example="poster-studio" href="?work=poster-studio#contact">Обсудить похожий сайт <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -168,7 +168,7 @@
             <div class="folio"><span>03 / 05</span><p class="category">Освещение</p></div>
             <a class="project-name" href="projects/studio-light/"><h3>ЛУЧ</h3></a>
             <p>Сравните, как выглядит комната при свете бра и подвеса. Если лампа нужна над обеденным столом, введите его длину и примерьте высоту плафона.</p>
-            <p class="project-cost">Сайт с интерактивом <strong>12–22 тыс. ₽</strong></p>
+            <p class="project-cost">Сайт с интерактивом <strong><a href="#price-website" aria-label="Сравнить с общим прайсом, пример — 12–22 тыс. ₽">12–22 тыс. ₽ <span aria-hidden="true">↓</span></a></strong></p>
             <a class="text-link discuss" data-example="studio-light" href="?work=studio-light#contact">Обсудить похожий сайт <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -183,8 +183,8 @@
           <div class="project-copy">
             <div class="folio"><span>04 / 05</span><p class="category">Тату-студия</p></div>
             <a class="project-name" href="projects/atelier-ink/"><h3>Тихий шум</h3></a>
-            <p>Рассмотрите линии на фото крупным планом. В «Листе эскизов» можно примерить рисунок на руку, подобрать размер и сохранить вариант для мастера.</p>
-            <p class="project-cost">Галерея и форма <strong>12–22 тыс. ₽</strong></p>
+            <p>Сохраните понравившиеся работы, примерьте эскиз на руку и выберите размер. Примеры и пожелания соберутся в одно сообщение мастеру.</p>
+            <p class="project-cost">Галерея и форма <strong><a href="#price-website" aria-label="Сравнить с общим прайсом, пример — 12–22 тыс. ₽">12–22 тыс. ₽ <span aria-hidden="true">↓</span></a></strong></p>
             <a class="text-link discuss" data-example="atelier-ink" href="?work=atelier-ink#contact">Обсудить похожий сайт <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -199,8 +199,8 @@
           <div class="project-copy">
             <div class="folio"><span>05 / 05</span><p class="category">Детейлинг</p></div>
             <a class="project-name" href="projects/drive-care/"><h3>Форма</h3></a>
-            <p>Сравните лак до и после полировки под фонарём и при боковом свете. Отметьте деталь кузова, чтобы узнать, какие фото нужны для оценки.</p>
-            <p class="project-cost">Подбор услуги <strong>12–22 тыс. ₽</strong></p>
+            <p>Сравните лак до и после полировки под фонарём и при боковом свете. Выберите деталь кузова. Сайт подскажет, что сфотографировать для оценки, и составит сообщение мастеру.</p>
+            <p class="project-cost">Подбор услуги <strong><a href="#price-website" aria-label="Сравнить с общим прайсом, пример — 12–22 тыс. ₽">12–22 тыс. ₽ <span aria-hidden="true">↓</span></a></strong></p>
             <a class="text-link discuss" data-example="drive-care" href="?work=drive-care#contact">Обсудить похожий сайт <span aria-hidden="true">↗</span></a>
           </div>
         </article>
@@ -220,7 +220,7 @@
         <div class="comparison" id="compare" hidden>
           <div class="comparison-copy">
             <h3>До и после</h3>
-            <p>Потяните за разделитель, чтобы сравнить две версии страницы.</p>
+            <p>Это макеты. Потяните за разделитель или нажмите «До» и «После».</p>
             <div class="modes" role="group" aria-label="Примеры доработок">
               <button type="button" aria-pressed="true">На телефоне</button>
               <button type="button" aria-pressed="false">Редизайн</button>
@@ -237,10 +237,11 @@
               <input type="range" min="0" max="100" value="40" aria-label="Положение разделителя" aria-describedby="change-description">
             </div>
             <div class="sides"><button type="button">До</button><button type="button">После</button></div>
+            <a class="text-link compare-go" href="#price-fix"></a>
           </div>
         </div>
         <div class="bot-demo" id="bot-demo" tabindex="-1">
-          <div class="bot-description"><h3>Запись через бота</h3><p>Выберите услугу, день и время. В конце увидите, какую заявку получит администратор детейлинга. Это демо, запись никуда не уйдёт.</p></div>
+          <div class="bot-description"><h3>Запись через бота</h3><p>Выберите услугу, день и время. Бот покажет заявку глазами администратора. Это демо, запись никуда не уйдёт.</p></div>
           <section class="chat" aria-labelledby="chat-title">
             <header class="chat-head"><div><strong id="chat-title">Форма · запись</strong><small>Демонстрация Telegram-бота</small></div><button type="button" id="bot-reset" hidden>Начать заново</button></header>
             <div class="chat-log" id="bot-log" tabindex="-1" role="log" aria-label="Переписка с ботом" aria-live="polite" aria-relevant="additions">
@@ -264,16 +265,17 @@
         <div class="selection">
           <h3>Рассчитать бюджет</h3>
           <label for="base-job">Что вам нужно?</label>
-          <select id="base-job"></select>
+          <select id="base-job" autocomplete="off"></select>
           <fieldset id="options">
             <legend>Что ещё понадобится?</legend>
             <label><input type="checkbox" value="price-form" id="plus-form">Калькулятор по моему прайсу</label>
             <label><input type="checkbox" value="price-bot-leads" id="plus-bot">Отдельный бот для заявок</label>
             <label><input type="checkbox" value="editor" id="plus-editor">Самостоятельно менять цены и тексты</label>
-            <label><input type="checkbox" value="integration" id="plus-integration">Связать сайт с Telegram или CRM</label>
+            <label><input type="checkbox" value="integration" id="plus-integration"><span id="integration-title">Связать сайт с Telegram или CRM</span></label>
           </fieldset>
+          <a class="text-link to-total" href="#budget-total">К итогу ↓</a>
         </div>
-        <div class="estimate-total">
+        <div class="estimate-total" id="budget-total" tabindex="-1">
           <p>Ориентир по стоимости</p>
           <output id="estimate-range" for="base-job plus-form plus-bot plus-editor plus-integration"></output>
           <ul id="estimate-list"></ul>
@@ -285,37 +287,37 @@
         <section class="price-group" id="prices-sites" aria-labelledby="prices-sites-title">
           <h3 id="prices-sites-title">Сайты</h3>
           <div class="price-list">
-            <details class="price-item" id="price-landing" name="portfolio-price">
+            <details class="price-item" id="price-landing" data-min="7000" data-max="12000" name="portfolio-price">
               <summary><span class="price-title">Одностраничный сайт</span><span class="price-range">7–12 тыс. ₽</span></summary>
               <div class="price-detail">
                 <dl>
                   <div><dt>Что входит</dt><dd>Страница для одной услуги до пяти блоков. Соберу структуру, дизайн и мобильную версию, добавлю кнопку связи и помогу с запуском.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Ближе к 7 тысячам, если тексты и фото готовы. Подготовка материалов, дополнительные блоки и сложная форма увеличат цену.</dd></div>
                 </dl>
-                <label class="price-extra" hidden><input type="checkbox">Хочу подключить ещё один сервис</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <label class="price-extra" hidden><input type="checkbox">Упомянуть в сообщении подключение сервиса</label>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
-            <details class="price-item" id="price-website" name="portfolio-price">
+            <details class="price-item" id="price-website" data-min="12000" data-max="22000" name="portfolio-price">
               <summary><span class="price-title">Сайт с несколькими страницами</span><span class="price-range">12–22 тыс. ₽</span></summary>
               <div class="price-detail">
                 <dl>
                   <div><dt>Что входит</dt><dd>Сайт с навигацией, страницами услуг, примерами работ и контактами. Адаптирую страницы под телефон и подготовлю их к запуску.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Три страницы на общей структуре ближе к 12 тысячам. Отдельный дизайн для разных разделов, галерея с фильтрами или перенос материалов добавляют работы.</dd></div>
                 </dl>
-                <label class="price-extra" hidden><input type="checkbox">Хочу подключить ещё один сервис</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <label class="price-extra" hidden><input type="checkbox">Упомянуть в сообщении подключение сервиса</label>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
-            <details class="price-item" id="price-catalog" name="portfolio-price">
+            <details class="price-item" id="price-catalog" data-min="18000" data-max="45000" name="portfolio-price">
               <summary><span class="price-title">Каталог с заявками</span><span class="price-range">18–45 тыс. ₽</span></summary>
               <div class="price-detail">
                 <dl>
                   <div><dt>Что входит</dt><dd>Категории, карточки товаров или услуг, запрос цены или наличия по выбранной позиции. Подходит, например, для проката оборудования.</dd></div>
-                  <div><dt>От чего зависит цена</dt><dd>Небольшой каталог с готовыми материалами ближе к 18 тысячам. Несколько фильтров и загрузку позиций из таблицы учитываю в смете. Корзину и оплату оцениваю отдельно.</dd></div>
+                  <div><dt>От чего зависит цена</dt><dd>Каталог как в «Кадре 24» или «РИСО» обойдётся примерно в 18–32 тыс. ₽. Для большого каталога со сложными фильтрами и загрузкой из таблиц ориентир — до 45 тыс. ₽. Корзину и оплату оцениваю отдельно.</dd></div>
                 </dl>
-                <label class="price-extra" hidden><input type="checkbox">Хочу подключить ещё один сервис</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <label class="price-extra" hidden><input type="checkbox">Упомянуть в сообщении подключение сервиса</label>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
           </div>
@@ -324,25 +326,25 @@
         <section class="price-group" id="prices-updates" aria-labelledby="prices-updates-title">
           <h3 id="prices-updates-title">Доработки</h3>
           <div class="price-list">
-            <details class="price-item" id="price-fix" name="portfolio-price">
+            <details class="price-item" id="price-fix" data-min="2500" data-max="5000" name="portfolio-price">
               <summary><span class="price-title">Небольшая правка сайта</span><span class="price-range">2 500–5 000 ₽</span></summary>
               <div class="price-detail">
                 <dl>
                   <div><dt>Что входит</dt><dd>Одна правка на действующем сайте. Например, заменю ссылку на мессенджер или поправлю блок, который разваливается на телефоне. Проверю, что правка работает.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Замена ссылки с готовым доступом близка к нижней границе. Пересборка блока и правки в нескольких местах требуют больше времени. Сначала посмотрю платформу и доступы.</dd></div>
                 </dl>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
-            <details class="price-item" id="price-form" name="portfolio-price">
+            <details class="price-item" id="price-form" data-min="4000" data-max="9000" name="portfolio-price">
               <summary><span class="price-title">Форма заявки или калькулятор</span><span class="price-range">4–9 тыс. ₽</span></summary>
               <div class="price-detail">
                 <dl>
                   <div><dt>Что входит</dt><dd>Форма с проверкой полей и передачей заявки в согласованный канал или калькулятор с выводом суммы. Добавлю на ваш сайт и проверю с телефона.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Простая форма стоит ближе к 4 тысячам. Вложения, поля, которые меняются по ходу заполнения, и расчёт по нескольким тарифам увеличат цену.</dd></div>
                 </dl>
-                <label class="price-extra" hidden><input type="checkbox">Хочу подключить ещё один сервис</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <label class="price-extra" hidden><input type="checkbox">Упомянуть в сообщении подключение сервиса</label>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
           </div>
@@ -351,25 +353,25 @@
         <section class="price-group" id="prices-bots" aria-labelledby="prices-bots-title">
           <h3 id="prices-bots-title">Боты и интеграции</h3>
           <div class="price-list">
-            <details class="price-item" id="price-bot" name="portfolio-price">
+            <details class="price-item" id="price-bot" data-min="6000" data-max="10000" name="portfolio-price">
               <summary><span class="price-title">Простой Telegram-бот</span><span class="price-range">6–10 тыс. ₽</span></summary>
               <div class="price-detail">
                 <dl>
                   <div><dt>Что входит</dt><dd>Меню, ответы на частые вопросы и кнопка связи с сотрудником. Настрою и проверю основные команды.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Ближе к 6 тысячам за одно меню с готовыми ответами. Дополнительные разделы и варианты ответов увеличат цену.</dd></div>
                 </dl>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
-            <details class="price-item" id="price-bot-leads" name="portfolio-price">
+            <details class="price-item" id="price-bot-leads" data-min="10000" data-max="18000" name="portfolio-price">
               <summary><span class="price-title">Telegram-бот для заявок</span><span class="price-range">10–18 тыс. ₽</span></summary>
               <div class="price-detail">
                 <dl>
                   <div><dt>Что входит</dt><dd>Бот уточняет детали, спрашивает, как связаться с клиентом, и передаёт заявку вам. Сценарий можно использовать и для запроса на запись.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Ближе к 10 тысячам за одну анкету и одного получателя. Сценарии для нескольких услуг и распределение заявок между сотрудниками займут больше времени.</dd></div>
                 </dl>
-                <label class="price-extra" hidden><input type="checkbox">Хочу подключить ещё один сервис</label>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <label class="price-extra" hidden><input type="checkbox">Упомянуть в сообщении подключение сервиса</label>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
             <details class="price-item" id="price-integrations" name="portfolio-price">
@@ -379,7 +381,7 @@
                   <div><dt>Что можно подключить</dt><dd>Передачу заявки в таблицу или CRM, связь с сервисом записи или онлайн-оплату. Сначала проверю, как выбранный сервис принимает данные.</dd></div>
                   <div><dt>От чего зависит цена</dt><dd>Цена зависит от доступов и возможностей сервиса. Например, передать заявку в CRM обычно проще, чем обновлять её статус сразу в двух системах.</dd></div>
                 </dl>
-                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Обсудить в Telegram <span aria-hidden="true">↗︎</span></a>
+                <a class="button button-price" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Подготовить сообщение <span aria-hidden="true">→</span></a>
               </div>
             </details>
           </div>
@@ -397,41 +399,71 @@
       <ol class="steps">
         <li><strong>Обсуждаем задачу</strong><p>Для нового сайта обсудим, что на нём будут делать клиенты. Для правки сначала посмотрю, как устроена страница.</p></li>
         <li><strong>Согласуем цену</strong><p>Распишу, что сделаю и сколько это стоит. До старта договоримся о сроке, оплате и количестве правок.</p></li>
-        <li><strong>Проверяем на телефоне</strong><p>Попробуем оформить заказ с телефона и проверим, что вы получили заявку со всеми деталями.</p></li>
+        <li><strong>Проверяем на телефоне</strong><p>Пройдём путь клиента от первого экрана до обращения. Если есть форма или бот, отправим тестовую заявку и убедимся, что она дошла со всеми деталями.</p></li>
         <li><strong>Запускаем</strong><p>Помогу с публикацией. Передам файлы и доступы по договорённости, покажу, как пользоваться сайтом.</p></li>
       </ol>
+    </section>
+    <section class="recent shell" id="recent" aria-labelledby="recent-title">
+      <h2 id="recent-title">Последние проекты</h2>
+      <article class="case">
+        <a class="case-screens" href="https://xn-----llcmbeivltgjuj0lzb.xn--p1ai/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт «Уроки с друзьями» в новой вкладке">
+          <img loading="lazy" decoding="async" class="case-desktop" src="assets/evelina.jpg" width="1280" height="696" alt="Главная сайта Эвелины с иллюстрацией кота и мопса за партой">
+          <img loading="lazy" decoding="async" class="case-phone" src="assets/evelina-prices.jpg" width="390" height="844" alt="Раздел с ценами на занятия на телефоне">
+        </a>
+        <div class="case-copy">
+          <p class="case-status">Сайт запущен</p>
+          <h3>«Уроки с друзьями»</h3>
+          <p>Сделал сайт для логопеда Эвелины Калмыковой. Родители могут выбрать занятие, посмотреть цены и узнать, как добраться до кабинета.</p>
+          <p>В мобильной версии разбил прайс по направлениям. Из раздела диагностики можно сразу написать Эвелине в WhatsApp.</p>
+          <a class="text-link" href="https://xn-----llcmbeivltgjuj0lzb.xn--p1ai/" target="_blank" rel="noopener noreferrer">уроки-с-друзьями.рф <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="case-agency">
+        <div>
+          <p class="case-status">В работе</p>
+          <h3>Backpack Agency</h3>
+        </div>
+        <p>Вместе с агентством делаю сайт для его клиента. Изучил задачу, продумал структуру страницы и собрал первый макет.</p>
+        <a class="text-link" href="https://t.me/bkp_project" target="_blank" rel="noopener noreferrer" aria-label="@bkp_project, менеджер Backpack Agency в Telegram">@bkp_project <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+    <div class="shell faq-wrap">
       <section class="questions" id="questions" aria-labelledby="questions-title">
-        <h3 id="questions-title" class="display">Частые вопросы</h3>
+        <h2 id="questions-title" class="display">Частые вопросы</h2>
         <div>
           <details><summary>Что прислать для оценки?</summary><p>Пару строк о задаче. Например, «Хочу, чтобы клиент выбрал время на сайте, а мне пришло сообщение в Telegram». Если сайт уже есть, пришлите ссылку.</p></details>
-          <details><summary>У меня на телефоне съехала одна кнопка. Возьмётесь?</summary><p>Да. Пришлите ссылку и скриншот. Если на другом телефоне всё в порядке, укажите, в каком браузере заметили проблему.</p></details>
-          <details><summary>Можно начать без текстов и фото?</summary><p>Можно. Покажите, что уже есть, хотя бы прайс или страницу в соцсетях. Подскажу, какие материалы пригодятся для первого экрана и что можно добавить позже.</p></details>
           <details><summary>Чем объясняется разброс цен?</summary><p>У двух похожих каталогов может быть разная начинка. В одном достаточно разместить десять позиций. В другом нужно ещё подтягивать остатки со склада. Сначала уточню такие детали, потом назову цену.</p></details>
           <details><summary>Сколько времени займёт работа?</summary><p>Нужно увидеть задачу и материалы. Если сайт нужен к открытию или запуску рекламы, сразу напишите дату. Обсудим, что успеем к ней подготовить.</p></details>
+          <details><summary>У меня на телефоне съехала одна кнопка. Возьмётесь?</summary><p>Да. Пришлите ссылку и скриншот. Если на другом телефоне всё в порядке, укажите, в каком браузере заметили проблему.</p></details>
+          <details><summary>Можно начать без текстов и фото?</summary><p>Можно. Покажите, что уже есть, хотя бы прайс или страницу в соцсетях. Подскажу, какие материалы пригодятся для первого экрана и что можно добавить позже.</p></details>
           <details><summary>Что, если по ходу появятся новые идеи?</summary><p>Если идея меняет объём работы, отдельно оценю её и скажу, как сдвинется срок. Вы решите, добавить её сейчас или вернуться к ней после запуска.</p></details>
           <details><summary>Я смогу менять цены и тексты самостоятельно?</summary><p>Да, если заложим это при выборе платформы. Скажите, что именно и как часто собираетесь менять. При передаче покажу весь процесс на вашем примере.</p></details>
-          <details><summary>За что платить после запуска?</summary><p>Обычно за домен и размещение сайта. У бота может быть свой сервер, у сервиса записи — подписка. До старта проверю тарифы и вынесу регулярные расходы отдельно.</p></details>
           <details><summary>Кому останутся домен и доступы?</summary><p>Домен и хостинг лучше оформить на вас. Для работы по возможности используем отдельный доступ. Пароли в первом сообщении не нужны.</p></details>
+          <details><summary>За что платить после запуска?</summary><p>Обычно за домен и размещение сайта. У бота может быть свой сервер, у сервиса записи — подписка. До старта проверю тарифы и вынесу регулярные расходы отдельно.</p></details>
           <details><summary>Что делать, если после запуска что-то сломалось?</summary><p>Пришлите ссылку, скриншот и пару слов о том, что нажали. Проверю причину и скажу, как это поправить. Условия дальнейшей поддержки обсудим до передачи проекта.</p></details>
         </div>
       </section>
-    </section>
+    </div>
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="shell contact-inner">
         <div>
           <h2 id="contact-title">Обсудим задачу?</h2>
-          <p>Можно сразу <a href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">написать в Telegram</a> или собрать сообщение здесь. Для оценки доработки пригодится ссылка на сайт.</p>
+          <p>Можно сразу <a href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">написать в Telegram</a> или собрать сообщение здесь. Для оценки доработки пришлите ссылку, скриншот и пару слов о том, что хотите изменить.</p>
           <div class="handle"><strong>@levvxff</strong><button id="copy-handle" type="button" hidden>Скопировать</button></div>
         </div>
         <div id="form-place">
           <form class="contact-form" action="https://t.me/levvxff" method="get" target="_blank" rel="noopener noreferrer">
             <p id="contact-project" hidden></p>
             <p id="contact-service" hidden></p>
-            <button type="button" id="clear-context" hidden>Убрать выбранное</button>
+            <div class="draft-actions">
+              <button type="button" id="clear-context" hidden>Убрать выбранное</button>
+              <button type="button" id="attach-budget" hidden>Приложить мой расчёт</button>
+            </div>
             <label for="contact-text">Пару строк о задаче</label>
-            <textarea id="contact-text" name="text" rows="3" maxlength="400" placeholder="Например, хочу добавить запись на сайте барбершопа" aria-describedby="contact-note"></textarea>
+            <textarea id="contact-text" name="text" rows="3" maxlength="400" placeholder="Например, хочу добавить запись на сайте барбершопа" aria-describedby="text-hint contact-note"></textarea>
+            <div class="text-meta"><span id="text-hint">Без паролей и данных карт</span><span id="message-count" hidden aria-hidden="true">0 / 400</span></div>
             <details class="draft" hidden><summary>Посмотреть сообщение</summary><p id="draft-text"></p><button id="copy-draft" type="button">Скопировать текст</button></details>
-            <button class="button primary" type="submit">Перейти в Telegram <span aria-hidden="true">↗</span></button>
+            <button class="button primary" type="submit">Открыть Telegram с текстом <span aria-hidden="true">↗</span></button>
             <p id="contact-note">Текст откроется у @levvxff как черновик. Отправляете его вы в чате. <a href="privacy.html">Конфиденциальность</a></p>
           </form>
         </div>
@@ -440,13 +472,13 @@
   </main>
   <dialog id="write" aria-labelledby="dialog-title">
     <div class="dialog-top"><span class="grab" aria-hidden="true"></span><h2 id="dialog-title">Написать Льву</h2><button aria-label="Закрыть" type="button">×</button></div>
-    <a class="direct" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Открыть чат с @levvxff ↗</a>
+    <a class="direct" href="https://t.me/levvxff" target="_blank" rel="noopener noreferrer">Открыть чат без текста с сайта ↗</a>
   </dialog>
   <footer class="footer shell">
     <div><a class="wordmark" href="#top" aria-label="levvxff, в начало"><img class="monogram" src="assets/favicon.svg?v=lv5" width="38" height="38" alt=""><img src="assets/wordmark.svg" width="82" height="25" alt="levvxff"></a><p>© 2025–2026 Лев, веб-разработчик</p></div>
     <div class="footer-links">
       <a href="privacy.html">Конфиденциальность</a>
-      <a href="./LICENSE">Условия использования</a>
+      <a href="./LICENSE">Лицензия на материалы (EN)</a>
       <a href="#top">Наверх <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

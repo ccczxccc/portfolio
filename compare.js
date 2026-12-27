@@ -2,7 +2,7 @@
   const block = document.getElementById('compare');
   const presets = [
     {
-      text:'На маленьком экране цена и кнопка уходили за край. Теперь каждая услуга занимает свою строку, а записаться можно одной рукой.',
+      text:'В таблице цена и кнопка записи уходили за край. В карточке услуги обе помещаются на экране телефона.',
       before:'<b>Студия массажа</b><div>Массаж спины　 30 мин　　　 1 800 ₽　 Запись</div><div>Общий массаж　 60 мин　　　 3 200 ₽　 Запись</div><div>Массаж лица　　 45 мин　　　 2 300 ₽　 Запись</div>',
       after:'<svg viewBox="0 0 86 130" fill="none" stroke="#755642" stroke-width="1.1"><circle cx="41" cy="58" r="39" fill="#eed0a6" stroke="none"/><path d="M28 119Q56 93 42 21M43 40Q53 19 39 5Q33 22 43 40ZM44 50Q47 27 66 27Q61 45 44 50ZM46 60Q45 33 24 31Q25 51 46 60ZM46 74Q56 43 75 50Q67 65 46 74ZM44 82Q40 52 13 54Q26 75 44 82ZM41 97Q61 66 73 78Q62 93 41 97ZM39 103Q36 80 7 78Q17 98 39 103Z"/></svg><b>Массаж спины</b><span>30 минут　·　1 800 ₽</span><em>Выбрать время　↗</em>'
     },
@@ -22,6 +22,13 @@
       after:'<b>Камера и свет</b><span>−　　 3 смены　　 +</span><strong>17 100 ₽</strong><em>Сохранить смету　↓</em>'
     }
   ];
+  const examples = [
+    ['#price-fix','Сколько стоит доработка'],
+    ['./projects/studio-light/#scenes','Посмотреть свет в комнате'],
+    ['#bot-demo','Попробовать запись в боте'],
+    ['./projects/kadr24/?kit=4200&extras=1500&shifts=3#kits','Открыть смету на 17 100 ₽']
+  ];
+  const go=block.querySelector('.compare-go');
   const range = block.querySelector('input');
   const split = block.querySelector('.split');
   const choices = block.querySelectorAll('.modes button');
@@ -43,13 +50,17 @@
   }
   function show(index) {
     choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    const changed = split.dataset.mode!==undefined && +split.dataset.mode!==index;
     const sample = presets[index];
     block.querySelector('#change-description').textContent = sample.text;
     block.querySelector('.old').innerHTML = '<div>'+sample.before+'</div>';
     block.querySelector('.new').innerHTML = '<div>'+sample.after+'</div>';
     split.dataset.mode = index;
-    slide(36);
-    if (!block.hidden && split.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const [url,label]=examples[index];
+    go.href=url;
+    go.textContent=label+(url.startsWith('#')?' ↓':' ↗');
+    slide(index===0?20:24);
+    if (changed && !block.hidden && split.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       split.animate([{opacity:.72,scale:'.987'}, {opacity:1,scale:'1'}], {duration:360,easing:'ease-out'});
     }
   }
