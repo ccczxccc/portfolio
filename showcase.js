@@ -1,4 +1,4 @@
-(() => {
+const portfolioViewer = (() => {
   const frame = document.querySelector('.hero-example');
   const scene = frame.querySelector('.scene');
   const art = frame.querySelector('.art');
@@ -108,6 +108,7 @@
   // The actual responsive pictures are prepared off-screen, then moved into
   // the scene. A decoded frame never passes through a thumbnail a second time.
   const original=art.querySelector('picture');
+  const coverSizes=original.querySelector('source[sizes]').sizes;
   const first=projects.find(p=>p.slug===frame.dataset.work);
   first.picture=original;
   // A supported AVIF can still fail in transit. Apply the same fallback to
@@ -132,7 +133,8 @@
     if (cover) protectPicture(cover,projects[i]);
   });
   const connection=navigator.connection;
-  const canWarm=()=>!connection?.saveData && !/2g/.test(connection?.effectiveType || '');
+  const canWarm=()=>!connection?.saveData && !/2g|3g/.test(connection?.effectiveType || '') &&
+    !(connection?.downlink>0 && connection.downlink<2);
   let lightPreview;
   function prepareLight() {
     if (lightPreview || !canWarm()) return;
@@ -148,7 +150,7 @@
     const src=document.createElement('source');
     const narrow=document.createElement('source');
     src.type=narrow.type='image/avif';
-    src.sizes='(max-width: 700px) 90vw, 48vw';
+    src.sizes=coverSizes;
     src.srcset='assets/'+project.media+'-640.avif 640w, assets/'+project.media+'-1120.avif 1120w';
     narrow.media='(max-width: 500px)';
     narrow.srcset='assets/'+project.media+'-640.avif';
@@ -168,11 +170,22 @@
     pictureFor(projects[(index+projects.length)%projects.length],true);
   }
   function neighbours() {
-    if (document.hidden || frame.getBoundingClientRect().bottom<0) return;
+    if (document.hidden || !canWarm() || frame.getBoundingClientRect().bottom<0) return;
     warm(selected+1);
     warm(selected-1);
   }
-  window.addEventListener('load',neighbours,{once:true});
+  function prepareNeighbours() {
+    if (!canWarm()) return;
+    // Avoid speculative full-size downloads on touch-only devices. Their first
+    // gesture gives us the same head start without competing with the cover.
+    if (matchMedia('(hover: none)').matches) {
+      scene.addEventListener('touchstart',neighbours,{once:true,passive:true});
+      return;
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(neighbours,{timeout:1200});
+    else setTimeout(neighbours,180);
+  }
+  window.addEventListener('load',prepareNeighbours,{once:true});
   projects.forEach(({button},index)=>{
     button.addEventListener('pointerenter',()=>warm(index),{passive:true});
     button.addEventListener('focus',()=>warm(index));
@@ -235,7 +248,7 @@
       displayPicture(project,initial,direction);
       if (!initial) playDetail(index);
     }
-    palette();
+    refreshView();
     if (!initial) neighbours();
   }
   const move = step => select((selected + step + projects.length) % projects.length,false,step);
@@ -283,8 +296,10 @@
   minus.onclick = () => setShifts(shifts-1);
   plus.onclick = () => setShifts(shifts+1);
   const offset=widgets[1].querySelector('input');
+  let ink=0;
   function setOffset(value) {
     offset.value=value;
+    ink=offset.valueAsNumber;
     if (selected===1) updateLink();
     const label=offset.value+' мм';
     widgets[1].querySelector('output').value=label;
@@ -304,7 +319,7 @@
         if (active && selected===index) sharpen();
         widgets[3].querySelector('span').textContent=active?'Выберите точку на фото':'Детали рисунка';
       }
-      palette();
+      refreshView();
     }
     button.onclick=()=>set(!frame.classList.contains(mode));
     return set;
@@ -346,6 +361,10 @@
         if (motion.matches) continue;
         if (target===hero) {
           animate(underline,[{strokeDashoffset:1},{strokeDashoffset:0}],660,70);
+        } else if (target.matches('.case-screens')) {
+          // Move the two screenshots independently without displacing the link.
+          animate(target.querySelector('.case-desktop'),[{opacity:.7,transform:'translateY(10px)'},{opacity:1,transform:'none'}],440);
+          animate(target.querySelector('.case-phone'),[{opacity:.65,transform:'translateY(16px)'},{opacity:1,transform:'none'}],480,70);
         } else if (target.matches('.kit-container,.project-preview')) {
           animate(target,[{transform:'translateY(8px)',opacity:.8},{transform:'none',opacity:1}],380);
           if (target.matches('.kit-container')) {
@@ -356,7 +375,7 @@
         }
       }
     },{threshold:.035});
-    document.querySelectorAll('.hero,.section-head,.project-preview:not(.kit-container a),.kit-container,.steps li').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.hero,.section-head,.project-preview:not(.kit-container a),.kit-container,.steps li,.case-screens,.case-copy,.case-agency,.estimate-total,.bot-description,.contact-inner h2').forEach(el=>observer.observe(el));
   }
   strip.hidden=controls.hidden=frame.querySelector('.live').hidden=false;
   const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
@@ -369,20 +388,40 @@
       if (item.href===location.href && Date.now()-item.time<30000) resume=item;
     }
   } catch {}
-  const restored = resume?.viewer || (returning && history.state?.viewer);
-  const requested = restored?.slug || new URLSearchParams(location.search).get('show') || document.body.dataset.show;
+  const comparison=document.getElementById('compare');
+  function snapshot() {
+    return {
+      slug:projects[selected].slug,shifts,part,ink,
+      lit:frame.classList.contains('lit'),zoom:frame.classList.contains('zoomed'),
+      aim:art.style.getPropertyValue('--aim'),
+      comparison:{mode:comparison.querySelector('.split').dataset.mode,split:comparison.querySelector('input').value}
+    };
+  }
+  function remember() {
+    try { history.replaceState({...history.state,viewer:snapshot()},''); } catch {}
+  }
+  // Keep the controls in step with the artwork even when the browser restores
+  // native form fields after our scripts ran, without dispatching input events.
+  for (const section of [frame,comparison]) {
+    section.addEventListener('click',e=>{ if (e.target.closest('button')) remember(); });
+    section.addEventListener('change',remember);
+    // Arrow navigation doesn't always generate a change or click.
+    section.addEventListener('keydown',e=>{
+      if (e.defaultPrevented && e.key.startsWith('Arrow')) remember();
+    });
+  }
+  scene.addEventListener('touchend',e=>{ if(e.defaultPrevented) remember(); },{passive:true});
+  window.addEventListener('hashchange',remember);
+  window.addEventListener('pagehide',remember);
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) remember(); });
+  window.addEventListener('pageshow',()=>setTimeout(()=>{
+    if (offset.valueAsNumber!==ink) setOffset(ink);
+  },0));
   document.addEventListener('click',event=>{
     const a=event.target.closest('.example-preview,.project-preview,.project-name,.kit-container .preview-action,.compare-go[href^="./projects/"]');
     if (!a || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button!==0) return;
-    const viewer={
-      slug:projects[selected].slug,shifts,part,ink:offset.valueAsNumber,
-      lit:frame.classList.contains('lit'),zoom:frame.classList.contains('zoomed'),
-      aim:art.style.getPropertyValue('--aim')
-    };
+    const viewer=snapshot();
     const card=a.closest('.project, .comparison') || frame;
-    if(card.id==='compare') {
-      viewer.comparison={mode:card.querySelector('.split').dataset.mode, split:card.querySelector('input').value};
-    }
     try {
       history.replaceState({...history.state,viewer},'');
       sessionStorage.setItem('lv:demo',JSON.stringify({
@@ -392,24 +431,28 @@
       }));
     } catch {}
   });
-  select(Math.max(0,projects.findIndex(p=>p.slug===requested)),true);
-  if (restored) {
-    if (Number.isInteger(restored.shifts) && restored.shifts!==shifts) setShifts(restored.shifts,false);
-    if (Number.isFinite(restored.ink) && restored.ink!==offset.valueAsNumber) setOffset(restored.ink);
-    if (restored.lit) setLight(true);
-    if (restored.zoom) {
+  function restore(saved) {
+    const requested=saved?.slug || new URLSearchParams(location.search).get('show') || document.body.dataset.show;
+    select(Math.max(0,projects.findIndex(p=>p.slug===requested)),true);
+    if (!saved) return;
+    if (Number.isInteger(saved.shifts) && shifts!==saved.shifts) setShifts(saved.shifts,false);
+    if (Number.isFinite(saved.ink) && ink!==saved.ink) setOffset(saved.ink);
+    if (saved.lit) setLight(true);
+    if (saved.zoom) {
       setZoom(true);
-      if (restored.aim) art.style.setProperty('--aim',restored.aim);
+      if (saved.aim) art.style.setProperty('--aim',saved.aim);
     }
-    if (['hood','bumper'].includes(restored.part)) setPart(restored.part);
+    if (['hood','bumper'].includes(saved.part)) setPart(saved.part);
+    if (saved.comparison) {
+      const button=comparison.querySelectorAll('.modes button')[Number(saved.comparison.mode)];
+      if (button?.getAttribute('aria-pressed')==='false') button.click();
+      const slider=comparison.querySelector('input');
+      slider.value=saved.comparison.split;
+      slider.dispatchEvent(new Event('input'));
+    }
+    remember();
   }
-  if (restored?.comparison) {
-    const block=document.getElementById('compare');
-    block.querySelectorAll('.modes button')[Number(restored.comparison.mode)]?.click();
-    const slider=block.querySelector('input');
-    slider.value=restored.comparison.split;
-    slider.dispatchEvent(new Event('input'));
-  }
+  restore(resume?.viewer || history.state?.viewer);
   if (resume) {
     // Restore the calculator on an explicit demo return, before contact.js initializes.
     if(resume.inquiry) {
@@ -440,6 +483,7 @@
       for (const name of gestures) window.removeEventListener(name,cancel);
     },{once:true});
   }
+  return {snapshot,restore};
 })();
 
 // Cross-document transitions are optional. Never animate a second, off-screen copy.

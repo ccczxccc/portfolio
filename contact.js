@@ -15,6 +15,13 @@
   const pricing=portfolioPricing;
   const key='levvxff:message';
   const resumeKey='lv:privacy-return';
+  let resetDraftCopy;
+  function updateDraft() {
+    const next=message();
+    if (draft.textContent===next) return;
+    resetDraftCopy?.();
+    draft.textContent=next;
+  }
   let context={};
   let service='',project='';
   function message() {
@@ -33,7 +40,7 @@
     attach.textContent=context.quote?'Убрать расчёт':'Приложить мой расчёт';
     clear.textContent=project && service?'Убрать пример':'Убрать выбранное';
     count.textContent=text.value.length+' / '+text.maxLength;
-    draft.textContent=message();
+    updateDraft();
   }
   function snapshot() {
     return {budget:pricing.snapshot(),context:{...context}};
@@ -55,7 +62,10 @@
       try {
         const saved=JSON.parse(sessionStorage.getItem(resumeKey));
         sessionStorage.removeItem(resumeKey);
-        if(saved && Date.now()-saved.time<3600000)return saved;
+        if(saved && Date.now()-saved.time<3600000) {
+          if (saved.viewer && typeof portfolioViewer!=='undefined') portfolioViewer.restore(saved.viewer);
+          return saved;
+        }
       } catch {}
     }
     const job=params.get('quote');
@@ -82,7 +92,8 @@
   });
   document.querySelectorAll('a[href="privacy.html"]').forEach(link=>link.addEventListener('click',()=>{
     remember();
-    try {sessionStorage.setItem(resumeKey,JSON.stringify({...snapshot(),time:Date.now()}));} catch {}
+    const viewer=typeof portfolioViewer==='undefined' ? null : portfolioViewer.snapshot();
+    try {sessionStorage.setItem(resumeKey,JSON.stringify({...snapshot(),viewer,time:Date.now()}));} catch {}
   }));
   clear.onclick=()=>{
     if(project && service)delete context.project;
@@ -99,7 +110,7 @@
       else sessionStorage.removeItem(key);
     } catch {}
     count.textContent=text.value.length+' / '+text.maxLength;
-    draft.textContent=message();
+    updateDraft();
   };
   form.addEventListener('formdata',e=>{
     refresh();
@@ -187,12 +198,21 @@
   function copy(button,getText,source) {
     button.hidden=false;
     const label=button.textContent;
-    let timer;
+    let timer,version=0;
+    function reset() {
+      version++;
+      clearTimeout(timer);
+      button.textContent=label;
+    }
     button.onclick=async()=>{
+      const current=++version;
+      clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(getText());
+        if (current!==version) return;
         button.textContent='Скопировано';
       } catch {
+        if (current!==version) return;
         const range=document.createRange();
         range.selectNodeContents(source);
         const selection=window.getSelection();
@@ -200,11 +220,11 @@
         selection.addRange(range);
         button.textContent='Скопируйте выделенное';
       }
-      clearTimeout(timer);
-      timer=setTimeout(()=>{button.textContent=label;},2500);
+      timer=setTimeout(reset,2500);
     };
+    return reset;
   }
-  copy(document.getElementById('copy-draft'),message,draft);
+  resetDraftCopy=copy(document.getElementById('copy-draft'),message,draft);
   copy(document.getElementById('copy-handle'),()=>'@levvxff',document.querySelector('.handle strong'));
   const hero=document.querySelector('.hero');
   const contact=document.getElementById('contact');
@@ -215,8 +235,9 @@
   function measureHeader() {
     document.documentElement.style.setProperty('--header-size',header.offsetHeight+'px');
   }
-  measureHeader();
   if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
+  else window.addEventListener('resize',measureHeader);
+  requestAnimationFrame(measureHeader);
   let scheduled=false;
   function updatePanel() {
     scheduled=false;
@@ -239,6 +260,6 @@
     scheduled=true;
   }
   window.addEventListener('scroll',schedule,{passive:true});
-  sizeSheet();
-  updatePanel();
+  viewportChanged();
+  schedule();
 })();

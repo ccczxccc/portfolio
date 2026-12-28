@@ -40,11 +40,13 @@
     else range.stepDown(10);
     range.dispatchEvent(new Event('input', {bubbles:true}));
   });
+  let position;
   function slide(value) {
     range.value = value;
+    position = range.value;
     const before = Math.round(range.valueAsNumber);
     range.setAttribute('aria-valuetext','До '+before+'%, после '+(100-before)+'%');
-    split.style.setProperty('--divide',value+'%');
+    split.style.setProperty('--divide',position+'%');
     if (+value===0 || +value===100) split.dataset.edge=+value ? 'before' : 'after';
     else delete split.dataset.edge;
   }
@@ -69,6 +71,9 @@
   block.querySelectorAll('.sides button').forEach((button,i)=>{
     button.onclick=()=>slide(i?0:100);
   });
+  window.addEventListener('pageshow',()=>setTimeout(()=>{
+    if (range.value!==position) slide(position);
+  },0));
   show(0);
   block.hidden=false;
 })();

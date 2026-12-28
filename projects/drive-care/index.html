@@ -770,8 +770,9 @@
       }
     }
     .edge { width:1px; background:linear-gradient(transparent,#efffffaa 20% 80%,transparent); box-shadow:0 0 10px #ddffffa3; }
+    .adaptive-cover { display: contents; }
   </style>
-  <script defer src="../../return.js?v=261227b"></script>
+  <script defer src="../../return.js?v=261228a"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -793,7 +794,7 @@
           <p class="intro">Покажите на схеме, где царапина или пятно. Подскажем, какие фото нужны для оценки.</p>
         </div>
         <div class="hero-car">
-          <img class="hero-photo" src="hero.webp" alt="Тёмный автомобиль в студии детейлинга" width="1536" height="1024" fetchpriority="high">
+          <picture class="adaptive-cover"><source type="image/avif" media="(max-width: 540px)" srcset="../../assets/auto-640.avif"><img class="hero-photo" src="hero.webp" alt="Тёмный автомобиль в студии детейлинга" width="1536" height="1024" fetchpriority="high"></picture>
           <div class="car-points" role="group" aria-label="Выбрать зону автомобиля" hidden>
             <button type="button" class="inspection-point" data-part="hood" data-need="protect" aria-label="Капот. Защитить кузов" aria-pressed="false">Капот</button>
             <button type="button" class="inspection-point" data-part="bumper" data-need="polish" aria-label="Бампер. Восстановить блеск" aria-pressed="false">Бампер</button>
@@ -927,7 +928,7 @@
         </header>
         <figure>
           <div class="compare" data-lamp="spot">
-            <img class="door" src="paint.webp" alt="Отражение света на тёмной автомобильной двери" width="1536" height="1024" loading="lazy" decoding="async">
+            <img class="door" src="paint.webp" alt="Отражение света на тёмной автомобильной двери" width="1536" height="1024" loading="lazy" fetchpriority="low" decoding="async">
             <div class="haze" aria-hidden="true">
               <canvas width="1296" height="864"></canvas>
             </div>
@@ -977,7 +978,7 @@
 
       <div class="grid">
         <article class="card" data-need="protect" data-category="Кузов">
-          <div class="art"><img src="work-1.webp" alt="Капли воды на капоте" width="504" height="660" loading="lazy" decoding="async"></div>
+          <div class="art"><img src="work-1.webp" alt="Капли воды на капоте" width="504" height="660" loading="lazy" fetchpriority="low" decoding="async"></div>
           <div class="card-info">
             <div><small>Кузов</small><h3>Защита кузова</h3><p>Покрытие помогает воде скатываться с лака. Грязь после дождя проще смыть.</p></div>
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Состав работ — Защита кузова"
@@ -986,7 +987,7 @@
         </article>
 
         <article class="card" data-need="interior" data-category="Салон">
-          <div class="art art-interior"><img src="work-2.webp" alt="Кожаная обивка автомобильного сиденья" width="504" height="660" loading="lazy" decoding="async"></div>
+          <div class="art art-interior"><img src="work-2.webp" alt="Кожаная обивка автомобильного сиденья" width="504" height="660" loading="lazy" fetchpriority="low" decoding="async"></div>
           <div class="card-info">
             <div><small>Салон</small><h3>Химчистка салона</h3><p>Для одного пятна часто достаточно почистить сиденье. Сначала проверим обивку на скрытом участке.</p></div>
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Состав работ — Химчистка салона"
@@ -995,7 +996,7 @@
         </article>
 
         <article class="card" data-need="polish" data-category="Кузов">
-          <div class="art"><img src="work-3.webp" alt="Отражение света в лаке автомобиля" width="504" height="660" loading="lazy" decoding="async"></div>
+          <div class="art"><img src="work-3.webp" alt="Отражение света в лаке автомобиля" width="504" height="660" loading="lazy" fetchpriority="low" decoding="async"></div>
           <div class="card-info">
             <div><small>Кузов</small><h3>Полировка</h3><p>Для потускневшего лака с мелкими царапинами. Сколы краски потребуют отдельного ремонта.</p></div>
             <button type="button" class="open" hidden aria-haspopup="dialog" aria-label="Состав работ — Полировка"

@@ -694,3 +694,13 @@ h1 {letter-spacing:-.043em;margin-bottom:clamp(26px,2.4vw,36px);line-height:1.11
   .chat-log {min-height:104px;max-height:145px;padding-block:12px}
   .bot-description p {font-size:.94rem}
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .chat-choices button,.chat-choices a {animation:choice-in .22s var(--ease) backwards}
+  .chat-choices :nth-child(2) {animation-delay:35ms}
+  .chat-choices :nth-child(3) {animation-delay:70ms}
+  @keyframes choice-in {from {opacity:.65;transform:translateY(5px)}}
+  .counter button {transition:transform .2s var(--ease)}
+  .counter button:not(:disabled):active {transform:scale(.9)}
+  .case-screens:active .case-phone {transform:translateY(-2%)}
+}

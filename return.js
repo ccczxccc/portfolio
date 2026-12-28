@@ -1,3 +1,11 @@
+// A failed AVIF must still reveal the original demo photograph.
+for (const picture of document.querySelectorAll('.adaptive-cover')) {
+  const image=picture.querySelector('img');
+  const fallback=()=>picture.querySelector('source')?.remove();
+  image.addEventListener('error',fallback,{once:true});
+  if (image.complete && !image.naturalWidth) fallback();
+}
+
 // Only an intentional return from a demo restores the portfolio. Direct visits stay independent.
 (() => {
   try {

@@ -24,14 +24,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg?v=lv5" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=lv5">
+  <link rel="stylesheet" href="styles.css?v=261228a">
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 500px)" href="assets/print-640.avif" fetchpriority="high">
   <link rel="preload" href="assets/onest-ru.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=261227b">
-  <script src="pricing.js?v=261227b" defer></script>
-  <script src="compare.js?v=261227b" defer></script>
-  <script src="showcase.js?v=261227b" defer></script>
-  <script src="contact.js?v=261227b" defer></script>
-  <script src="bot-demo.js?v=261227b" defer></script>
+  <script src="pricing.js?v=261228a" defer></script>
+  <script src="compare.js?v=261228a" defer></script>
+  <script src="showcase.js?v=261228a" defer></script>
+  <script src="contact.js?v=261228a" defer></script>
+  <script src="bot-demo.js?v=261228a" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"ProfilePage","url":"https://ccczxccc.github.io/portfolio/","mainEntity":{"@type":"Person","name":"Лев","alternateName":"levvxff","jobTitle":"Веб-разработчик","sameAs":["https://t.me/levvxff"],"knowsAbout":["Разработка сайтов","Telegram-боты","Веб-дизайн"]}}
   </script>
@@ -63,7 +64,7 @@
       </div>
       <article class="hero-example" data-work="poster-studio" aria-labelledby="example-title">
         <div class="scene">
-          <div class="art"><picture><source type="image/avif" media="(max-width: 500px)" srcset="assets/print-640.avif"><source type="image/avif" srcset="assets/print-640.avif 640w, assets/print-1120.avif 1120w" sizes="(max-width: 700px) 90vw, 48vw"><img src="assets/riso-cover.webp" width="1120" height="874" alt="" fetchpriority="high"></picture><div class="ink-sheet" aria-hidden="true"><svg class="ink-layer ink-blue" viewBox="0 0 620 442" fill="#2256bf">
+          <div class="art"><picture><source type="image/avif" media="(max-width: 500px)" srcset="assets/print-640.avif"><source type="image/avif" srcset="assets/print-640.avif 640w, assets/print-1120.avif 1120w" sizes="(max-width: 752px) 90vw, (max-width: 1440px) 44.4vw, min(45vw, 690px)"><img src="assets/riso-cover.webp" width="1120" height="874" alt="" fetchpriority="high"></picture><div class="ink-sheet" aria-hidden="true"><svg class="ink-layer ink-blue" viewBox="0 0 620 442" fill="#2256bf">
             <defs>
               <path id="wave" d="M34 271 C115 300 158 130 271 194 S387 260 454 212 S556 193 598 237" fill="none" stroke="#2256bf" stroke-width="21"/>
               <g id="mark" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -125,7 +126,7 @@
         <article class="project project-kadr" id="work-kadr24">
           <div class="kit-container">
             <div class="kit-display" aria-hidden="true">
-              <img src="projects/kadr24/kit-interview.webp" alt="" width="360" height="450" loading="lazy">
+              <img src="projects/kadr24/kit-interview.webp" alt="" width="360" height="450" loading="lazy" fetchpriority="low">
               <div class="receipt"><b>Смета аренды</b><div>Две камеры <span>9 800 ₽</span></div><div>Мягкий свет <span>1 500 ₽</span></div><div>Смен <span>3</span></div><strong>33 900 ₽</strong></div>
             </div>
             <a class="project-preview" data-cover="projects/kadr24/hero.webp" href="projects/kadr24/" aria-label="Открыть сайт «Кадр 24»"></a>
@@ -142,8 +143,8 @@
         <article class="project project-print" id="work-poster-studio">
           <a class="project-preview" data-cover="assets/riso-cover.webp" href="projects/poster-studio/" aria-label="Выбрать постер — РИСО">
             <picture>
-              <source type="image/avif" media="(max-width: 500px)" srcset="assets/print-640.avif"><source type="image/avif" srcset="assets/print-640.avif 640w, assets/print-1120.avif 1120w" sizes="(max-width: 700px) 90vw, 45vw">
-              <img src="assets/riso-cover.webp" alt="" width="1120" height="874" loading="lazy" decoding="async">
+              <source type="image/avif" media="(max-width: 500px)" srcset="assets/print-640.avif"><source type="image/avif" srcset="assets/print-640.avif 640w, assets/print-1120.avif 1120w" sizes="auto, (max-width: 752px) 90vw, 45vw">
+              <img src="assets/riso-cover.webp" alt="" width="1120" height="874" loading="lazy" fetchpriority="low" decoding="async">
             </picture>
             <span class="preview-action">Выбрать постер <span aria-hidden="true">↗</span></span>
           </a>
@@ -158,10 +159,10 @@
         <article class="project project-light" id="work-studio-light">
           <a class="project-preview" data-cover="projects/studio-light/room.webp" href="projects/studio-light/" aria-label="Сравнить свет — ЛУЧ">
             <picture>
-              <source type="image/avif" media="(max-width: 500px)" srcset="assets/light-640.avif"><source type="image/avif" srcset="assets/light-640.avif 640w, assets/light-1120.avif 1120w" sizes="(max-width: 700px) 90vw, 45vw">
-              <img src="projects/studio-light/room.webp" alt="" width="1120" height="874" loading="lazy" decoding="async">
+              <source type="image/avif" media="(max-width: 500px)" srcset="assets/light-640.avif"><source type="image/avif" srcset="assets/light-640.avif 640w, assets/light-1120.avif 1120w" sizes="auto, (max-width: 752px) 90vw, 45vw">
+              <img src="projects/studio-light/room.webp" alt="" width="1120" height="874" loading="lazy" fetchpriority="low" decoding="async">
             </picture>
-            <img class="room-on" src="assets/dinner.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+            <img class="room-on" src="assets/dinner.webp" alt="" width="1536" height="1024" loading="lazy" fetchpriority="low" decoding="async">
             <span class="preview-action">Сравнить свет <span aria-hidden="true">↗</span></span>
           </a>
           <div class="project-copy">
@@ -175,9 +176,9 @@
         <article class="project project-ink" id="work-atelier-ink">
           <a class="project-preview" data-cover="projects/atelier-ink/work-1.webp" href="projects/atelier-ink/" aria-label="Открыть галерею — Тихий шум">
             <picture>
-              <source type="image/avif" media="(max-width: 500px)" srcset="assets/ink-640.avif"><source type="image/avif" srcset="assets/ink-640.avif 640w, assets/ink-1120.avif 1120w" sizes="(max-width: 700px) 90vw, 45vw">
-              <img src="projects/atelier-ink/work-1.webp" alt="" width="1120" height="874" loading="lazy" decoding="async">
-            </picture><img src="projects/atelier-ink/work-2.webp" alt="" width="550" height="733" loading="lazy">
+              <source type="image/avif" media="(max-width: 500px)" srcset="assets/ink-640.avif"><source type="image/avif" srcset="assets/ink-640.avif 640w, assets/ink-1120.avif 1120w" sizes="auto, (max-width: 752px) 90vw, 45vw">
+              <img src="projects/atelier-ink/work-1.webp" alt="" width="1120" height="874" loading="lazy" fetchpriority="low" decoding="async">
+            </picture><img src="projects/atelier-ink/work-2.webp" alt="" width="550" height="733" loading="lazy" fetchpriority="low">
             <span class="preview-action">Открыть галерею <span aria-hidden="true">↗</span></span>
           </a>
           <div class="project-copy">
@@ -191,8 +192,8 @@
         <article class="project project-auto" id="work-drive-care">
           <a class="project-preview" data-cover="projects/drive-care/hero.webp" href="projects/drive-care/" aria-label="Подобрать услугу — Форма">
             <picture>
-              <source type="image/avif" media="(max-width: 500px)" srcset="assets/auto-640.avif"><source type="image/avif" srcset="assets/auto-640.avif 640w, assets/auto-1120.avif 1120w" sizes="(max-width: 700px) 90vw, 45vw">
-              <img src="projects/drive-care/hero.webp" alt="" width="1120" height="874" loading="lazy" decoding="async">
+              <source type="image/avif" media="(max-width: 500px)" srcset="assets/auto-640.avif"><source type="image/avif" srcset="assets/auto-640.avif 640w, assets/auto-1120.avif 1120w" sizes="auto, (max-width: 752px) 90vw, 45vw">
+              <img src="projects/drive-care/hero.webp" alt="" width="1120" height="874" loading="lazy" fetchpriority="low" decoding="async">
             </picture>
             <span class="preview-action">Подобрать услугу <span aria-hidden="true">↗</span></span>
           </a>

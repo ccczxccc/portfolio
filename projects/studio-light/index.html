@@ -476,8 +476,9 @@
       }
     }
     .split-line::before { content:""; position:absolute; inset:0 auto 0 var(--split,50%); width:1px; background:linear-gradient(transparent,#fff9eeaa 18% 82%,transparent); box-shadow:0 0 10px #ffedcba3; }
+    .adaptive-cover { display: contents; }
   </style>
-  <script defer src="../../return.js?v=261227b"></script>
+  <script defer src="../../return.js?v=261228a"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержимому</a>
@@ -513,7 +514,7 @@
       </div>
       <div class="scene-visual" id="scene-visual" data-mode="reading" aria-describedby="scene-description">
         <div class="room">
-          <img class="room-photo" src="room.webp" alt="Комната с деревянным столом, открытой книгой и двумя светильниками" width="1536" height="1024" fetchpriority="high">
+          <picture class="adaptive-cover"><source type="image/avif" media="(max-width: 540px)" srcset="../../assets/light-640.avif"><img class="room-photo" src="room.webp" alt="Комната с деревянным столом, открытой книгой и двумя светильниками" width="1536" height="1024" fetchpriority="high"></picture>
           <span class="room-light reading-light" aria-hidden="true"></span>
           <span class="room-light dinner-light" aria-hidden="true"></span>
           <span class="room-light evening-shadow" aria-hidden="true"></span>
@@ -521,7 +522,7 @@
         </div>
         <div class="compare-room" aria-hidden="true" hidden>
           <div class="room">
-            <img class="room-photo" src="room.webp" alt="" width="1536" height="1024">
+            <picture class="adaptive-cover"><source type="image/avif" media="(max-width: 540px)" srcset="../../assets/light-640.avif"><img class="room-photo" src="room.webp" alt="" width="1536" height="1024"></picture>
             <span class="room-light reading-light"></span>
             <span class="room-light dinner-light"></span>
             <span class="room-light evening-shadow"></span>
@@ -568,7 +569,7 @@
       <p class="section-lead">У стола два выключателя. Попробуйте оставить только бра или зажечь оба светильника.</p>
       <div class="object-grid">
         <article class="object">
-          <div class="plate"><img src="pendant.webp" alt="Конический плафон из матовой латуни над каменной столешницей" width="1536" height="1024" loading="lazy"></div>
+          <div class="plate"><img src="pendant.webp" alt="Конический плафон из матовой латуни над каменной столешницей" width="1536" height="1024" loading="lazy" fetchpriority="low"></div>
           <div class="object-copy">
             <h3>Латунный подвес</h3>
             <p>Лампа спрятана глубоко под плафоном. Даже сидя за столом, вы не видите сам источник света.</p>
@@ -576,7 +577,7 @@
           </div>
         </article>
         <article class="object">
-          <div class="plate"><img src="sconce.webp" alt="Узкое бра над полкой с книгами, свет падает вдоль стены" width="1536" height="1024" loading="lazy"></div>
+          <div class="plate"><img src="sconce.webp" alt="Узкое бра над полкой с книгами, свет падает вдоль стены" width="1536" height="1024" loading="lazy" fetchpriority="low"></div>
           <div class="object-copy">
             <h3>Бра над полкой</h3>
             <p>Луч скользит вдоль стены. На гладкой краске останется мягкий полукруг, на штукатурке проступит рельеф.</p>
@@ -638,7 +639,7 @@
         <h2 id="approach-title">Вечер у окна</h2>
         <p>Из кресла видны и стол, и окно. Если зажечь только подвес, книга на коленях останется в тени. Поэтому рядом с диваном стоит торшер со льняным абажуром.</p>
       </div>
-      <div class="plate"><img src="salon.webp" width="1536" height="1024" loading="lazy" alt="Вечерняя гостиная у окна. Горит торшер, в глубине комнаты подсвечен обеденный стол"></div>
+      <div class="plate"><img src="salon.webp" width="1536" height="1024" loading="lazy" fetchpriority="low" alt="Вечерняя гостиная у окна. Горит торшер, в глубине комнаты подсвечен обеденный стол"></div>
       <div class="principles">
         <article><h3>До покупки</h3><p>Положите на стол лист бумаги по размеру плафона. Так проще прикинуть, сколько места займёт светильник.</p></article>
         <article><h3>Перед монтажом</h3><p>Сядьте друг напротив друга. Попросите кого-нибудь подержать плафон на выбранной высоте и проверьте, видно ли лицо собеседника.</p></article>

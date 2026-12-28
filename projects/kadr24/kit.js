@@ -200,9 +200,11 @@ function restoreKit() {
 restoreKit();
 // Browser form restoration can finish after pageshow/popstate without a change event.
 window.addEventListener('pageshow', () => setTimeout(restoreKit, 0));
+// Jumping between sections of the same document should not undo a later quote.
+// Snapshot before the browser restores older form fields, then resync the totals.
 window.addEventListener('popstate', () => {
-  if (history.state?.kadr24) setTimeout(restoreKit, 0);
-  else rememberKit();
+  rememberKit();
+  setTimeout(restoreKit, 0);
 });
 motion();
 window.addEventListener('beforeprint', renderQuote);
